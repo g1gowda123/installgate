@@ -212,7 +212,7 @@
   }
   .tab:hover{color:var(--text)}
   .tab.active{background:var(--seg-bg); color:var(--seg-text); box-shadow:var(--seg-shadow)}
-  .tab:focus-visible, .btn:focus-visible, .chip:focus-visible, .seg button:focus-visible, .scan-go:focus-visible, .btn-text:focus-visible{
+  .tab:focus-visible, .btn:focus-visible, .chip:focus-visible, .eco-toggle button:focus-visible, .scan-go:focus-visible, .btn-text:focus-visible{
     outline:2px solid var(--focus); outline-offset:2px;
   }
 
@@ -246,8 +246,23 @@
   .btn-text:hover{color:var(--accent-text)}
 
   /* ---------- scanner ---------- */
+  .scan-top{display:flex; flex-direction:column; gap:10px}
+  .eco-toggle{
+    display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px;
+    background:var(--card); border-radius:16px; flex:none;
+  }
+  .eco-toggle button{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    border:0; background:transparent; color:var(--text-2); cursor:pointer;
+    font-size:14px; font-weight:650; line-height:1; padding:12px 12px; border-radius:12px;
+    transition:background .16s ease, color .16s ease, box-shadow .16s ease;
+  }
+  .eco-toggle button svg{flex:none}
+  .eco-toggle button:hover{color:var(--text)}
+  .eco-toggle button.active{background:var(--primary); color:#fff; box-shadow:0 2px 10px rgba(52,130,255,.35)}
+  .eco-toggle button.active:hover{color:#fff}
   .searchbar{
-    display:flex; align-items:center; gap:10px; padding:6px 6px 6px 18px;
+    display:flex; align-items:center; gap:10px; padding:6px 6px 6px 18px; flex:1; min-width:0;
     background:var(--card); border-radius:999px; border:2px solid transparent;
     transition:border-color .18s ease, background .18s ease;
   }
@@ -267,19 +282,17 @@
   .scan-go:active{transform:scale(.97)}
   .scan-go:disabled{opacity:.55; cursor:default}
 
-  .scan-meta{display:flex; align-items:flex-start; gap:10px; flex-wrap:wrap; margin-top:14px}
-  .seg{display:inline-flex; background:var(--card); padding:3px; border-radius:999px; flex:none}
-  .seg button{
-    border:0; background:transparent; color:var(--muted); cursor:pointer;
-    font-size:13px; font-weight:600; line-height:1; padding:8px 15px; border-radius:999px;
-    transition:background .15s ease, color .15s ease;
+  .scan-meta{display:flex; align-items:center; gap:10px; margin-top:12px; min-width:0}
+  .chips-label{font-size:12px; font-weight:600; color:var(--dim); flex:none; letter-spacing:.02em}
+  .chips{
+    display:flex; align-items:center; gap:7px; flex-wrap:nowrap; overflow-x:auto;
+    flex:1; min-width:0; padding-bottom:2px; scrollbar-width:none; -webkit-overflow-scrolling:touch;
   }
-  .seg button.active{background:var(--seg-bg); color:var(--seg-text); box-shadow:var(--seg-shadow)}
-  .chips{display:flex; align-items:center; gap:8px; flex-wrap:wrap; flex:1; min-width:240px}
+  .chips::-webkit-scrollbar{display:none}
   .chip{
-    display:inline-flex; align-items:center; gap:7px; border:0; cursor:pointer;
-    background:var(--card); color:var(--text-2); font-size:13px; font-weight:500; line-height:1;
-    padding:9px 13px; border-radius:999px; transition:background .15s ease, color .15s ease;
+    display:inline-flex; align-items:center; gap:7px; border:0; cursor:pointer; flex:none; white-space:nowrap;
+    background:var(--card); color:var(--text-2); font-size:12.5px; font-weight:500; line-height:1;
+    padding:8px 12px; border-radius:999px; transition:background .15s ease, color .15s ease;
   }
   .chip:hover{background:var(--card-2); color:var(--text)}
   .dot{width:7px; height:7px; border-radius:50%; background:var(--dim); flex:none}
@@ -494,10 +507,13 @@
     .section-label{margin:28px 6px 12px; font-size:13.5px}
 
     /* scanner */
+    .scan-top{flex-direction:row; gap:12px; align-items:stretch}
+    .eco-toggle{display:inline-flex; padding:5px; border-radius:999px}
+    .eco-toggle button{padding:0 20px; min-height:54px; border-radius:999px; font-size:14.5px}
     .searchbar{padding:7px 7px 7px 22px}
     .searchbar input{font-size:16.5px; padding:13px 0}
     .scan-go{padding:13px 26px}
-    .scan-meta{margin-top:16px; gap:12px; align-items:center}
+    .scan-meta{margin-top:14px; gap:10px}
     #scan-result{margin-top:22px}
     .placeholder{padding:52px 24px; font-size:15px}
     .error-box{margin-top:22px}
@@ -557,6 +573,7 @@
     .panel-title{font-size:18px}
     .searchbar{padding-left:16px}
     .scan-go{padding:11px 17px; font-size:14px}
+    .chips-label{display:none}
     .row{padding:14px 16px}
     .sig, .pipe, .paper{padding-left:14px; padding-right:14px}
     .term-body{font-size:11.5px; padding:2px 14px 14px}
@@ -565,11 +582,6 @@
   @media (max-width:520px){
     .stats.four{grid-template-columns:repeat(2,1fr)}
     .top-tag{display:none}
-    .scan-meta{display:block}
-    .seg{display:inline-flex; margin-bottom:10px}
-    .chips{flex-wrap:nowrap; overflow-x:auto; min-width:0; max-width:100%; padding-bottom:2px; scrollbar-width:none}
-    .chips::-webkit-scrollbar{display:none}
-    .chip{flex:none}
   }
   @media (prefers-reduced-motion:reduce){
     *, *::before, *::after{animation-duration:.001ms !important; transition-duration:.001ms !important}
@@ -620,17 +632,26 @@
 
   <!-- ============ SCANNER ============ -->
   <section class="panel active" id="tab-scanner" role="tabpanel">
-    <div class="searchbar">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="pkg-input" type="text" placeholder="Scan a package — reqeusts or requests==2.32.5" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Package name" />
-      <button class="scan-go" id="scan-btn" type="button">Scan</button>
+    <div class="scan-top">
+      <div class="eco-toggle" role="group" aria-label="Package ecosystem">
+        <button type="button" id="eco-pypi" class="active" data-eco="pypi" aria-pressed="true" title="Scan a PyPI (Python) package">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg>
+          <span>PyPI</span>
+        </button>
+        <button type="button" id="eco-npm" data-eco="npm" aria-pressed="false" title="Scan an npm (JavaScript) package">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-5 6 5 6"/><path d="m16 6 5 6-5 6"/><path d="m14 4-4 16"/></svg>
+          <span>npm</span>
+        </button>
+      </div>
+      <div class="searchbar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="pkg-input" type="text" placeholder="Scan a package — reqeusts or requests==2.32.5" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Package name" />
+        <button class="scan-go" id="scan-btn" type="button">Scan</button>
+      </div>
     </div>
     <div class="scan-meta">
-      <div class="seg" role="group" aria-label="Ecosystem">
-        <button type="button" id="eco-pypi" class="active" data-eco="pypi">PyPI</button>
-        <button type="button" id="eco-npm" data-eco="npm">npm</button>
-      </div>
-      <span class="chips" id="chips"></span>
+      <span class="chips-label">Examples</span>
+      <span class="chips" id="chips" role="group" aria-label="Example packages"></span>
     </div>
     <div id="scan-result">
       <div class="placeholder"><span class="spinner"></span> Scanning reqeusts…</div>
@@ -730,7 +751,7 @@
   "use strict";
   const $ = (id) => document.getElementById(id);
   const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const state = { eco: "pypi", tab: "scanner", demoMode: "on", demoRunId: 0, lastReceipt: null, demoDone: false, evalLoaded: false };
+  const state = { eco: "pypi", tab: "scanner", demoMode: "on", demoRunId: 0, lastReceipt: null, demoDone: false, evalLoaded: false, chips: [] };
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
   // ---------------- theme ----------------
@@ -771,31 +792,40 @@
   // ---------------- scanner ----------------
   function setEco(eco){
     state.eco = eco === "npm" ? "npm" : "pypi";
-    $("eco-pypi").classList.toggle("active", state.eco === "pypi");
-    $("eco-npm").classList.toggle("active", state.eco === "npm");
-    $("pkg-input").placeholder = state.eco === "npm"
-      ? "Scan a package — shopfront-ui or npm:lodash@4.17.15"
-      : "Scan a package — reqeusts or requests==2.32.5";
+    const isPypi = state.eco === "pypi";
+    $("eco-pypi").classList.toggle("active", isPypi);
+    $("eco-npm").classList.toggle("active", !isPypi);
+    $("eco-pypi").setAttribute("aria-pressed", isPypi ? "true" : "false");
+    $("eco-npm").setAttribute("aria-pressed", isPypi ? "false" : "true");
+    $("pkg-input").placeholder = isPypi
+      ? "Scan a package — reqeusts or requests==2.32.5"
+      : "Scan a package — shopfront-ui or npm:lodash@4.17.15";
+    if(state.chips.length) renderChips();
   }
   $("eco-pypi").addEventListener("click", () => setEco("pypi"));
   $("eco-npm").addEventListener("click", () => setEco("npm"));
   $("scan-btn").addEventListener("click", () => doScan());
   $("pkg-input").addEventListener("keydown", (e) => { if(e.key === "Enter"){ e.preventDefault(); doScan(); } });
 
+  function renderChips(){
+    const list = state.chips.filter(ch => (ch.ecosystem || "pypi") === state.eco);
+    $("chips").innerHTML = list.map(ch => {
+      const v = String(ch.chip || "ALLOW").split(" · ")[0].trim();
+      return '<button type="button" class="chip" data-eco="' + esc(ch.ecosystem) + '" data-name="' + esc(ch.name) + '" title="' + esc(ch.label) + '"><span class="dot d-' + esc(v) + '"></span>' + esc(ch.name) + '</button>';
+    }).join("");
+    $("chips").querySelectorAll(".chip").forEach(btn => btn.addEventListener("click", () => {
+      setEco(btn.dataset.eco);
+      $("pkg-input").value = btn.dataset.name;
+      doScan();
+    }));
+  }
+
   async function loadFixtures(){
     try {
       const res = await fetch("/api/fixtures");
       const data = await res.json();
-      const html = (data.chips || []).map(ch => {
-        const v = String(ch.chip || "ALLOW").split(" · ")[0].trim();
-        return '<button type="button" class="chip" data-eco="' + esc(ch.ecosystem) + '" data-name="' + esc(ch.name) + '" title="' + esc(ch.label) + '"><span class="dot d-' + esc(v) + '"></span>' + esc(ch.name) + '</button>';
-      }).join("");
-      $("chips").innerHTML = html;
-      $("chips").querySelectorAll(".chip").forEach(btn => btn.addEventListener("click", () => {
-        setEco(btn.dataset.eco);
-        $("pkg-input").value = btn.dataset.name;
-        doScan();
-      }));
+      state.chips = data.chips || [];
+      renderChips();
     } catch(e) {
       $("chips").innerHTML = '<span class="muted">fixtures unavailable</span>';
     }

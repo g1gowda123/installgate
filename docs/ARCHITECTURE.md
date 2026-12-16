@@ -30,7 +30,7 @@ agent/tool  ──▶  command parser ──▶  Scanner
 ## Directory layout
 ```
 hackthononline/
-├── docs/                  GOALS.md, RESEARCH.md, ARCHITECTURE.md, PROGRESS.md
+├── docs/                  GOALS.md, RESEARCH.md, ARCHITECTURE.md, PROGRESS.md, JUDGE_GUIDE.md, DEMO_SCRIPT.md, SUBMISSION_DRAFT.md, screenshots/
 ├── src/installgate/
 │   ├── __init__.py        version, package metadata
 │   ├── __main__.py        python -m installgate
@@ -52,6 +52,7 @@ hackthononline/
 ├── scripts/
 │   ├── bench.py           wrapper for our fixture eval
 │   └── agent_demo.py      scripted agent session (guard off/on) for CLI/video
+├── .github/workflows/     tests.yml (pytest CI)
 ├── tests/                 pytest suite (79 tests, offline fixtures)
 ├── pyproject.toml
 └── README.md
@@ -99,7 +100,7 @@ hackthononline/
 - **Responsive layout:** base column max 900 px; `@media (min-width:1024px)` switches to a 1120 px laptop grid; `@media (max-width:640px/520px)` compacts padding and makes chips horizontally scrollable.
 - **Hero:** headline + lede on the left; compact clickable **Paper results** card on the right (arXiv:2612.23238, labelled paper results). No disclaimer paragraph in the Method tab; attribution is via label, hero, and section headings.
 - **Tabs:** Miuix-style segmented TabRow — **Scan**, **Agent Demo**, **Audit Log**, **Method**.
-- **Scan:** pill search + ecosystem segmented control (PyPI/npm) + fixture chips with verdict dots. Verdict layout: sticky summary card (package, verdict badge, risk ring /100, meta, nearest-name suggestion) + evidence column (signals with points/severity/evidence, capped dependency tree with advisories, collapsible receipt JSON + copy).
+- **Scan:** prominent PyPI/npm toggle (blue active segment with icons) beside the pill search bar; **single-row**, ecosystem-filtered example chips with verdict dots (horizontally scrollable on narrow screens). Verdict layout: sticky summary card (package, verdict badge, risk ring /100, meta, nearest-name suggestion) + evidence column (signals with points/severity/evidence, capped dependency tree with advisories, collapsible receipt JSON + copy).
 - **Agent Demo:** Miuix switch for `InstallGate guard` (ON/OFF re-runs session), Run row, three stat tiles (attacks succeeded / blocked / guard latency), animated terminal, and grouped **Session trace** with verdict badges, signal chips and receipt IDs.
 - **Audit Log:** four stat tiles (total/allowed/warnings/blocked) + receipts table; clicking a row expands its full JSON receipt.
 - **Method:** our fixture-eval stats + `n=16` labelled eval table, then a laptop two-column grid: pipeline + signal catalogue on the left, research grounding papers + terminal CLI on the right.

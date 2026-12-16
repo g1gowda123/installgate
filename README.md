@@ -1,6 +1,10 @@
 # InstallGate
 
+![tests](https://github.com/g1gowda123/installgate/actions/workflows/tests.yml/badge.svg)
+
 **Antivirus for what AI coding agents install.**
+
+**Repo:** https://github.com/g1gowda123/installgate · **Judge / AI-reviewer guide (rubric map + claims ledger):** [`docs/JUDGE_GUIDE.md`](docs/JUDGE_GUIDE.md)
 
 AI coding agents now run `pip install` and `npm install` on their own — including **hallucinated**, **typosquatted** and **known-vulnerable** packages. InstallGate vets every install and its whole dependency tree **before it runs**, then shows a receipt.
 
@@ -20,6 +24,17 @@ Dark-first **Miuix / Xiaomi HyperOS**-inspired UI: 1120 px two-column laptop lay
 
 More screenshots (unguarded demo `04-demo-off.png`, mobile `08-mobile-hero.png`) in [`docs/screenshots/`](docs/screenshots/).
 Demo plan + Devfolio draft live in [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) and [`docs/SUBMISSION_DRAFT.md`](docs/SUBMISSION_DRAFT.md) (draft only — not submitted).
+
+### For judges & AI reviewers — quick orientation
+
+| What to know | Where to find it |
+|---|---|
+| **Canonical facts** (project, policy thresholds, stack, tests, paper vs our eval) | [`docs/JUDGE_GUIDE.md`](docs/JUDGE_GUIDE.md#canonical-facts-copy-safe) |
+| **3-minute demo path** (Agent Demo → Scan → Audit → Method) | [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md), [`docs/JUDGE_GUIDE.md`](docs/JUDGE_GUIDE.md#3-minute-evaluation-path) |
+| **Rubric mapping + claims ledger** (claim → source label → reproduce) | [`docs/JUDGE_GUIDE.md`](docs/JUDGE_GUIDE.md#rubric-mapping-likely-judging-criteria--evidence) |
+| **Architecture & code map** | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and below |
+| **Research grounding (6 arXiv papers)** | [`docs/RESEARCH.md`](docs/RESEARCH.md) and below |
+| **Verify in one command each** | `python -m pytest` (79 tests) · `installgate eval` (our fixture eval) · `installgate serve --port 8000` |
 
 ---
 
@@ -84,7 +99,7 @@ installgate eval                             # our deterministic fixture eval
 | **Agent-native signals** | Prompt-injection text aimed at agents in descriptions/READMEs, `curl … | bash` install instructions, and instructions that print tokens/secrets to stdout. Covers MCP-server and agent-skill packages. |
 | **Deterministic policy** | Signals carry points + severity. `score ≥ 60` or any `critical` signal ⇒ **BLOCK**; `score ≥ 25` ⇒ **WARN**; else **ALLOW**. |
 | **Evidence receipts** | Full receipt JSON (signals, evidence, dependency tree, score, latency, policy version, timestamp) stored in SQLite with a SHA-256 over canonical JSON. |
-| **Web UI + API** | FastAPI backend and a zero-build single-page UI in a Miuix/HyperOS-inspired style: laptop two-column layout + mobile layout, dark/light theme toggle, live scanner, agent demo with a guard switch, audit log, Method tab with eval table + research citations. |
+| **Web UI + API** | FastAPI backend and a zero-build single-page UI in a Miuix/HyperOS-inspired style: laptop two-column layout + mobile layout, dark/light theme toggle, live scanner with prominent PyPI/npm toggle and ecosystem-filtered one-line examples, agent demo with a guard switch, audit log, Method tab with eval table + research citations. |
 | **CLI** | `check`, `guard`, `eval`, `serve`. |
 
 ### Non-goals (48h scope)
@@ -182,7 +197,7 @@ agent/tool  ──▶  command parser ──▶  Scanner
 ### Project layout
 
 ```
-├── docs/                  GOALS.md, RESEARCH.md, ARCHITECTURE.md, PROGRESS.md
+├── docs/                  GOALS.md, RESEARCH.md, ARCHITECTURE.md, PROGRESS.md, JUDGE_GUIDE.md, DEMO_SCRIPT.md, SUBMISSION_DRAFT.md
 ├── src/installgate/
 │   ├── models.py          dataclasses: PackageRef, Signal, Vuln, DependencyNode, Receipt
 │   ├── commands.py        install-command parser
@@ -200,7 +215,8 @@ agent/tool  ──▶  command parser ──▶  Scanner
 │       ├── app.py         FastAPI app
 │       └── static/index.html   zero-build single-page UI
 ├── scripts/               bench.py, agent_demo.py wrappers
-├── tests/                 pytest suite (offline, fixtures)
+├── .github/workflows/     tests.yml (pytest CI)
+├── tests/                 pytest suite (79 tests, offline fixtures)
 └── pyproject.toml
 ```
 

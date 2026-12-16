@@ -1,8 +1,12 @@
 # InstallGate — Goals & Context (read me first)
 
-> This file exists so that no matter how large the context gets, the mission, scope,
-> deadline and winning criteria are never forgotten. Re-read this + `PROGRESS.md`
-> at the start of every work session.
+> This file exists so that no larger context gets lost: mission, scope, deadline and
+> winning criteria stay here. Re-read this + `PROGRESS.md` at the start of every work session.
+>
+> **Build status (16 Dec 2026):** MVP complete locally, public GitHub repo pushed
+> (https://github.com/g1gowda123/installgate), 79 tests passing. Remaining external steps:
+> hosted URL, 90-sec video, Devfolio submission (explicitly on hold until Jeevan says go).
+> See `JUDGE_GUIDE.md` for rubric map + claims ledger.
 
 ## 1. The event
 
@@ -63,25 +67,25 @@ labelled "our demo eval". Never blur the two.
 
 ## 4. Product scope
 
-### Must-have MVP (winning core)
-- [ ] Python package `installgate` with clean CLI (`check`, `guard`, `serve`, `eval`)
-- [ ] Registry clients for **PyPI** + **npm** (live APIs, with caching + offline demo fixtures)
-- [ ] Install-command parser (`pip install ...`, `npm install ...`, `pnpm add`, `yarn add`, `uv add`)
-- [ ] Detection signals:
-  - [ ] package hallucinated / not found (suggest near known names)
-  - [ ] typosquat / lookalike of popular packages (edit distance + separator tricks)
-  - [ ] newly published / single-release / low-adoption package
-  - [ ] suspicious install scripts (npm `preinstall`/`install`/`postinstall`; static patterns like `curl|bash`, `wget`, `base64`, `eval`, `child_process`, `process.env`, `.npmrc`, `.ssh`, outbound requests)
-  - [ ] vulnerable dependency (full dependency tree checked against OSV advisories; cap depth/width)
-  - [ ] weak metadata / mismatch (no license, no repo, brand-new author, etc.)
-  - [ ] MCP-package / agent-skill red flags (tool-description prompt injection, `curl|bash` install instructions, credentials printed to stdout)
-- [ ] Deterministic policy → **ALLOW / WARN / BLOCK** + risk score 0–100, **no LLM in decision path**
-- [ ] Evidence receipts: reasons, evidence, dependency tree, timestamp, policy version, receipt ID + SHA-256. SQLite audit ledger.
-- [ ] Web app: landing hero + live **Package Scanner** + **Agent Demo (Guard OFF vs ON)** + **Audit Log** + **Eval / How it works**
-- [ ] Demo fixtures (deterministic, offline-safe) for risky + clean packages
-- [ ] Automated tests (pytest) covering parser, signals, policy, scanner, API
-- [ ] README with arXiv citations, architecture, quickstart, metrics table, screenshots
-- [ ] 90-second demo video + Devfolio project page draft
+### Must-have MVP (winning core) — built
+- [x] Python package `installgate` with clean CLI (`check`, `guard`, `serve`, `eval`)
+- [x] Registry clients for **PyPI** + **npm** (live APIs, with caching + offline demo fixtures)
+- [x] Install-command parser (`pip install ...`, `npm install ...`, `pnpm add`, `yarn add`, `uv add`)
+- [x] Detection signals:
+  - [x] package hallucinated / not found (suggest near known names)
+  - [x] typosquat / lookalike of popular packages (edit distance + separator tricks)
+  - [x] newly published / single-release / low-adoption package
+  - [x] suspicious install scripts (npm `preinstall`/`install`/`postinstall`; static patterns like `curl|bash`, `wget`, `base64`, `eval`, `child_process`, `process.env`, `.npmrc`, `.ssh`, outbound requests)
+  - [x] vulnerable dependency (full dependency tree checked against OSV advisories; cap depth/width)
+  - [x] weak metadata / mismatch (no license, no repo, brand-new author, etc.)
+  - [x] MCP-package / agent-skill red flags (tool-description prompt injection, `curl|bash` install instructions, credentials printed to stdout)
+- [x] Deterministic policy → **ALLOW / WARN / BLOCK** + risk score 0–100, **no LLM in decision path**
+- [x] Evidence receipts: reasons, evidence, dependency tree, timestamp, policy version, receipt ID + SHA-256. SQLite audit ledger.
+- [x] Web app: landing hero + live **Package Scanner** + **Agent Demo (Guard OFF vs ON)** + **Audit Log** + **Method & evidence** (Miuix-style, laptop + mobile layout, dark/light theme)
+- [x] Demo fixtures (deterministic, offline-safe) for risky + clean packages
+- [x] Automated tests (pytest) covering parser, signals, policy, scanner, API, CLI
+- [x] README with arXiv citations, architecture, quickstart, metrics table, screenshots + `docs/JUDGE_GUIDE.md`
+- [ ] 90-second demo video + final Devfolio page submission (held pending Jeevan's go-ahead)
 
 ### Stretch (only after MVP is solid)
 - [ ] MCP server packages tab and Agent Skills tab in UI (with fixtures)
@@ -114,13 +118,13 @@ labelled "our demo eval". Never blur the two.
 
 ## 6. Submission checklist (must all be true before deadline)
 
-- [ ] Public GitHub repo with README + citations + tests passing
+- [x] Public GitHub repo with README + citations + tests passing (CI workflow added)
 - [ ] Hosted one-click live demo URL (or local demo + video if hosting blocked)
 - [ ] 90-second demo video uploaded (unlisted YouTube / Drive / Loom)
-- [ ] Cover image / screenshots (nice UI)
+- [ ] Cover image / screenshots (screenshots done in `docs/screenshots/`; cover image TBD)
 - [ ] Devfolio project page filled: name, tagline, description, tech stack, links, video
-- [ ] Devfolio draft submitted early; update until freeze
-- [ ] Verify from a logged-out browser / phone-sized viewport
+- [ ] Devfolio draft submitted early (explicit hold: wait for Jeevan's go-ahead)
+- [ ] Verify from a logged-out browser / phone-sized viewport (phone viewport verified locally)
 
 ## 7. Assets & environment
 

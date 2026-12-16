@@ -32,9 +32,12 @@ Started Wed 16 Dec 2026 ~20:15 IST.
 - [x] README with arXiv citations + regenerated screenshots (`01`–`09`) + metrics
 - [x] 90-sec video shot list updated for the Miuix laptop UI (`docs/DEMO_SCRIPT.md`)
 
+- [x] **Compact scanner controls:** prominent blue **PyPI / npm** toggle beside the search pill; example chips filtered per ecosystem and rendered on a single scrollable row instead of two wrapped lines
+- **Public GitHub repo:** https://github.com/g1gowda123/installgate (pushed `main`, CI workflow `.github/workflows/tests.yml`)
+- **AI/human judge docs:** `docs/JUDGE_GUIDE.md` with canonical facts, 3-minute path, rubric mapping, claims ledger, verification commands and code map; README quick-orientation table
+
 ## Remaining (external — await explicit user go-ahead)
-- [ ] `gh auth login` → create GitHub repo `installgate` → push `main` (currently local git only, nothing pushed)
-- [ ] Deploy prepared public URL / tunnel
+- [ ] Deploy prepared public URL / tunnel (and set repo homepage if deployed)
 - [ ] Record 90-sec video per `docs/DEMO_SCRIPT.md`
 - [ ] Fill links in `docs/SUBMISSION_DRAFT.md`
 - [ ] **Do not submit to Devfolio until user explicitly says so.**

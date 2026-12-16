@@ -82,7 +82,7 @@ existence-only baseline).
 ### Links / assets (fill once created)
 
 - Live demo URL: TBD (not yet publicly deployed)
-- GitHub repo: TBD (not yet created/pushed)
+- GitHub repo: https://github.com/g1gowda123/installgate
 - Demo video (90s): TBD
 - Cover image: TBD
 
