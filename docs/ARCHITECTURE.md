@@ -48,11 +48,11 @@ hackthononline/
 │   ├── fixtures/          registry.json + osv.json (deterministic demo)
 │   └── web/
 │       ├── app.py         FastAPI app + API routes + static serving
-│       └── static/index.html  single-page UI (Scanner, Agent Demo, Audit, Eval, Docs)
+│       └── static/index.html  single-page UI (Scan, Agent Demo, Audit Log, Method; Miuix-style, dark/light theme, laptop + mobile layouts)
 ├── scripts/
 │   ├── bench.py           wrapper for our fixture eval
 │   └── agent_demo.py      scripted agent session (guard off/on) for CLI/video
-├── tests/                 pytest suite (74 tests, offline fixtures)
+├── tests/                 pytest suite (79 tests, offline fixtures)
 ├── pyproject.toml
 └── README.md
 ```
@@ -94,12 +94,15 @@ hackthononline/
 3. HTTP results cached in-process + optional SQLite/JSON cache in `data/cache.json` (TTL 1h) to make repeat demos fast and robust.
 4. On network error: fall back to bundled clean snapshots (for common clean examples) or return `unreachable` status.
 
-## Frontend pages
-- **Hero:** title, one-liner, buttons (`Open scanner`, `Watch the agent demo`), metric strip (paper stats with citation + our eval stats), "Research grounding" citations.
-- **Scanner:** ecosystem/name input + example chips; verdict panel (ALLOW/WARN/BLOCK), score dial, evidence cards, dependency tree, receipt JSON copy.
-- **Agent Demo:** toggle Guard OFF/ON; terminal transcript animation; on/off run uses same 4 installs (2 risky, 2 benign), streaming results with verdict chips; callout of attack success guard off vs blocked guard on.
-- **Audit Log:** receipts table.
-- **Eval & How it works:** our fixture eval table (recall/precision/latency), signal catalogue, architecture blurb, arXiv references.
+## Frontend pages (Miuix/HyperOS-inspired SPA, zero build step)
+- **Theme system:** CSS custom properties on `:root` (dark default: black `#000` background, `#1a1a1a`/`#242424` surfaces, `#3482ff` primary) and `:root[data-theme="light"]`; top-bar sun/moon toggle persists choice in `localStorage` (`installgate-theme`), initial value falls back to `prefers-color-scheme`; inline head script applies theme before first paint.
+- **Responsive layout:** base column max 900 px; `@media (min-width:1024px)` switches to a 1120 px laptop grid; `@media (max-width:640px/520px)` compacts padding and makes chips horizontally scrollable.
+- **Hero:** headline + lede on the left; compact clickable **Paper results** card on the right (arXiv:2612.23238, labelled paper results). No disclaimer paragraph in the Method tab; attribution is via label, hero, and section headings.
+- **Tabs:** Miuix-style segmented TabRow — **Scan**, **Agent Demo**, **Audit Log**, **Method**.
+- **Scan:** pill search + ecosystem segmented control (PyPI/npm) + fixture chips with verdict dots. Verdict layout: sticky summary card (package, verdict badge, risk ring /100, meta, nearest-name suggestion) + evidence column (signals with points/severity/evidence, capped dependency tree with advisories, collapsible receipt JSON + copy).
+- **Agent Demo:** Miuix switch for `InstallGate guard` (ON/OFF re-runs session), Run row, three stat tiles (attacks succeeded / blocked / guard latency), animated terminal, and grouped **Session trace** with verdict badges, signal chips and receipt IDs.
+- **Audit Log:** four stat tiles (total/allowed/warnings/blocked) + receipts table; clicking a row expands its full JSON receipt.
+- **Method:** our fixture-eval stats + `n=16` labelled eval table, then a laptop two-column grid: pipeline + signal catalogue on the left, research grounding papers + terminal CLI on the right.
 
 ## Testing & eval protocol
 - Unit tests offline using fixtures: command parsing, name distance, typosquat detection, install-script patterns, MCP/skill signals, policy thresholds, scanner tree scan, API (TestClient), receipt hashing, store.

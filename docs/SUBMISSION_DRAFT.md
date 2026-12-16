@@ -36,13 +36,14 @@ one-command implementation that works for both PyPI and npm and leaves evidence 
 - **Policy v1.0:** score ≥ 60 or any critical signal ⇒ BLOCK; ≥ 25 ⇒ WARN; else ALLOW.
 - **Receipts + SQLite audit ledger:** evidence, dependency tree, score, latency, policy version,
   timestamp, SHA-256 hash. Raw JSON downloadable/copyable.
-- **Web UI + API + CLI:** live scanner, guard-off/on agent demo, audit log, eval & method with
-  citations; `installgate check | guard | eval | serve`.
+- **Web UI + API + CLI:** Miuix/HyperOS-inspired responsive web UI (laptop two-column layout,
+  mobile layout, dark/light theme toggle) with live scanner, guard-switch agent demo, audit log,
+  and Method/eval view with research citations; `installgate check | guard | eval | serve`.
 
 ### How we built it
 
 Python 3.14, FastAPI + Uvicorn, httpx, SQLite, Pydantic, pytest; zero-build vanilla HTML/CSS/JS
-single-page UI. Deterministic rule engine — no model calls in the decision path. Bundled fixtures
+single-page UI in a Miuix/Xiaomi HyperOS-inspired style with dark and light themes. Deterministic rule engine — no model calls in the decision path. Bundled fixtures
 keep the demo deterministic and offline-safe while live PyPI/npm/OSV lookups handle arbitrary
 packages. Architecture and signal catalogue in README and `docs/ARCHITECTURE.md`.
 

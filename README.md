@@ -8,13 +8,17 @@ AI coding agents now run `pip install` and `npm install` on their own — includ
 
 ![InstallGate landing page](docs/screenshots/01-hero.png)
 
+Dark-first **Miuix / Xiaomi HyperOS**-inspired UI: 1120 px two-column laptop layout at ≥1024 px, stacked mobile layout below 640 px, and a light-mode toggle in the top bar (initial theme follows `prefers-color-scheme`, choice persisted in `localStorage`).
+
 | Scanner verdict | Guarded agent demo |
 |---|---|
 | ![Scanner](docs/screenshots/02-scanner.png) | ![Agent demo](docs/screenshots/03-demo-on.png) |
-| **Audit log** | **Eval & method** |
-| ![Audit log](docs/screenshots/05-audit.png) | ![Eval](docs/screenshots/06-eval.png) |
+| **Audit log** | **Method & evidence** |
+| ![Audit log](docs/screenshots/05-audit.png) | ![Method](docs/screenshots/06-eval.png) |
+| **Method — pipeline, signals & papers (laptop)** | **Light mode** |
+| ![Method grid](docs/screenshots/07-method-grid.png) | ![Light mode](docs/screenshots/09-light-mode.png) |
 
-More screenshots (unguarded demo, mobile) in [`docs/screenshots/`](docs/screenshots/).
+More screenshots (unguarded demo `04-demo-off.png`, mobile `08-mobile-hero.png`) in [`docs/screenshots/`](docs/screenshots/).
 Demo plan + Devfolio draft live in [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) and [`docs/SUBMISSION_DRAFT.md`](docs/SUBMISSION_DRAFT.md) (draft only — not submitted).
 
 ---
@@ -80,7 +84,7 @@ installgate eval                             # our deterministic fixture eval
 | **Agent-native signals** | Prompt-injection text aimed at agents in descriptions/READMEs, `curl … | bash` install instructions, and instructions that print tokens/secrets to stdout. Covers MCP-server and agent-skill packages. |
 | **Deterministic policy** | Signals carry points + severity. `score ≥ 60` or any `critical` signal ⇒ **BLOCK**; `score ≥ 25` ⇒ **WARN**; else **ALLOW**. |
 | **Evidence receipts** | Full receipt JSON (signals, evidence, dependency tree, score, latency, policy version, timestamp) stored in SQLite with a SHA-256 over canonical JSON. |
-| **Web UI + API** | FastAPI backend and a zero-build single-page UI: live scanner, guard-off/on agent demo, audit log, eval & method + research citations. |
+| **Web UI + API** | FastAPI backend and a zero-build single-page UI in a Miuix/HyperOS-inspired style: laptop two-column layout + mobile layout, dark/light theme toggle, live scanner, agent demo with a guard switch, audit log, Method tab with eval table + research citations. |
 | **CLI** | `check`, `guard`, `eval`, `serve`. |
 
 ### Non-goals (48h scope)
@@ -134,9 +138,9 @@ More detail and other papers we considered live in [`docs/RESEARCH.md`](docs/RES
 | Recall (risky flagged WARN/BLOCK) | 100.0% (8/8) | 12.5% (1/8) |
 | Precision | 100.0% (8/8) | 100.0% (1/1) |
 | Benign allowed (specificity) | 100.0% (8/8) | 100.0% (8/8) |
-| Median fixture latency | ~0.5 ms offline (max 3 ms) | — |
+| Median fixture latency | ≈1 ms offline (single-digit ms max; varies per run) | — |
 
-**Honesty note:** fixtures are handcrafted to exercise every signal and run offline; they are not a real-world prevalence benchmark. The 100% recall / 78.5% precision / 1.25–1.42 s numbers in the hero are **the paper's** results on arXiv:2612.23238, and the UI labels them as such.
+**Honesty note:** fixtures are handcrafted to exercise every signal and run offline; they are not a real-world prevalence benchmark. The 100% recall / 78.5% precision / 1.25–1.42 s numbers in the paper-results card are **the paper's** results on arXiv:2612.23238, and the UI labels them as such.
 
 ---
 

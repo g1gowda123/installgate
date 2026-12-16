@@ -80,14 +80,16 @@ def _parse_ref(text: str, default_ecosystem: str = "pypi") -> list[PackageRef]:
         ecosystem, rest = default_ecosystem, raw
     version = None
     name = rest
-    if version.startswith("@"):
+    if rest.startswith("@"):
         # scoped npm @scope/name@version
         idx = rest.find("@", 1)
         if idx != -1:
             name, version = rest[:idx], rest[idx + 1:]
-    else:
-        if "@" in rest:
-            name, version = rest.split("@", 1)
+    elif "==" in rest:
+        # pip style pin: name==version
+        name, version = rest.split("==", 1)
+    elif "@" in rest:
+        name, version = rest.split("@", 1)
     if not name.strip():
         raise ValueError(f"could not parse package reference: {text!r}")
     return [PackageRef(ecosystem=ecosystem, name=name.strip(), version=(version or "").strip() or None)]
