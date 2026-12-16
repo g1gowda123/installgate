@@ -38,7 +38,7 @@
 2. **Agent Demo:** guard ON → 0 attacks succeeded, 3 blocked, 2 benign allowed; flip switch OFF
    → 3 attacks succeeded, 0 blocked. Every guarded install shows verdict, score, latency, top
    signal chips and a receipt ID in the Session trace.
-3. **Scan:** default `reqeusts` → BLOCK 80 (TYPOSQUAT +50, NEW_PACKAGE +20, WEAK_METADATA +10);
+3. **Scan:** default `reqeusts` → BLOCK 80 (TYPOSQUAT +50, NEW_PACKAGE +20, WEAK_METADATA +10). Click any signal to expand its evidence, severity/weight, detector source, policy effect and why it matters;
    switch to **npm** → `shopfront-ui` → BLOCK 72 with transitive `lodash@4.17.15` carrying two
    OSV advisories; `legacy-chart-widget` → WARN 42 (transitive CVEs only); `requests` /
    `lodash` → ALLOW 0.
@@ -54,7 +54,7 @@
 | Problem relevance / impact | Directly addresses OWASP ASI04 agentic supply-chain risk; one-liner is immediately legible; reusable after the hackathon | README top, `docs/GOALS.md`, `docs/RESEARCH.md` |
 | Research grounding / novelty | Built on fresh Dec 2026 arXiv papers; deterministic LLM-free policy at the agent tool boundary; extends paper's PyPI reference to npm + PyPI, receipts, agent-native signals | README research section, Method tab, `docs/RESEARCH.md` |
 | Technical depth | Command parser (9+ install forms), registry + OSV clients, capped BFS dependency tree, typosquat Damerau–Levenshtein, install-script static analysis, prompt-injection/agent-skill signals, SHA-256 receipts, SQLite ledger | `src/installgate/`, `docs/ARCHITECTURE.md` |
-| Working demo | Zero-build SPA + FastAPI; Miuix/HyperOS-inspired dark/light responsive UI; live scanner, guard-switch agent demo, audit log, Method tab; offline-safe fixtures | Screenshots `docs/screenshots/01`–`09`, `docs/DEMO_SCRIPT.md` |
+| Working demo | Zero-build SPA + FastAPI; expressive Miuix/HyperOS-inspired dark-by-default (light toggle) responsive UI; live scanner with click-to-expand signal explanations, guard-switch agent demo, audit log, Method tab; offline-safe fixtures | Screenshots `docs/screenshots/01`–`10`, `docs/DEMO_SCRIPT.md` |
 | Security & honesty | Paper vs our-eval numbers labelled separately everywhere; fail-closed to WARN; no real execution/detonation; evidence strings per signal; bounded latency | README honesty note, UI labels, `tests/` |
 | Code quality / tests | 79 pytest tests, offline fixtures, CI workflow, custom regression tests for CLI parser, clear module boundaries | `tests/`, `.github/workflows/tests.yml`, `pytest` |
 | Docs & reproducibility | README, architecture, research, progress log, demo script, submission draft, this guide; one-command quickstart; HTTP API table | `README.md`, `docs/` |

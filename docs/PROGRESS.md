@@ -25,7 +25,9 @@ Started Wed 16 Dec 2026 ~20:15 IST.
 - [x] FastAPI app + endpoints (`/`, `/api/health`, `/api/scan`, `/api/scan/command`, `/api/receipts`, `/api/eval`, `/api/demo/session`, `/api/fixtures`)
 - [x] Frontend SPA — restyled in **Miuix / Xiaomi HyperOS** aesthetic (pure black surfaces, rounded cards, blue `#3482ff` accent, MiSans/Inter stack); tabs **Scan · Agent Demo · Audit Log · Method**
 - [x] **Responsive laptop layout** (≥1024 px → 1120 px grid, two-column hero + verdict summary/evidence, two-column Agent Demo + Session trace, two-column Method catalogue/research) and mobile layout (≤640/520 px)
-- [x] **Light mode toggle** in top bar (sun/moon), persisted in `localStorage`, initial theme follows `prefers-color-scheme`, semantic CSS variables for both themes
+- [x] **Light mode toggle** in top bar (sun/moon), persisted in `localStorage`; **dark is the default** regardless of OS preference; semantic CSS variables for both themes
+- [x] **Expressive UI pass:** color-coded verdict surfaces (BLOCK red / WARN amber / ALLOW green), verdict + outcome icons, icon tiles for signals/stats/dependency nodes, hero feature chips + three-stat paper card, icon tabs with blue active pill, demo result banner + colored terminal dots + per-step status icons, audit/eval stat icons
+- [x] **Click-to-expand risk signals:** every signal row opens evidence, severity/weight, detector source, policy effect and a "why it matters" explanation (keyboard-accessible button with `aria-expanded`)
 - [x] UI polish: paper-results card in hero (labelled as paper), agent demo guard switch + session trace, audit row expand JSON, Method stats/eval table/pipeline/signal catalogue/research papers/CLI; verbose disclaimer block removed
 - [x] Tests: **79 pytest tests passing** (offline fixtures; includes new `tests/test_cli.py` regression tests)
 - [x] `scripts/bench.py` eval + `scripts/agent_demo.py` terminal demo
@@ -49,7 +51,9 @@ Started Wed 16 Dec 2026 ~20:15 IST.
 - **2026-12-16:** Single-page vanilla HTML/CSS/JS served by FastAPI for zero build-step reliability.
 - **2026-12-16:** **UI restyle** after user rejected generic/neon hero: Miuix/HyperOS dark aesthetic only (no neon/gradients/grid, no neo-brutalism), compact clickable paper-results card instead of stat row, removed "no LLM" from hero, renamed tabs **Scan · Agent Demo · Audit Log · Method**, replaced demo mode buttons with a Miuix switch and session trace; Method timer note removed.
 - **2026-12-16:** **Laptop-size UI** added after user feedback that the 900 px column wasted laptop screens: `@media (min-width:1024px)` 1120 px layout with two-column hero, verdict (sticky summary + evidence), Agent Demo, and Method grids.
-- **2026-12-16:** **Light mode** added after user request: semantic CSS variables for dark/light, top-bar toggle with `aria-label`/`title`, `localStorage` persistence, `prefers-color-scheme` fallback, `<meta name="theme-color">` updates.
+- **2026-12-16:** **Light mode** added after user request: semantic CSS variables for dark/light, top-bar toggle with `aria-label`/`title`, `localStorage` persistence. **Dark is the default** — OS `prefers-color-scheme` is intentionally ignored; only an explicit user toggle stores light mode.
+- **2026-12-16:** **Expressive UI pass** after user asked whether the UI was expressive: color-coded verdict surfaces, iconography, hero feature chips, stat icons, demo banner, click-to-expand signal details. Still Miuix/HyperOS: flat surfaces, large radii, no gradients/neon/neo-brutalism.
+- **2026-12-16:** Custodian (prior project) was **not** reused in code — InstallGate is Python/FastAPI with no shared files or runtime dependencies. Only high-level security patterns were carried over: deterministic enforcement outside the model, explainable decisions and tamper-evident SHA-256 audit receipts.
 - **2026-12-16:** **Do not submit to Devfolio until user explicitly says so** (user instruction). `docs/SUBMISSION_DRAFT.md` is a draft only; do not use the Devfolio dashboard submit flow until Jeevan gives the word.
 
 ## Risks / watchouts

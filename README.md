@@ -12,7 +12,7 @@ AI coding agents now run `pip install` and `npm install` on their own — includ
 
 ![InstallGate landing page](docs/screenshots/01-hero.png)
 
-Dark-first **Miuix / Xiaomi HyperOS**-inspired UI: 1120 px two-column laptop layout at ≥1024 px, stacked mobile layout below 640 px, and a light-mode toggle in the top bar (initial theme follows `prefers-color-scheme`, choice persisted in `localStorage`).
+Dark-by-default **Miuix / Xiaomi HyperOS**-inspired UI with color-coded verdicts, icon tiles and click-to-expand signal evidence: 1120 px two-column laptop layout at ≥1024 px, stacked mobile layout below 640 px, and a light-mode toggle in the top bar (choice persisted in `localStorage`; dark is always the default).
 
 | Scanner verdict | Guarded agent demo |
 |---|---|
@@ -21,6 +21,8 @@ Dark-first **Miuix / Xiaomi HyperOS**-inspired UI: 1120 px two-column laptop lay
 | ![Audit log](docs/screenshots/05-audit.png) | ![Method](docs/screenshots/06-eval.png) |
 | **Method — pipeline, signals & papers (laptop)** | **Light mode** |
 | ![Method grid](docs/screenshots/07-method-grid.png) | ![Light mode](docs/screenshots/09-light-mode.png) |
+| **Risk signal expanded (click any signal)** | |
+| ![Signal detail](docs/screenshots/10-signal-detail.png) | |
 
 More screenshots (unguarded demo `04-demo-off.png`, mobile `08-mobile-hero.png`) in [`docs/screenshots/`](docs/screenshots/).
 Demo plan + Devfolio draft live in [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) and [`docs/SUBMISSION_DRAFT.md`](docs/SUBMISSION_DRAFT.md) (draft only — not submitted).
