@@ -1,0 +1,26 @@
+{
+  "_readme": "Offline OSV advisory fixtures for the InstallGate demo eval. Keys are <ecosystem>:<name>@<version>. Empty lists are intentional (clean snapshot).",
+  "npm:lodash@4.17.15": [
+    {
+      "id": "GHSA-p6mc-m468-83gw",
+      "summary": "Prototype Pollution in lodash (CVE-2020-8203)",
+      "severity": "high",
+      "aliases": ["CVE-2020-8203"]
+    },
+    {
+      "id": "GHSA-35jh-r3h4-6jhm",
+      "summary": "Command Injection in lodash template (CVE-2021-23337)",
+      "severity": "medium",
+      "aliases": ["CVE-2021-23337"]
+    }
+  ],
+  "npm:lodash@4.17.21": [],
+  "npm:minimist@0.0.1": [
+    {
+      "id": "GHSA-vh95-rmgr-6w4m",
+      "summary": "Prototype Pollution in minimist (CVE-2020-7598)",
+      "severity": "high",
+      "aliases": ["CVE-2020-7598"]
+    }
+  ]
+}

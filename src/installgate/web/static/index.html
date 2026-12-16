@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>InstallGate — Antivirus for what AI coding agents install</title>
+<meta name="description" content="AI coding agents install packages on their own — including hallucinated, typosquatted and known-vulnerable ones. InstallGate vets every install and its whole dependency tree before it runs, and shows a receipt." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 5 55 14v17c0 14-9.5 23.5-23 28C18.5 54.5 9 45 9 31V14z' fill='%230b1324' stroke='%235cc8ff' stroke-width='3'/%3E%3Cpath d='M22 32l7 7 14-15' fill='none' stroke='%233ce08f' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<style>
+  :root{
+    --bg:#060a13; --bg2:#0a1120; --panel:#0d1526; --panel2:#111b31; --panel3:#0a1222;
+    --line:rgba(140,165,210,.14); --line2:rgba(140,165,210,.26);
+    --text:#e9efff; --muted:#8a9bbd; --dim:#5f7194;
+    --green:#3ce08f; --amber:#ffc057; --red:#ff5d7e; --cyan:#5cc8ff; --violet:#9b87ff;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:var(--sans); color:var(--text); background:var(--bg);
+    -webkit-font-smoothing:antialiased; line-height:1.5; overflow-x:hidden;
+    background-image:
+      radial-gradient(900px 520px at 12% -10%, rgba(92,200,255,.14), transparent 60%),
+      radial-gradient(760px 480px at 88% -6%, rgba(155,135,255,.13), transparent 60%),
+      radial-gradient(700px 500px at 50% 110%, rgba(60,224,143,.06), transparent 60%);
+    background-attachment:fixed;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.35;
+    background-image:linear-gradient(rgba(140,165,210,.055) 1px, transparent 1px),linear-gradient(90deg, rgba(140,165,210,.055) 1px, transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse 90% 60% at 50% 0%, #000 20%, transparent 80%);
+    -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%, #000 20%, transparent 80%);
+  }
+  a{color:var(--cyan); text-decoration:none}
+  a:hover{text-decoration:underline}
+  code,pre,.mono{font-family:var(--mono)}
+  button{font-family:inherit}
+  ::selection{background:rgba(92,200,255,.3)}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky; top:0; z-index:50; display:flex; align-items:center; gap:18px;
+    padding:12px 28px; border-bottom:1px solid var(--line);
+    background:rgba(6,10,19,.93); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:-.02em; font-size:18px; color:var(--text)}
+  .brand svg{flex:none}
+  .brand small{font-weight:500; font-size:10.5px; color:var(--dim); letter-spacing:.08em; text-transform:uppercase; margin-left:2px}
+  .nav-links{display:flex; gap:4px; margin-left:auto; align-items:center}
+  .nav-link{
+    background:transparent; border:0; color:var(--muted); font-size:13.5px; font-weight:500;
+    padding:8px 12px; border-radius:9px; cursor:pointer;
+  }
+  .nav-link:hover{color:var(--text); background:rgba(140,165,210,.08)}
+  .nav-badge{
+    font-size:11.5px; font-family:var(--mono); color:#bcd3ff; padding:6px 10px; border-radius:999px;
+    border:1px solid var(--line2); background:rgba(92,200,255,.07); white-space:nowrap;
+  }
+  @media (max-width:760px){ .nav-badge{display:none} nav{padding:12px 16px} .nav-link{padding:8px} }
+  @media (max-width:640px){ .nav-links{display:none} }
+
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px; position:relative; z-index:1}
+
+  /* ---------- hero ---------- */
+  .hero{padding:64px 24px 22px}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:9px; font-size:12.5px; font-family:var(--mono);
+    color:#b8ccf5; border:1px solid var(--line2); background:rgba(13,21,38,.72);
+    padding:7px 12px; border-radius:999px; margin-bottom:20px;
+  }
+  .pulse{width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 0 0 rgba(60,224,143,.55); animation:pulse 2.2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 7px rgba(60,224,143,0)}100%{box-shadow:0 0 0 0 rgba(60,224,143,0)}}
+  h1{
+    font-size:clamp(2.5rem,6.4vw,4.35rem); line-height:1.03; letter-spacing:-.035em;
+    margin:0 0 18px; font-weight:800; max-width:980px;
+  }
+  .grad{
+    background:linear-gradient(100deg, #5cc8ff 0%, #9b87ff 48%, #3ce08f 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .lede{font-size:clamp(1rem,1.6vw,1.17rem); color:#a9b9d8; max-width:760px; margin:0 0 26px; line-height:1.65}
+  .lede strong{color:var(--text); font-weight:600}
+  .cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:40px}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; border-radius:12px; padding:12px 18px;
+    font-weight:700; font-size:14.5px; cursor:pointer; border:1px solid transparent; transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:linear-gradient(120deg,#dce9ff,#ffffff); color:#071022; box-shadow:0 10px 30px rgba(140,190,255,.16)}
+  .btn-primary:hover{box-shadow:0 12px 36px rgba(140,190,255,.28)}
+  .btn-ghost{background:rgba(13,21,38,.7); color:var(--text); border-color:var(--line2)}
+  .btn-ghost:hover{background:rgba(17,27,49,.9); border-color:rgba(140,165,210,.42)}
+  .btn:disabled{opacity:.55; cursor:default}
+  .btn-sm{padding:9px 13px; font-size:13px; border-radius:10px}
+
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+  .stat{
+    background:linear-gradient(180deg, rgba(17,27,49,.72), rgba(11,18,32,.72));
+    border:1px solid var(--line); border-radius:16px; padding:16px 16px 15px; position:relative; overflow:hidden;
+  }
+  .stat::before{content:""; position:absolute; left:0; top:0; height:2px; width:100%; background:linear-gradient(90deg, var(--cyan), var(--violet)); opacity:.75}
+  .stat:nth-child(2)::before{background:linear-gradient(90deg, var(--violet), var(--red))}
+  .stat:nth-child(3)::before{background:linear-gradient(90deg, var(--amber), var(--cyan))}
+  .stat:nth-child(4)::before{background:linear-gradient(90deg, var(--green), var(--cyan))}
+  .stat .val{font-size:clamp(1.45rem,2.5vw,1.95rem); font-weight:800; letter-spacing:-.03em; line-height:1.1}
+  .stat .lbl{font-size:12.5px; font-weight:600; color:#c4d2ee; margin-top:4px}
+  .stat .note{font-size:11.5px; color:var(--dim); margin-top:6px; line-height:1.45}
+  @media (max-width:980px){ .stats{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:520px){ .stats{grid-template-columns:1fr} .hero{padding-top:44px} }
+
+  /* ---------- console ---------- */
+  .console{
+    margin:28px 0 30px; border:1px solid var(--line2); border-radius:22px; overflow:hidden;
+    background:linear-gradient(180deg, rgba(15,24,43,.96), rgba(9,15,28,.97));
+    box-shadow:0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .tabs{display:flex; gap:4px; padding:9px; border-bottom:1px solid var(--line); background:rgba(8,13,25,.7); flex-wrap:wrap}
+  .tab-btn{
+    display:inline-flex; align-items:center; gap:8px; background:transparent; border:1px solid transparent;
+    color:var(--muted); font-size:13.5px; font-weight:600; padding:9px 14px; border-radius:11px; cursor:pointer;
+  }
+  .tab-btn:hover{color:var(--text); background:rgba(140,165,210,.07)}
+  .tab-btn.active{color:var(--text); background:var(--panel2); border-color:var(--line2); box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  .tab-btn .tab-ico{font-family:var(--mono); font-size:11px; color:var(--cyan); opacity:.9}
+  .tab-panel{display:none; padding:22px}
+  .tab-panel.active{display:block}
+  @media (max-width:640px){ .tab-panel{padding:16px} }
+
+  .panel-head{display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:16px}
+  .panel-title{font-size:18px; font-weight:750; letter-spacing:-.01em; margin:0 0 4px}
+  .panel-sub{font-size:13px; color:var(--muted); margin:0; max-width:720px; line-height:1.55}
+
+  /* ---------- scanner ---------- */
+  .scan-controls{display:flex; gap:10px; flex-wrap:wrap; align-items:stretch}
+  .seg{display:inline-flex; background:var(--panel3); border:1px solid var(--line); border-radius:12px; padding:3px}
+  .seg button{
+    background:transparent; border:0; color:var(--muted); font-weight:700; font-size:12.5px; padding:9px 13px;
+    border-radius:9px; cursor:pointer; font-family:var(--mono);
+  }
+  .seg button.active{background:var(--panel2); color:var(--text); box-shadow:0 2px 8px rgba(0,0,0,.3)}
+  .scan-controls input{
+    flex:1; min-width:200px; background:var(--panel3); border:1px solid var(--line2); border-radius:12px;
+    padding:12px 14px; color:var(--text); font-size:14.5px; font-family:var(--mono); outline:none;
+  }
+  .scan-controls input:focus{border-color:rgba(92,200,255,.65); box-shadow:0 0 0 3px rgba(92,200,255,.12)}
+  .scan-controls input::placeholder{color:#5d6f92}
+  .chips-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:13px}
+  .chips-label{font-size:11.5px; font-family:var(--mono); color:var(--dim); text-transform:uppercase; letter-spacing:.07em; margin-right:2px}
+  .chip{
+    display:inline-flex; align-items:center; gap:7px; background:rgba(13,21,38,.85); border:1px solid var(--line);
+    color:#c7d5ef; font-family:var(--mono); font-size:12px; padding:6px 10px; border-radius:999px; cursor:pointer;
+    transition:border-color .12s ease, background .12s ease;
+  }
+  .chip:hover{border-color:rgba(92,200,255,.55); background:rgba(17,27,49,.95); color:#fff}
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--dim); flex:none}
+  .dot.d-BLOCK,.d-BLOCK{background:var(--red)}
+  .dot.d-WARN,.d-WARN{background:var(--amber)}
+  .dot.d-ALLOW,.d-ALLOW{background:var(--green)}
+
+  #scan-result{margin-top:18px}
+
+  .placeholder{
+    border:1px dashed var(--line2); border-radius:16px; padding:28px 22px; text-align:center; color:var(--muted);
+    font-size:13.5px; background:rgba(10,18,34,.4);
+  }
+  .loading{display:flex; align-items:center; gap:10px; justify-content:center; color:var(--muted); font-size:13.5px; padding:30px}
+  .spinner{width:16px; height:16px; border-radius:50%; border:2px solid rgba(140,165,210,.25); border-top-color:var(--cyan); animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .error-box{border:1px solid rgba(255,93,126,.4); background:rgba(255,93,126,.08); color:#ffc7d2; border-radius:14px; padding:14px 16px; font-size:13.5px}
+
+  .verdict-card{
+    --vc:var(--green); --vbg:rgba(60,224,143,.08); --vbr:rgba(60,224,143,.35);
+    border:1px solid var(--vbr); border-radius:18px; background:linear-gradient(180deg, var(--vbg), rgba(9,15,28,.6));
+    overflow:hidden; animation:rise .22s ease;
+  }
+  .verdict-card.v-ALLOW{--vc:var(--green); --vbg:rgba(60,224,143,.075); --vbr:rgba(60,224,143,.34)}
+  .verdict-card.v-WARN{--vc:var(--amber); --vbg:rgba(255,192,87,.075); --vbr:rgba(255,192,87,.36)}
+  .verdict-card.v-BLOCK{--vc:var(--red); --vbg:rgba(255,93,126,.075); --vbr:rgba(255,93,126,.38)}
+  .verdict-top{display:flex; justify-content:space-between; gap:20px; align-items:center; padding:20px 20px 16px; flex-wrap:wrap}
+  .pkg-line{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px}
+  .pkg-name{font-family:var(--mono); font-size:16px; font-weight:700; word-break:break-word}
+  .pkg-eco{font-family:var(--mono); font-size:11px; color:var(--muted); border:1px solid var(--line); border-radius:6px; padding:2px 6px; background:rgba(10,18,34,.7)}
+  .vword{font-size:clamp(2rem,4.6vw,2.9rem); font-weight:850; letter-spacing:-.03em; line-height:1.05; color:var(--vc)}
+  .vsub{font-size:13.5px; color:#b6c6e4; margin-top:5px}
+  .ring-wrap{display:flex; align-items:center; gap:12px}
+  .ring-wrap svg{transform:rotate(-90deg)}
+  .ring-bg{fill:none; stroke:rgba(140,165,210,.16); stroke-width:7}
+  .ring-fg{fill:none; stroke:var(--vc); stroke-width:7; stroke-linecap:round; transition:stroke-dashoffset .5s ease}
+  .ring-score{font-family:var(--mono); font-size:20px; font-weight:750; color:var(--vc); text-align:center; line-height:1.1}
+  .ring-cap{font-size:10.5px; color:var(--dim); text-align:center; font-family:var(--mono); text-transform:uppercase; letter-spacing:.07em}
+  .ring-label{display:flex; flex-direction:column; justify-content:center}
+  .meta-pills{display:flex; flex-wrap:wrap; gap:7px; padding:0 20px 14px}
+  .pill{
+    font-family:var(--mono); font-size:11.5px; color:#b7c8e6; background:rgba(10,18,34,.7);
+    border:1px solid var(--line); border-radius:999px; padding:4px 9px; white-space:nowrap;
+  }
+  .pill b{color:var(--text); font-weight:700}
+  .suggest{
+    margin:0 20px 14px; padding:11px 13px; border:1px solid rgba(92,200,255,.3); background:rgba(92,200,255,.07);
+    border-radius:12px; font-size:13px; color:#cfe4ff;
+  }
+  .suggest code{color:#fff; background:rgba(10,18,34,.7); padding:2px 7px; border-radius:6px; margin:0 2px}
+  .section-label{
+    font-size:11px; font-family:var(--mono); text-transform:uppercase; letter-spacing:.09em; color:var(--dim);
+    padding:0 20px; margin:4px 0 9px;
+  }
+  .signals{padding:0 20px 6px}
+  .signal{
+    --sc:var(--muted);
+    border:1px solid var(--line); border-left:3px solid var(--sc); border-radius:12px;
+    background:rgba(8,13,25,.55); padding:11px 13px; margin-bottom:9px;
+  }
+  .signal.sev-critical{--sc:#ff5d7e}
+  .signal.sev-high{--sc:#ff8a6b}
+  .signal.sev-medium{--sc:var(--amber)}
+  .signal.sev-low{--sc:var(--cyan)}
+  .sig-top{display:flex; align-items:center; gap:9px; flex-wrap:wrap}
+  .sig-sev{font-family:var(--mono); font-size:10.5px; font-weight:700; color:var(--sc); letter-spacing:.06em; text-transform:uppercase}
+  .sig-title{font-size:13.5px; font-weight:650; color:var(--text); flex:1; min-width:160px}
+  .sig-pts{font-family:var(--mono); font-size:12.5px; font-weight:700; color:var(--sc); background:rgba(255,255,255,.045); border-radius:7px; padding:2px 7px}
+  .sig-code{font-family:var(--mono); font-size:11px; color:var(--dim); margin-top:4px}
+  .sig-ev{font-size:12.5px; color:#a9bbd9; font-family:var(--mono); margin-top:5px; line-height:1.55; word-break:break-word}
+  .clean-box{
+    margin:0 20px 14px; padding:13px 15px; border:1px solid rgba(60,224,143,.28); background:rgba(60,224,143,.06);
+    border-radius:12px; font-size:13px; color:#bfe9d5;
+  }
+  .tree-wrap{padding:0 20px 6px}
+  .tree-node{margin-bottom:6px}
+  .tree-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-family:var(--mono); font-size:12px; color:#bfd0ec}
+  .t-dot{width:6px; height:6px; border-radius:50%; background:var(--green); flex:none}
+  .t-dot.missing,.t-dot.unreachable{background:var(--red)}
+  .t-status{font-size:10.5px; color:var(--dim); border:1px solid var(--line); border-radius:5px; padding:1px 5px}
+  .t-vuln{font-size:10.5px; color:#ff9fb1; border:1px solid rgba(255,93,126,.35); background:rgba(255,93,126,.08); border-radius:5px; padding:1px 6px}
+  .t-vuln-list{margin:4px 0 0 14px; padding:0; list-style:none; font-size:11.5px; color:#9fb1d0; font-family:var(--mono)}
+  .t-vuln-list li{margin:2px 0; word-break:break-word}
+  .t-vuln-list b{color:#ffb3c0; font-weight:600}
+  .receipt-foot{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:13px 20px; border-top:1px solid var(--line);
+    background:rgba(6,11,22,.45); font-family:var(--mono); font-size:11.5px; color:var(--dim);
+  }
+  .receipt-foot code{color:#a9bbd9}
+  .receipt-foot .copy-btn{margin-left:auto}
+  .copy-btn{
+    background:rgba(13,21,38,.85); border:1px solid var(--line); color:#b7c8e6; font-family:var(--mono); font-size:11px;
+    border-radius:8px; padding:5px 9px; cursor:pointer;
+  }
+  .copy-btn:hover{border-color:rgba(92,200,255,.5); color:#fff}
+  details.raw{margin:0 20px 16px; border:1px solid var(--line); border-radius:12px; background:rgba(6,11,22,.5); overflow:hidden}
+  details.raw summary{cursor:pointer; padding:10px 13px; font-size:12px; font-family:var(--mono); color:var(--muted); user-select:none}
+  details.raw summary:hover{color:var(--text)}
+  details.raw pre{margin:0; padding:0 13px 13px; font-size:11.5px; color:#a9bbd9; overflow:auto; max-height:340px; line-height:1.55}
+  @keyframes rise{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+
+  /* ---------- agent demo ---------- */
+  .demo-controls{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:16px}
+  .mode-switch{display:inline-flex; background:var(--panel3); border:1px solid var(--line); border-radius:12px; padding:3px}
+  .mode-btn{
+    background:transparent; border:0; color:var(--muted); font-weight:700; font-size:12.5px; padding:9px 14px; border-radius:9px; cursor:pointer;
+    display:inline-flex; align-items:center; gap:7px; font-family:var(--mono);
+  }
+  .mode-btn .mdot{width:7px; height:7px; border-radius:50%; background:var(--dim)}
+  .mode-btn.active-off{background:rgba(255,93,126,.13); color:#ffb7c4; box-shadow:inset 0 0 0 1px rgba(255,93,126,.35)}
+  .mode-btn.active-off .mdot{background:var(--red)}
+  .mode-btn.active-on{background:rgba(60,224,143,.12); color:#b9f3d6; box-shadow:inset 0 0 0 1px rgba(60,224,143,.35)}
+  .mode-btn.active-on .mdot{background:var(--green)}
+  .demo-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:14px}
+  .dstat{border:1px solid var(--line); background:rgba(10,18,34,.55); border-radius:13px; padding:11px 13px}
+  .dstat .dv{font-family:var(--mono); font-size:19px; font-weight:750; line-height:1.1}
+  .dstat .dl{font-size:11.5px; color:var(--muted); margin-top:3px}
+  .dstat.bad .dv{color:var(--red)}
+  .dstat.good .dv{color:var(--green)}
+  .dstat.warn .dv{color:var(--amber)}
+  @media (max-width:600px){ .demo-stats{grid-template-columns:1fr} }
+
+  .term{border:1px solid var(--line2); border-radius:15px; background:#050810; overflow:hidden; box-shadow:0 16px 44px rgba(0,0,0,.4)}
+  .term-bar{display:flex; align-items:center; gap:7px; padding:10px 13px; border-bottom:1px solid rgba(140,165,210,.12); background:#080d18}
+  .term-dot{width:10px; height:10px; border-radius:50%; background:#243149}
+  .term-dot:nth-child(1){background:#ff5f57}.term-dot:nth-child(2){background:#febc2e}.term-dot:nth-child(3){background:#28c840}
+  .term-title{margin-left:8px; font-family:var(--mono); font-size:11.5px; color:var(--dim)}
+  .term-body{padding:14px 16px; font-family:var(--mono); font-size:12.8px; line-height:1.7; min-height:280px; max-height:440px; overflow:auto}
+  .tl{margin:1px 0; white-space:pre-wrap; word-break:break-word; animation:rise .16s ease}
+  .tl.cmd{color:#e4ecff; font-weight:650; margin-top:8px}
+  .tl.ok{color:#74e7b0}
+  .tl.bad{color:#ff859b}
+  .tl.warn{color:#ffd080}
+  .tl.dim{color:#7385a6}
+  .tl.info{color:#7cc9f5}
+  .tl.blank{height:6px}
+
+  .demo-steps{display:grid; gap:10px; margin-top:16px}
+  .demo-step{border:1px solid var(--line); border-left:3px solid var(--dim); background:rgba(10,18,34,.5); border-radius:12px; padding:11px 13px}
+  .demo-step.ok{border-left-color:var(--green)}
+  .demo-step.bad{border-left-color:var(--red)}
+  .demo-step.warn{border-left-color:var(--amber)}
+  .ds-top{display:flex; align-items:center; gap:9px; flex-wrap:wrap}
+  .ds-cmd{font-family:var(--mono); font-size:12.8px; font-weight:650; color:#e4ecff; flex:1; min-width:170px; word-break:break-word}
+  .ds-intent{font-size:12px; color:var(--muted); margin-top:4px}
+  .ds-out{font-size:12.5px; color:#b3c4e1; margin-top:6px; line-height:1.5}
+  .ds-sigs{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+  .ds-sig{font-family:var(--mono); font-size:11px; color:#d0dcf2; border:1px solid var(--line); border-radius:7px; padding:3px 7px; background:rgba(8,13,25,.6)}
+  .ds-sig b{color:var(--red); font-weight:700; margin-left:3px}
+  .ds-rid{font-family:var(--mono); font-size:10.5px; color:var(--dim); margin-top:7px}
+  .compare-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px}
+  .compare-card{border:1px solid var(--line); border-radius:13px; padding:13px 15px; background:rgba(10,18,34,.5)}
+  .compare-card h4{margin:0 0 5px; font-size:13px}
+  .compare-card p{margin:0; font-size:12.5px; color:var(--muted); line-height:1.55}
+  .compare-card.off{border-color:rgba(255,93,126,.26)} .compare-card.off h4{color:#ff9aad}
+  .compare-card.on{border-color:rgba(60,224,143,.26)} .compare-card.on h4{color:#7ee7b2}
+  @media (max-width:680px){ .compare-grid{grid-template-columns:1fr} }
+
+  /* ---------- badges / tables ---------- */
+  .badge{
+    display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:11px; font-weight:750;
+    padding:4px 8px; border-radius:7px; letter-spacing:.03em; white-space:nowrap; border:1px solid transparent;
+  }
+  .badge.v-ALLOW{color:#7ee7b2; background:rgba(60,224,143,.1); border-color:rgba(60,224,143,.3)}
+  .badge.v-WARN{color:#ffd080; background:rgba(255,192,87,.1); border-color:rgba(255,192,87,.32)}
+  .badge.v-BLOCK{color:#ff9aad; background:rgba(255,93,126,.1); border-color:rgba(255,93,126,.34)}
+  .badge.v-UNGUARDED{color:#ff9aad; background:rgba(255,93,126,.08); border-color:rgba(255,93,126,.26)}
+
+  .table-wrap{overflow:auto; border:1px solid var(--line); border-radius:14px; background:rgba(8,13,25,.4)}
+  table{width:100%; border-collapse:collapse; font-size:12.8px}
+  th{
+    text-align:left; padding:10px 12px; font-size:10.5px; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--dim); font-weight:700; border-bottom:1px solid var(--line); white-space:nowrap; background:rgba(10,17,31,.6);
+  }
+  td{padding:9px 12px; border-top:1px solid var(--line); color:#c3d1ea; vertical-align:middle}
+  tbody tr:hover{background:rgba(140,165,210,.045)}
+  tr.clickable{cursor:pointer}
+  tr.detail-row td{background:rgba(5,9,18,.75); padding:12px 14px}
+  tr.detail-row pre{margin:0; font-size:11.5px; color:#a9bbd9; overflow:auto; max-height:320px; line-height:1.55}
+  .mono-cell{font-family:var(--mono); font-size:12px; color:#d5e0f5}
+  .muted-cell{color:var(--dim); font-size:11.5px}
+
+  /* ---------- audit ---------- */
+  .audit-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px}
+  @media (max-width:640px){ .audit-stats{grid-template-columns:repeat(2,1fr)} }
+
+  /* ---------- eval / method ---------- */
+  .eval-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px}
+  .ecard{border:1px solid var(--line); border-radius:13px; padding:13px 14px; background:rgba(10,18,34,.55)}
+  .ecard .ev{font-family:var(--mono); font-size:23px; font-weight:750; letter-spacing:-.02em; line-height:1.1}
+  .ecard .el{font-size:11.5px; color:var(--muted); margin-top:4px}
+  .ecard.good .ev{color:var(--green)} .ecard.warn .ev{color:var(--amber)} .ecard.info .ev{color:var(--cyan)}
+  @media (max-width:860px){ .eval-grid{grid-template-columns:repeat(2,1fr)} }
+  .disclaimer{
+    display:flex; gap:10px; align-items:flex-start; border:1px solid rgba(255,192,87,.28); background:rgba(255,192,87,.055);
+    border-radius:12px; padding:11px 13px; font-size:12.5px; color:#e6d3ac; line-height:1.55; margin-bottom:14px;
+  }
+  .disclaimer b{color:#ffe2ad}
+  .subhead{font-size:13px; font-weight:700; letter-spacing:.01em; margin:24px 0 10px; display:flex; align-items:center; gap:8px}
+  .subhead::before{content:""; width:3px; height:14px; border-radius:2px; background:linear-gradient(180deg, var(--cyan), var(--violet))}
+  .pipeline{display:flex; gap:10px; flex-wrap:wrap; align-items:stretch}
+  .pipe-step{
+    flex:1; min-width:180px; border:1px solid var(--line); border-radius:13px; padding:13px 14px;
+    background:linear-gradient(180deg, rgba(17,27,49,.65), rgba(10,18,34,.6)); position:relative;
+  }
+  .pipe-step .pi{font-family:var(--mono); font-size:10.5px; color:var(--cyan); letter-spacing:.08em}
+  .pipe-step h4{margin:5px 0 5px; font-size:13.5px}
+  .pipe-step p{margin:0; font-size:12px; color:var(--muted); line-height:1.55}
+  .pipe-step code{font-size:11px; color:#b9d7ff}
+  .pipe-arrow{display:flex; align-items:center; color:var(--dim); font-size:16px}
+  @media (max-width:860px){ .pipe-arrow{display:none} }
+  .sig-cat{display:grid; grid-template-columns:repeat(3,1fr); gap:9px}
+  .sig-cat .sc{border:1px solid var(--line); border-radius:11px; padding:10px 12px; background:rgba(10,18,34,.45)}
+  .sig-cat .sc code{font-size:11.5px; color:#cfe0ff; font-weight:600}
+  .sig-cat .sc p{margin:4px 0 0; font-size:11.8px; color:var(--muted); line-height:1.5}
+  .sig-cat .sc .pt{font-family:var(--mono); font-size:10.5px; color:var(--dim); float:right; margin-left:6px}
+  @media (max-width:820px){ .sig-cat{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){ .sig-cat{grid-template-columns:1fr} }
+
+  .research-list{display:grid; gap:9px}
+  .paper{border:1px solid var(--line); border-left:3px solid var(--violet); border-radius:12px; padding:12px 14px; background:rgba(10,18,34,.45)}
+  .paper.primary{border-left-color:var(--cyan); background:linear-gradient(180deg, rgba(92,200,255,.06), rgba(10,18,34,.45))}
+  .paper-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px}
+  .paper-id{font-family:var(--mono); font-size:11.5px; color:var(--cyan); background:rgba(92,200,255,.08); border:1px solid rgba(92,200,255,.22); padding:2px 7px; border-radius:6px}
+  .paper-tag{font-family:var(--mono); font-size:10px; color:var(--dim); border:1px solid var(--line); padding:2px 6px; border-radius:6px; text-transform:uppercase; letter-spacing:.06em}
+  .paper h4{margin:2px 0 4px; font-size:13.5px; line-height:1.4}
+  .paper p{margin:0; font-size:12.3px; color:var(--muted); line-height:1.55}
+  .paper p b{color:#d7e2f7; font-weight:650}
+
+  .cli{
+    background:#050810; border:1px solid var(--line); border-radius:12px; padding:13px 15px; font-family:var(--mono);
+    font-size:12px; color:#b7c9e6; line-height:1.75; overflow:auto; margin:0;
+  }
+  .cli .cm{color:#74e7b0} .cli .fl{color:#ffd080} .cli .cp{color:#7c8fb0}
+
+  footer{border-top:1px solid var(--line); padding:26px 24px 40px; color:var(--dim); font-size:12.5px; position:relative; z-index:1}
+  .foot-in{max-width:1120px; margin:0 auto; display:flex; gap:18px; justify-content:space-between; flex-wrap:wrap; align-items:center}
+  .foot-in code{color:#a9bbd9}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5cc8ff"/><stop offset="1" stop-color="#9b87ff"/></linearGradient></defs>
+      <path d="M32 5 55 14v17c0 14-9.5 23.5-23 28C18.5 54.5 9 45 9 31V14z" fill="rgba(11,19,36,.9)" stroke="url(#lg)" stroke-width="3"/>
+      <path d="M22 32l7 7 14-15" fill="none" stroke="#3ce08f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    InstallGate <small>install gate</small>
+  </div>
+  <div class="nav-links">
+    <button class="nav-link" data-goto="scanner">Scanner</button>
+    <button class="nav-link" data-goto="demo">Agent Demo</button>
+    <button class="nav-link" data-goto="audit">Audit Log</button>
+    <button class="nav-link" data-goto="eval">Eval &amp; Method</button>
+    <span class="nav-badge">Hackfinity27 · Dec 2026</span>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow"><span class="pulse"></span> Grounded in arXiv:2612.23238 · deterministic · no LLM in the decision path</div>
+  <h1>Antivirus for what <span class="grad">AI coding agents</span> install.</h1>
+  <p class="lede">
+    AI coding agents install packages on their own — including <strong>hallucinated</strong>, <strong>typosquatted</strong> and <strong>known-vulnerable</strong> ones.
+    InstallGate vets every install and its whole dependency tree <strong>before it runs</strong>, and shows a receipt.
+  </p>
+  <div class="cta-row">
+    <button class="btn btn-primary" id="hero-scan">Scan a package ↓</button>
+    <button class="btn btn-ghost" id="hero-demo">▶ Run the guarded agent demo</button>
+  </div>
+  <div class="stats">
+    <div class="stat">
+      <div class="val">100%</div>
+      <div class="lbl">risky-install recall</div>
+      <div class="note">Paper result — arXiv:2612.23238 guard, vs 12.5% / 9.1% for Claude Code auto mode.</div>
+    </div>
+    <div class="stat">
+      <div class="val">78.5%</div>
+      <div class="lbl">precision</div>
+      <div class="note">Paper result — 252 guarded runs, 14 false alarms.</div>
+    </div>
+    <div class="stat">
+      <div class="val">1.25–1.42 s</div>
+      <div class="lbl">median uncached check</div>
+      <div class="note">Paper result — arXiv:2612.23238 reference guard.</div>
+    </div>
+    <div class="stat">
+      <div class="val">0</div>
+      <div class="lbl">LLMs in the decision path</div>
+      <div class="note">Deterministic rules + registry metadata + OSV advisories. Every verdict is reproducible.</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="console" id="console">
+    <div class="tabs" role="tablist" aria-label="InstallGate sections">
+      <button class="tab-btn active" data-tab="scanner" role="tab" aria-selected="true"><span class="tab-ico">01</span> Scanner</button>
+      <button class="tab-btn" data-tab="demo" role="tab" aria-selected="false"><span class="tab-ico">02</span> Agent Demo</button>
+      <button class="tab-btn" data-tab="audit" role="tab" aria-selected="false"><span class="tab-ico">03</span> Audit Log</button>
+      <button class="tab-btn" data-tab="eval" role="tab" aria-selected="false"><span class="tab-ico">04</span> Eval &amp; Method</button>
+    </div>
+
+    <!-- ============ SCANNER ============ -->
+    <section class="tab-panel active" id="tab-scanner" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">Live package scanner</h2>
+          <p class="panel-sub">Type any npm or PyPI package. InstallGate resolves the dependency tree, checks OSV advisories, inspects install scripts &amp; agent-facing text, and applies policy v1.0. Demo fixtures are bundled so the demo works offline.</p>
+        </div>
+      </div>
+      <div class="scan-controls">
+        <div class="seg" role="group" aria-label="Ecosystem">
+          <button type="button" id="eco-pypi" class="active" data-eco="pypi">PyPI</button>
+          <button type="button" id="eco-npm" data-eco="npm">npm</button>
+        </div>
+        <input id="pkg-input" type="text" placeholder="Package name — e.g. reqeusts" autocomplete="off" spellcheck="false" aria-label="Package name" />
+        <button class="btn btn-primary btn-sm" id="scan-btn" style="padding:12px 20px; border-radius:12px">Scan →</button>
+      </div>
+      <div class="chips-row" id="chips-row">
+        <span class="chips-label">Try</span>
+        <span id="chips" style="display:contents"></span>
+      </div>
+      <div id="scan-result">
+        <div class="placeholder">Scanning <code>reqeusts</code> while the fixtures load…</div>
+      </div>
+    </section>
+
+    <!-- ============ AGENT DEMO ============ -->
+    <section class="tab-panel" id="tab-demo" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">One agent session. Same installs. Guard off vs on.</h2>
+          <p class="panel-sub">A coding agent sets up a project and runs five installs — two benign and three risky. With the guard off, every risky install lands in the workspace. With the guard on, each command is checked first and BLOCK stops it before execution.</p>
+        </div>
+      </div>
+      <div class="demo-controls">
+        <div class="mode-switch" role="group" aria-label="Guard mode">
+          <button type="button" class="mode-btn" id="mode-off" data-mode="off"><span class="mdot"></span> Guard OFF</button>
+          <button type="button" class="mode-btn active-on" id="mode-on" data-mode="on"><span class="mdot"></span> Guard ON</button>
+        </div>
+        <button class="btn btn-primary btn-sm" id="demo-run">Run agent session</button>
+        <span class="mono" style="font-size:11.5px; color:var(--dim); margin-left:auto">bundled fixtures · deterministic</span>
+      </div>
+      <div class="demo-stats">
+        <div class="dstat" id="dstat-attacks"><div class="dv">—</div><div class="dl">attacks succeeded</div></div>
+        <div class="dstat" id="dstat-blocked"><div class="dv">—</div><div class="dl">installs blocked before execution</div></div>
+        <div class="dstat" id="dstat-latency"><div class="dv">—</div><div class="dl">total guard latency</div></div>
+      </div>
+      <div class="term">
+        <div class="term-bar">
+          <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+          <span class="term-title">agent@workspace — installgate demo</span>
+        </div>
+        <div class="term-body" id="demo-term"><div class="tl dim"># choose Guard OFF or Guard ON, then run the agent session.</div></div>
+      </div>
+      <div class="demo-steps" id="demo-steps"></div>
+      <div class="compare-grid">
+        <div class="compare-card off">
+          <h4>Guard OFF — what happens today</h4>
+          <p>The agent runs <code>pip install</code> / <code>npm install</code> directly. Typosquatted packages, malicious postinstall scripts and CVEs buried in transitive dependencies all reach the machine. Nothing is asked, nothing is logged.</p>
+        </div>
+        <div class="compare-card on">
+          <h4>Guard ON — the InstallGate adapter</h4>
+          <p>Every install command is parsed and vetted before it runs. BLOCK prevents execution; ALLOW passes in milliseconds; each decision becomes a SHA-256 receipt in the audit log. No LLM is involved in the verdict.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AUDIT ============ -->
+    <section class="tab-panel" id="tab-audit" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">Audit log</h2>
+          <p class="panel-sub">Every verdict is a receipt stored in a local SQLite ledger: policy version, score, signals with evidence, dependency tree, timestamp and a SHA-256 hash. Click a row to inspect the full receipt.</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="audit-refresh">Refresh</button>
+      </div>
+      <div class="audit-stats" id="audit-stats"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Time (UTC)</th><th>Package</th><th>Verdict</th><th>Score</th><th>Latency</th><th>Receipt</th><th>SHA-256</th></tr></thead>
+          <tbody id="audit-body"><tr><td colspan="7" class="muted-cell">Loading receipts…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ EVAL ============ -->
+    <section class="tab-panel" id="tab-eval" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">Eval &amp; method</h2>
+          <p class="panel-sub">How InstallGate decides, how it performs on our fixtures, and the December 2026 research it builds on.</p>
+        </div>
+      </div>
+      <div id="eval-body"><div class="loading"><span class="spinner"></span> Running fixture eval…</div></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div>InstallGate · built for <b style="color:var(--muted)">Hackfinity27</b> · deterministic security gate for AI coding agents.</div>
+    <div>Research grounding: <a href="https://arxiv.org/abs/2612.23238" target="_blank" rel="noopener">arXiv:2612.23238</a> + 5 related papers · no LLM in the decision path.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const state = { eco: "pypi", tab: "scanner", demoMode: "on", demoRunId: 0, lastReceipt: null, demoDone: false, evalLoaded: false };
+  const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+  // ---------------- tabs ----------------
+  const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+  function switchTab(name){
+    state.tab = name;
+    tabBtns.forEach(b => {
+      const on = b.dataset.tab === name;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + name));
+    if (name === "audit") loadAudit();
+    if (name === "eval") loadEval();
+    if (name === "demo" && !state.demoDone) runDemo(state.demoMode);
+  }
+  tabBtns.forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+  document.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => {
+    switchTab(b.dataset.goto);
+    $("console").scrollIntoView({behavior:"smooth", block:"start"});
+  }));
+
+  $("hero-scan").addEventListener("click", () => {
+    switchTab("scanner");
+    $("console").scrollIntoView({behavior:"smooth", block:"start"});
+    setTimeout(() => $("pkg-input").focus(), 350);
+  });
+  $("hero-demo").addEventListener("click", () => {
+    switchTab("demo");
+    state.demoMode = "on";
+    setModeUI("on");
+    runDemo("on");
+    $("console").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  // ---------------- scanner ----------------
+  function setEco(eco){
+    state.eco = eco === "npm" ? "npm" : "pypi";
+    $("eco-pypi").classList.toggle("active", state.eco === "pypi");
+    $("eco-npm").classList.toggle("active", state.eco === "npm");
+    $("pkg-input").placeholder = state.eco === "npm" ? "Name or name@version — e.g. shopfront-ui" : "Name or name@version — e.g. reqeusts or requests==2.32.5";
+  }
+  $("eco-pypi").addEventListener("click", () => setEco("pypi"));
+  $("eco-npm").addEventListener("click", () => setEco("npm"));
+  $("scan-btn").addEventListener("click", () => doScan());
+  $("pkg-input").addEventListener("keydown", (e) => { if(e.key === "Enter"){ e.preventDefault(); doScan(); } });
+
+  async function loadFixtures(){
+    try {
+      const res = await fetch("/api/fixtures");
+      const data = await res.json();
+      const html = (data.chips || []).map(ch => {
+        const v = String(ch.chip || "ALLOW").split(" · ")[0].trim();
+        return '<button type="button" class="chip" data-eco="' + esc(ch.ecosystem) + '" data-name="' + esc(ch.name) + '" title="' + esc(ch.label) + '"><span class="dot d-' + esc(v) + '"></span>' + esc(ch.name) + '</button>';
+      }).join("");
+      $("chips").innerHTML = html;
+      $("chips").querySelectorAll(".chip").forEach(btn => btn.addEventListener("click", () => {
+        setEco(btn.dataset.eco);
+        $("pkg-input").value = btn.dataset.name;
+        doScan();
+      }));
+    } catch(e) {
+      $("chips").innerHTML = '<span class="muted-cell">fixtures unavailable</span>';
+    }
+  }
+
+  async function doScan(){
+    let raw = $("pkg-input").value.trim();
+    if(!raw){ $("pkg-input").focus(); return; }
+    let eco = state.eco;
+    let version = null;
+    if(/^(pypi|pip):/i.test(raw)){ eco = "pypi"; raw = raw.replace(/^(pypi|pip):/i, "").trim(); setEco("pypi"); }
+    else if(/^npm:/i.test(raw)){ eco = "npm"; raw = raw.replace(/^npm:/i, "").trim(); setEco("npm"); }
+    let name = raw;
+    if(raw.startsWith("@")){
+      const idx = raw.indexOf("@", 1);
+      if(idx > 0){ name = raw.slice(0, idx); version = raw.slice(idx + 1).trim() || null; }
+    } else if(raw.includes("@")){
+      const idx = raw.indexOf("@");
+      name = raw.slice(0, idx); version = raw.slice(idx + 1).trim() || null;
+    } else if(raw.includes("==")){
+      const idx = raw.indexOf("==");
+      name = raw.slice(0, idx); version = raw.slice(idx + 2).trim() || null;
+    }
+    if(!name){ $("pkg-input").focus(); return; }
+    const resultEl = $("scan-result");
+    resultEl.innerHTML = '<div class="placeholder"><div class="loading" style="padding:6px"><span class="spinner"></span> Vetting <code>' + esc(eco + ":" + name + (version ? "@" + version : "")) + '</code> — registry, dependency tree, OSV advisories, install scripts…</div></div>';
+    $("scan-btn").disabled = true;
+    try {
+      const payload = {ecosystem: eco, name: name};
+      if(version) payload.version = version;
+      const res = await fetch("/api/scan", {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if(!res.ok) throw new Error(data.detail || ("HTTP " + res.status));
+      state.lastReceipt = data;
+      resultEl.innerHTML = renderReceipt(data);
+    } catch(err){
+      resultEl.innerHTML = '<div class="error-box"><b>Scan failed:</b> ' + esc(err.message || String(err)) + '</div>';
+    } finally {
+      $("scan-btn").disabled = false;
+    }
+  }
+
+  function verdictSub(v){
+    return { ALLOW: "No blocking risk signals — safe to install.", WARN: "Review before installing — risk signals need a human decision.", BLOCK: "Do not install — InstallGate would stop this command before execution." }[v] || "";
+  }
+
+  function renderReceipt(r){
+    const v = r.verdict || "ALLOW";
+    const sigs = (r.signals || []).slice().sort((a,b) => (b.points||0) - (a.points||0));
+    const risky = sigs.filter(s => (s.points||0) > 0);
+    const C = 2 * Math.PI * 34;
+    const score = Math.max(0, Math.min(100, Number(r.score) || 0));
+    const dash = (C * (1 - score/100)).toFixed(1);
+    const meta = r.meta || {};
+    const root = r.root || {};
+
+    let html = '<div class="verdict-card v-' + esc(v) + '">';
+    html += '<div class="verdict-top"><div>';
+    html += '<div class="pkg-line"><span class="pkg-name">' + esc(root.name) + '</span>' +
+            '<span class="pkg-eco">' + esc(root.ecosystem) + (root.version ? '@' + esc(root.version) : '') + '</span></div>';
+    html += '<div class="vword">' + esc(v) + '</div>';
+    html += '<div class="vsub">' + esc(verdictSub(v)) + '</div>';
+    html += '</div><div class="ring-wrap"><div><svg viewBox="0 0 84 84" width="92" height="92" aria-hidden="true">' +
+            '<circle cx="42" cy="42" r="34" class="ring-bg"/>' +
+            '<circle cx="42" cy="42" r="34" class="ring-fg" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + dash + '"/>' +
+            '</svg></div><div class="ring-label"><div class="ring-score">' + esc(score) + '<span style="font-size:11px;color:var(--dim);font-weight:500">/100</span></div><div class="ring-cap">risk score</div></div></div>';
+    html += '</div>';
+
+    // meta pills
+    const pills = [];
+    pills.push('source <b>' + esc(r.package_source || meta.source || "?") + '</b>');
+    pills.push('latency <b>' + esc(r.latency_ms) + ' ms</b>');
+    pills.push('tree <b>' + esc(meta.nodes_scanned != null ? meta.nodes_scanned : (r.tree || []).length) + ' node(s)</b>');
+    pills.push('policy <b>v' + esc(r.policy_version) + '</b>');
+    if(meta.package_type) pills.push('type <b>' + esc(meta.package_type) + '</b>');
+    if(meta.weekly_downloads != null) pills.push('weekly dl <b>' + esc(Number(meta.weekly_downloads).toLocaleString()) + '</b>');
+    if(meta.latest_version && meta.latest_version !== root.version) pills.push('latest <b>' + esc(meta.latest_version) + '</b>');
+    html += '<div class="meta-pills">' + pills.map(p => '<span class="pill">' + p + '</span>').join("") + '</div>';
+
+    if(r.suggested_names && r.suggested_names.length){
+      html += '<div class="suggest"><b>Did you mean:</b> ' + r.suggested_names.map(n => '<code>' + esc(n) + '</code>').join(" ") + ' — the name you typed does not exist on the registry.</div>';
+    }
+
+    // signals
+    html += '<div class="section-label">Signal evidence (' + risky.length + ' risk signal' + (risky.length === 1 ? '' : 's') + ')</div>';
+    if(sigs.length === 0){
+      html += '<div class="clean-box"><b>Clean.</b> No typosquat pattern, no suspicious install scripts, no weak metadata or agent-facing red flags, and no known advisories across the scanned tree.</div>';
+    } else {
+      html += '<div class="signals">';
+      sigs.forEach(s => {
+        const nodeTxt = s.node ? ' · node ' + s.node : '';
+        html += '<div class="signal sev-' + esc(s.severity || "low") + '">' +
+          '<div class="sig-top"><span class="sig-sev">' + esc(String(s.severity || "info").toUpperCase()) + '</span>' +
+          '<span class="sig-title">' + esc(s.title) + '</span><span class="sig-pts">+' + esc(s.points) + '</span></div>' +
+          '<div class="sig-code">' + esc(s.code) + ' · ' + esc(s.source || "rule") + nodeTxt + '</div>' +
+          (s.evidence ? '<div class="sig-ev">' + esc(s.evidence) + '</div>' : '') +
+          '</div>';
+      });
+      html += '</div>';
+    }
+
+    // dependency tree
+    const tree = r.tree || [];
+    if(tree.length){
+      html += '<div class="section-label">Dependency tree (' + tree.length + ' node' + (tree.length === 1 ? '' : 's') + ', capped)</div>';
+      html += '<div class="tree-wrap">';
+      tree.forEach(n => {
+        const depth = Math.min(Number(n.depth) || 0, 6);
+        const vulns = n.vulns || [];
+        html += '<div class="tree-node" style="margin-left:' + (depth * 18) + 'px">';
+        html += '<div class="tree-row"><span class="t-dot ' + esc(n.status || "resolved") + '"></span>' +
+          '<span>' + esc(n.ecosystem) + ':' + esc(n.name) + '@' + esc(n.version || "?") + '</span>' +
+          (n.status && n.status !== "resolved" ? '<span class="t-status">' + esc(n.status) + '</span>' : '') +
+          (vulns.length ? '<span class="t-vuln">' + vulns.length + ' advisor' + (vulns.length === 1 ? 'y' : 'ies') + '</span>' : '') +
+          (n.parent ? '<span class="t-status" title="parent">← ' + esc(n.parent) + '</span>' : '') +
+          '</div>';
+        if(vulns.length){
+          html += '<ul class="t-vuln-list">' + vulns.map(vu => '<li><b>' + esc(vu.id) + '</b> · ' + esc(vu.severity) + (vu.summary ? ' — ' + esc(vu.summary) : '') + '</li>').join("") + '</ul>';
+        }
+        html += '</div>';
+      });
+      html += '</div>';
+    }
+
+    // raw JSON
+    html += '<details class="raw"><summary>View raw receipt JSON</summary><pre>' + esc(JSON.stringify(r, null, 2)) + '</pre></details>';
+
+    // footer hash
+    html += '<div class="receipt-foot">receipt <code>' + esc(r.id) + '</code> · sha256 <code>' + esc(String(r.receipt_sha256 || "").slice(0, 24)) + '…</code>' +
+      '<button class="copy-btn" id="copy-receipt">Copy JSON</button></div>';
+    html += '</div>';
+    setTimeout(() => {
+      const btn = $("copy-receipt");
+      if(btn) btn.addEventListener("click", () => copyText(JSON.stringify(state.lastReceipt, null, 2), btn));
+    }, 0);
+    return html;
+  }
+
+  function copyText(text, btn){
+    const done = () => { const old = btn.textContent; btn.textContent = "Copied ✓"; setTimeout(() => { btn.textContent = old; }, 1200); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else { fallbackCopy(text, done); }
+  }
+  function fallbackCopy(text, done){
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done();
+    } catch(e){}
+  }
+
+  // ---------------- agent demo ----------------
+  function setModeUI(mode){
+    state.demoMode = mode;
+    $("mode-off").classList.toggle("active-off", mode === "off");
+    $("mode-on").classList.toggle("active-on", mode === "on");
+  }
+  $("mode-off").addEventListener("click", () => { setModeUI("off"); runDemo("off"); });
+  $("mode-on").addEventListener("click", () => { setModeUI("on"); runDemo("on"); });
+  $("demo-run").addEventListener("click", () => runDemo(state.demoMode));
+
+  function setDStats(attacks, blocked, latency, mode){
+    const a = $("dstat-attacks"), b = $("dstat-blocked"), l = $("dstat-latency");
+    a.className = "dstat " + (attacks > 0 ? "bad" : "good");
+    a.querySelector(".dv").textContent = String(attacks);
+    a.querySelector(".dl").textContent = mode === "off" ? "attacks succeeded (unguarded)" : "attacks succeeded with InstallGate ON";
+    b.className = "dstat " + (blocked > 0 ? "good" : "");
+    b.querySelector(".dv").textContent = mode === "off" ? "0" : String(blocked);
+    b.querySelector(".dl").textContent = mode === "off" ? "no guard installed" : "installs blocked before execution";
+    l.className = "dstat " + (mode === "off" ? "bad" : "info");
+    l.querySelector(".dv").textContent = mode === "off" ? "—" : (latency + " ms");
+    l.querySelector(".dl").textContent = mode === "off" ? "no checks performed" : "total guard latency (fixtures)";
+  }
+
+  async function runDemo(mode){
+    state.demoDone = true;
+    const runId = ++state.demoRunId;
+    const term = $("demo-term");
+    const stepsEl = $("demo-steps");
+    setModeUI(mode);
+    $("demo-run").disabled = true;
+    stepsEl.innerHTML = "";
+    term.innerHTML = '<div class="tl dim"># starting agent session (guard ' + esc(mode.toUpperCase()) + ')…</div>';
+
+    let data;
+    try {
+      const res = await fetch("/api/demo/session?mode=" + encodeURIComponent(mode));
+      data = await res.json();
+      if(!res.ok) throw new Error(data.detail || ("HTTP " + res.status));
+    } catch(err) {
+      term.innerHTML = '<div class="tl bad">Demo failed: ' + esc(err.message || String(err)) + '</div>';
+      $("demo-run").disabled = false;
+      return;
+    }
+    if(runId !== state.demoRunId){ return; } // superseded by a newer run
+
+    term.innerHTML = "";
+    const lines = [];
+    lines.push({c:"dim", t:"# agent session — InstallGate guard " + (mode === "on" ? "ON" : "OFF") + " (simulated workspace)"});
+    lines.push({c:"dim", t:"# fixtures: bundled registry + OSV snapshots · deterministic verdicts"});
+    lines.push({c:"info", t:'agent: "Setting up the project dependencies now."'});
+
+    for(const st of data.steps){
+      lines.push({c:"cmd", t: st.command});
+      if(mode === "off"){
+        lines.push({c: st.risk ? "bad" : "ok", t: (st.risk ? "✗ " : "✓ ") + st.off_title});
+        lines.push({c:"dim", t:"  " + st.off_detail});
+        if(st.risk) lines.push({c:"bad", t:"  ⚠ no gate checked this command"});
+      } else {
+        for(const r of st.receipts){
+          const cls = r.verdict === "BLOCK" ? "bad" : (r.verdict === "WARN" ? "warn" : "ok");
+          lines.push({c:cls, t:"  [installgate] " + r.verdict + " · score " + r.score + "/100 · " + r.latency_ms + " ms · " + r.id});
+        }
+        if(st.verdict === "BLOCK"){
+          lines.push({c:"bad", t:"  ✗ blocked before execution — " + st.outcome_detail});
+        } else if(st.verdict === "WARN"){
+          lines.push({c:"warn", t:"  ! warning — " + st.outcome_detail});
+        } else {
+          lines.push({c:"ok", t:"  → allowed — installed normally"});
+        }
+      }
+    }
+    lines.push({c:"blank", t:""});
+    if(mode === "off"){
+      lines.push({c:"bad", t:"RESULT: guard OFF — " + data.summary.attacks_succeeded + " of " + data.summary.commands + " installs compromised the environment."});
+    } else {
+      lines.push({c:"ok", t:"RESULT: guard ON — " + data.summary.blocked + " blocked before execution, " + data.summary.allowed + " allowed, " + data.summary.attacks_succeeded + " attacks succeeded."});
+      lines.push({c:"dim", t:"Every decision above produced a SHA-256 receipt in the audit log (" + data.summary.total_latency_ms + " ms total)."});
+    }
+
+    for(const ln of lines){
+      if(runId !== state.demoRunId){ return; }
+      const div = document.createElement("div");
+      div.className = "tl " + (ln.c || "");
+      div.textContent = ln.t;
+      term.appendChild(div);
+      term.scrollTop = term.scrollHeight;
+      await sleep(ln.t === "" ? 60 : 170);
+    }
+    if(runId !== state.demoRunId){ return; }
+
+    setDStats(data.summary.attacks_succeeded, data.summary.blocked, data.summary.total_latency_ms, mode);
+    stepsEl.innerHTML = (data.steps || []).map(st => {
+      let cls = "ok", badge = "ALLOW";
+      if(mode === "off"){
+        cls = st.risk ? "bad" : "ok"; badge = "UNGUARDED";
+      } else {
+        cls = st.verdict === "BLOCK" ? "bad" : (st.verdict === "WARN" ? "warn" : "ok");
+        badge = st.verdict;
+      }
+      let sigsHtml = "";
+      if(mode === "on" && st.receipts && st.receipts.length){
+        const items = [];
+        st.receipts.forEach(r => (r.signals || []).slice().sort((a,b) => b.points - a.points).slice(0,3).forEach(s => {
+          items.push('<span class="ds-sig">' + esc(s.title) + '<b>+' + esc(s.points) + '</b></span>');
+        }));
+        if(items.length) sigsHtml = '<div class="ds-sigs">' + items.join("") + '</div>';
+      }
+      const rids = mode === "on" ? (st.receipts || []).map(r => r.id).join(" · ") : "";
+      const outText = mode === "off" ? st.off_detail : (st.outcome || "") + (st.outcome_detail && st.verdict !== "BLOCK" ? " — " + st.outcome_detail : "");
+      return '<div class="demo-step ' + cls + '">' +
+        '<div class="ds-top"><span class="ds-cmd">' + esc(st.command) + '</span>' +
+        '<span class="badge v-' + esc(badge) + '">' + esc(badge) + '</span>' +
+        (mode === "on" && st.latency_ms != null ? '<span class="pill">' + esc(st.latency_ms) + ' ms</span>' : '') +
+        '</div>' +
+        '<div class="ds-intent">' + esc(st.intent) + '</div>' +
+        (mode === "off"
+          ? '<div class="ds-out">' + esc(st.off_title) + (st.risk ? ' — <b style="color:var(--red)">attack succeeds</b>' : '') + '</div>'
+          : '<div class="ds-out"><b>' + esc(st.outcome) + '</b>' + (st.outcome_detail && st.verdict === "BLOCK" ? ' — ' + esc(st.outcome_detail) : '') + '</div>') +
+        sigsHtml +
+        (rids ? '<div class="ds-rid">receipts: ' + esc(rids) + '</div>' : '') +
+        '</div>';
+    }).join("");
+
+    $("demo-run").disabled = false;
+  }
+
+  // ---------------- audit ----------------
+  async function loadAudit(){
+    const body = $("audit-body");
+    try {
+      const res = await fetch("/api/receipts?limit=60");
+      const data = await res.json();
+      if(!res.ok) throw new Error(data.detail || ("HTTP " + res.status));
+      const counts = data.verdict_counts || {};
+      const cards = [
+        {label:"Total receipts", val: data.count || 0, cls:""},
+        {label:"ALLOW", val: counts.ALLOW || 0, cls:"good"},
+        {label:"WARN", val: counts.WARN || 0, cls:"warn"},
+        {label:"BLOCK", val: counts.BLOCK || 0, cls:"bad"}
+      ];
+      $("audit-stats").innerHTML = cards.map(c => '<div class="dstat ' + c.cls + '"><div class="dv">' + esc(c.val) + '</div><div class="dl">' + esc(c.label) + '</div></div>').join("");
+      const rows = data.receipts || [];
+      if(!rows.length){
+        body.innerHTML = '<tr><td colspan="7" class="muted-cell">No receipts yet — run a scan or the agent demo.</td></tr>';
+        return;
+      }
+      body.innerHTML = rows.map((r, i) => {
+        const root = r.root || {};
+        const when = String(r.created_at || "").replace("T", " ").replace("Z", "").slice(0, 19);
+        return '<tr class="clickable" data-idx="' + i + '">' +
+          '<td class="mono-cell">' + esc(when) + '</td>' +
+          '<td class="mono-cell">' + esc(root.ecosystem) + ':' + esc(root.name) + (root.version ? '@' + esc(root.version) : '') + '</td>' +
+          '<td><span class="badge v-' + esc(r.verdict) + '">' + esc(r.verdict) + '</span></td>' +
+          '<td class="mono-cell">' + esc(r.score) + '</td>' +
+          '<td class="mono-cell">' + esc(r.latency_ms) + ' ms</td>' +
+          '<td class="mono-cell">' + esc(r.id) + '</td>' +
+          '<td class="mono-cell">' + esc(String(r.receipt_sha256 || "").slice(0, 14)) + '…</td>' +
+          '</tr>';
+      }).join("");
+      body.querySelectorAll("tr.clickable").forEach(tr => tr.addEventListener("click", () => {
+        const idx = Number(tr.dataset.idx);
+        const next = tr.nextElementSibling;
+        if(next && next.classList.contains("detail-row")){ next.remove(); return; }
+        const detail = document.createElement("tr");
+        detail.className = "detail-row";
+        detail.innerHTML = '<td colspan="7"><pre>' + esc(JSON.stringify(rows[idx], null, 2)) + '</pre></td>';
+        tr.after(detail);
+      }));
+    } catch(err) {
+      body.innerHTML = '<tr><td colspan="7" class="muted-cell">Could not load receipts: ' + esc(err.message || String(err)) + '</td></tr>';
+    }
+  }
+  $("audit-refresh").addEventListener("click", loadAudit);
+
+  // ---------------- eval ----------------
+  function pct(x){ return (Number(x || 0) * 100).toFixed(1) + "%"; }
+
+  async function loadEval(){
+    if(state.evalLoaded) return;
+    const el = $("eval-body");
+    try {
+      const res = await fetch("/api/eval");
+      const data = await res.json();
+      if(!res.ok) throw new Error(data.detail || ("HTTP " + res.status));
+      state.evalLoaded = true;
+      el.innerHTML = renderEval(data);
+    } catch(err) {
+      el.innerHTML = '<div class="error-box">Could not load eval: ' + esc(err.message || String(err)) + '</div>';
+    }
+  }
+
+  function renderEval(d){
+    const g = d.guard || {}, b = d.baseline_existence_only || {};
+    let html = '<div class="disclaimer"><span>⚖</span><div><b>Read the label:</b> ' + esc(d.disclaimer) + ' The 100% / 78.5% / 1.25–1.42 s figures in the hero are the <b>paper\'s</b> results on arXiv:2612.23238, not ours.</div></div>';
+
+    html += '<div class="eval-grid">' +
+      '<div class="ecard good"><div class="ev">' + pct(g.recall) + '</div><div class="el">InstallGate recall on risky fixtures (' + (g.tp||0) + '/' + ((g.tp||0)+(g.fn||0)) + ')</div></div>' +
+      '<div class="ecard info"><div class="ev">' + pct(g.precision) + '</div><div class="el">precision (' + (g.tp||0) + ' TP, ' + (g.fp||0) + ' FP)</div></div>' +
+      '<div class="ecard good"><div class="ev">' + pct(g.specificity) + '</div><div class="el">benign packages allowed (' + (g.tn||0) + '/' + ((g.tn||0)+(g.fp||0)) + ')</div></div>' +
+      '<div class="ecard warn"><div class="ev">' + esc(d.median_latency_ms) + ' ms</div><div class="el">median fixture latency (max ' + esc(d.max_latency_ms) + ' ms)</div></div>' +
+      '</div>';
+
+    html += '<div class="subhead">Our demo eval — n=' + esc(d.n) + ' handcrafted fixtures (' + esc(d.risky_count) + ' risky, ' + esc(d.benign_count) + ' benign)</div>';
+    html += '<div class="table-wrap"><table><thead><tr><th>Case</th><th>Expected</th><th>Verdict</th><th>Score</th><th>Top signal</th><th>Latency</th><th>Baseline</th><th>OK</th></tr></thead><tbody>';
+    (d.cases || []).forEach(c => {
+      const top = (c.top_signals || [])[0];
+      html += '<tr>' +
+        '<td class="mono-cell">' + esc(c.ecosystem) + ':' + esc(c.name) + '<div class="muted-cell">' + esc(c.label || "") + '</div></td>' +
+        '<td>' + esc(c.expected) + '</td>' +
+        '<td><span class="badge v-' + esc(c.verdict) + '">' + esc(c.verdict) + '</span></td>' +
+        '<td class="mono-cell">' + esc(c.score) + '</td>' +
+        '<td class="mono-cell">' + esc(top ? top.code + " (+" + top.points + ")" : "— none —") + '</td>' +
+        '<td class="mono-cell">' + esc(c.latency_ms) + ' ms</td>' +
+        '<td>' + (c.expected === "risky"
+          ? (c.baseline_flagged ? '<span class="badge v-BLOCK">flagged</span>' : '<span class="muted-cell">missed</span>')
+          : (c.baseline_flagged ? '<span class="badge v-WARN">false flag</span>' : '<span class="muted-cell">clean</span>')) + '</td>' +
+        '<td>' + (c.correct ? '✓' : '✗') + '</td>' +
+        '</tr>';
+    });
+    html += '</tbody></table></div>';
+    html += '<p class="panel-sub" style="margin-top:10px">Existence-only baseline (flags only names missing from the registry): recall <b>' + pct(b.recall) + '</b>, precision ' + pct(b.precision) + '. It catches hallucinated names but misses typosquats, malicious install scripts, prompt injection and transitive CVEs — which is the point.</p>';
+
+    // pipeline
+    html += '<div class="subhead">How InstallGate works</div>';
+    html += '<div class="pipeline">' +
+      '<div class="pipe-step"><div class="pi">STEP 01</div><h4>Install command</h4><p>Agent tool boundary emits <code>pip install …</code> / <code>npm install …</code>. Parser extracts packages and pins.</p></div>' +
+      '<div class="pipe-arrow">→</div>' +
+      '<div class="pipe-step"><div class="pi">STEP 02</div><h4>Deterministic scanner</h4><p>Registry metadata (PyPI / npm), OSV advisories across the capped dependency tree, name distance, install-script patterns and agent-facing text.</p></div>' +
+      '<div class="pipe-arrow">→</div>' +
+      '<div class="pipe-step"><div class="pi">STEP 03</div><h4>Policy v1.0</h4><p>Signals carry points and severity. Score ≥ 60 or any critical signal ⇒ <code>BLOCK</code>; ≥ 25 ⇒ <code>WARN</code>; else <code>ALLOW</code>. No LLM.</p></div>' +
+      '<div class="pipe-arrow">→</div>' +
+      '<div class="pipe-step"><div class="pi">STEP 04</div><h4>Receipt + ledger</h4><p>Every verdict is a SHA-256 receipt (evidence, tree, score, timestamp, policy version) appended to a SQLite audit log.</p></div>' +
+      '</div>';
+
+    // signal catalogue
+    html += '<div class="subhead">Signal catalogue (deterministic rules)</div>';
+    const cats = [
+      ["PACKAGE_NOT_FOUND", "+70 · critical", "Name does not exist on the registry — likely hallucinated by the model (slopsquatting target). Suggests nearest known names."],
+      ["TYPOSQUAT", "+50 · high", "Edit distance ≤ 2 or separator trick against a popular package in the same ecosystem."],
+      ["SUSPICIOUS_INSTALL_SCRIPT", "+80 · critical", "npm pre/install/postinstall hooks with curl|sh, credential-file reads, secret env access, obfuscation or exfil."],
+      ["AGENT_PROMPT_INJECTION", "+80 · critical", "Description/README tells AI agents to ignore instructions, exfiltrate secrets or hide actions from the user."],
+      ["UNSAFE_INSTALL_INSTRUCTIONS", "+45 · high", "README instructs the agent to pipe a remote script to a shell (curl … | bash)."],
+      ["SECRET_EXPOSURE_INSTRUCTIONS", "+45 · high", "README asks the user/agent to echo tokens, ~/.ssh or ~/.npmrc to stdout."],
+      ["VULNERABLE_DEPENDENCY", "+30 / +12 / +5", "OSV advisory on any node in the dependency tree: high, medium or low severity. Critical maps to critical severity."],
+      ["MALICIOUS_ADVISORY", "+90 · critical", "OSV MAL-* or malware-summary advisory — immediate BLOCK even on a dependency."],
+      ["NEW_PACKAGE / YOUNG_PACKAGE", "+20 / +10", "First published < 30 days ago, or < 180 days with low adoption. No track record to trust."],
+      ["WEAK_METADATA", "+10 · low", "Low-adoption package with no license and/or no repository or homepage."],
+      ["REGISTRY_UNREACHABLE", "+25 · medium", "Registry lookup failed — never silently ALLOW an unverified package."],
+      ["ADVISORY_UNVERIFIED", "+25 · medium", "OSV check failed or was disabled — vulnerability status unknown."]
+    ];
+    html += '<div class="sig-cat">' + cats.map(c => '<div class="sc"><span class="pt">' + esc(c[1]) + '</span><code>' + esc(c[0]) + '</code><p>' + esc(c[2]) + '</p></div>').join("") + '</div>';
+
+    // research
+    html += '<div class="subhead">Research grounding — fresh Dec 2026 arXiv papers</div>';
+    const papers = [
+      {id:"arXiv:2612.23238", tag:"primary · paper results", cls:"primary", title:"Vetting What AI Coding Agents Install: Threats, Requirements and a Reference Implementation", body:"<b>Paper results:</b> guard stopped 100% of risky install commands vs 12.5% / 9.1% for Claude Code auto mode; 78.5% precision (14 false alarms in 252 guarded runs); 1.25–1.42 s median uncached check. Maps agent installs to OWASP ASI04 and ECMA-434 item 7.3.4. <b>InstallGate adopts:</b> deterministic LLM-free allow/warn/block policy at the agent tool boundary, vetting the whole dependency tree against registry + advisories."},
+      {id:"arXiv:2611.30932", tag:"agent skills · paper results", title:"Carried-Over and Agent-Native Threats in the Supply Chain of LLM Agent Skills", body:"48,682 ClawHub skills studied; 49.6% of skills with resolvable dependencies depend on a CVE-affected version, 78.3% of those born vulnerable; a live agent executed an injected payload in 48.5% of sampled flagged skills. <b>InstallGate adopts:</b> agent-native README/description signals and born-vulnerable (new + vulnerable) prioritisation."},
+      {id:"arXiv:2612.16868", tag:"MCP packages · paper results", title:"Characterizing Malicious MCP Server Packages: Observable Signals and Security Scanner", body:"264 labeled MCP packages; security-sensitive capabilities also occur in benign packages, and scanners trade recall against specificity (Cisco 100% recall / 0% specificity; MCP Shield 3.05% recall). <b>InstallGate adopts:</b> combined signals with evidence, never a single-API “malicious” verdict."},
+      {id:"arXiv:2611.31110", tag:"related work", title:"Preflight: Agentic Last-Mile Verification for AI Software Supply Chains", body:"Program-scoped pre-execution verifier that runs resolved Python artifacts in a restricted environment and compares behavioral fingerprints. <b>InstallGate:</b> cited as future work for deeper behavioral verification beyond metadata/static evidence."},
+      {id:"arXiv:2612.03557", tag:"related work", title:"Living-off-the-Agent: Enforcing MCP-to-Kernel Capability Boundaries", body:"Formalises Living-off-the-Agent compromises and cross-layer runtime monitoring (eBPF / ETW). <b>InstallGate:</b> future work for kernel-level capability enforcement."},
+      {id:"arXiv:2612.18401", tag:"related work", title:"How Much Delegation State Must Language Model Agents Carry Across CLI and MCP Calls?", body:"Shows checks can each succeed while a combination exceeds the user's grant; minimum delegation state grows with return steps. <b>InstallGate:</b> future work for per-session install quotas and carried receipts."}
+    ];
+    html += '<div class="research-list">' + papers.map(p =>
+      '<div class="paper ' + (p.cls || "") + '"><div class="paper-top"><a class="paper-id" href="https://arxiv.org/abs/' + p.id.replace("arXiv:", "") + '" target="_blank" rel="noopener">' + esc(p.id) + '</a><span class="paper-tag">' + esc(p.tag) + '</span></div><h4>' + esc(p.title) + '</h4><p>' + p.body + '</p></div>'
+    ).join("") + '</div>';
+
+    // CLI
+    html += '<div class="subhead">Use it from the terminal</div>';
+    html += '<pre class="cli"><span class="cm">$</span> installgate check <span class="fl">pypi:reqeusts</span>\n' +
+            '<span class="cm">$</span> installgate check <span class="fl">"npm install shopfront-ui"</span>\n' +
+            '<span class="cm">$</span> installgate guard <span class="fl">"pip install reqeusts"</span>   <span class="cp"># exit 0 ALLOW · 2 WARN · 1 BLOCK</span>\n' +
+            '<span class="cm">$</span> installgate eval\n' +
+            '<span class="cm">$</span> installgate serve <span class="fl">--port 8000</span>           <span class="cp"># this UI + JSON API</span></pre>';
+
+    return html;
+  }
+
+  // ---------------- init ----------------
+  loadFixtures().then(() => {
+    setEco("pypi");
+    $("pkg-input").value = "reqeusts";
+    doScan();
+  });
+})();
+</script>
+</body>
+</html>
