@@ -48,7 +48,7 @@ hackthononline/
 │   ├── fixtures/          registry.json + osv.json (deterministic demo)
 │   └── web/
 │       ├── app.py         FastAPI app + API routes + static serving
-│       └── static/index.html  single-page UI (Scan, Agent Demo, Audit Log, Method; Miuix-style, dark/light theme, laptop + mobile layouts)
+│       └── static/index.html  single-page UI (Scan, Agent Demo, Audit Log, Method; Miuix-style, dark-default theme, aspect-ratio-adaptive layouts)
 ├── scripts/
 │   ├── bench.py           wrapper for our fixture eval
 │   └── agent_demo.py      scripted agent session (guard off/on) for CLI/video
@@ -96,11 +96,11 @@ hackthononline/
 4. On network error: fall back to bundled clean snapshots (for common clean examples) or return `unreachable` status.
 
 ## Frontend pages (Miuix/HyperOS-inspired SPA, zero build step)
-- **Theme system:** CSS custom properties on `:root` (dark default: black `#000` background, `#1a1a1a`/`#242424` surfaces, `#3482ff` primary) and `:root[data-theme="light"]`; top-bar sun/moon toggle persists choice in `localStorage` (`installgate-theme`), initial value falls back to `prefers-color-scheme`; inline head script applies theme before first paint.
-- **Responsive layout:** base column max 900 px; `@media (min-width:1024px)` switches to a 1120 px laptop grid; `@media (max-width:640px/520px)` compacts padding and makes chips horizontally scrollable.
+- **Theme system:** CSS custom properties on `:root` (dark default: black `#000` background, `#1a1a1a`/`#242424` surfaces, `#3482ff` primary) and `:root[data-theme="light"]`; top-bar sun/moon toggle persists choice in `localStorage` (`installgate-theme`). Dark is always the default — `prefers-color-scheme` is intentionally ignored; an inline head script applies the stored theme before first paint.
+- **Responsive layout (width + aspect ratio):** base column max 900 px. `@media (min-width:1024px)` switches to a 1120 px laptop grid; `@media (min-width:1024px) and (min-aspect-ratio:16/9)` widens the stage to 1320 px with larger columns for 16:9/ultrawide canvases; `@media (min-width:900px) and (max-aspect-ratio:4/3)` collapses the grids back into one 820 px column on tall/square canvases (tablet portrait, split-screen, 4:3); `@media (orientation:landscape) and (max-height:560px)` switches to a compact two-column shape for landscape phones/short windows; `@media (max-width:640px/520px)` compacts padding, stacks columns and makes chips horizontally scrollable.
 - **Hero:** headline + lede on the left; compact clickable **Paper results** card on the right (arXiv:2612.23238, labelled paper results). No disclaimer paragraph in the Method tab; attribution is via label, hero, and section headings.
 - **Tabs:** Miuix-style segmented TabRow — **Scan**, **Agent Demo**, **Audit Log**, **Method**.
-- **Scan:** prominent PyPI/npm toggle (blue active segment with icons) beside the pill search bar; **single-row**, ecosystem-filtered example chips with verdict dots (horizontally scrollable on narrow screens). Verdict layout: sticky summary card (package, color-coded verdict badge, risk ring /100, meta, nearest-name suggestion) + evidence column (signals with severity icon tiles, points and **click-to-expand details** — evidence, severity/weight, source, policy effect, why it matters; capped dependency tree with advisories; collapsible receipt JSON + copy).
+- **Scan:** prominent PyPI/npm toggle (blue active segment with icons) beside the pill search bar; **single-row**, ecosystem-filtered example chips with verdict dots (horizontally scrollable on narrow screens). Verdict layout: sticky summary card (package, verdict badge, risk ring /100, meta, nearest-name suggestion) + evidence column (signals with points and **click-to-expand details** — evidence, severity/weight, source, policy effect, why it matters; capped dependency tree with advisories; collapsible receipt JSON + copy).
 - **Agent Demo:** Miuix switch for `InstallGate guard` (ON/OFF re-runs session), Run row, three stat tiles (attacks succeeded / blocked / guard latency), animated terminal, and grouped **Session trace** with verdict badges, signal chips and receipt IDs.
 - **Audit Log:** four stat tiles (total/allowed/warnings/blocked) + receipts table; clicking a row expands its full JSON receipt.
 - **Method:** our fixture-eval stats + `n=16` labelled eval table, then a laptop two-column grid: pipeline + signal catalogue on the left, research grounding papers + terminal CLI on the right.

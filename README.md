@@ -12,7 +12,7 @@ AI coding agents now run `pip install` and `npm install` on their own — includ
 
 ![InstallGate landing page](docs/screenshots/01-hero.png)
 
-Dark-by-default **Miuix / Xiaomi HyperOS**-inspired UI with color-coded verdicts, icon tiles and click-to-expand signal evidence: 1120 px two-column laptop layout at ≥1024 px, stacked mobile layout below 640 px, and a light-mode toggle in the top bar (choice persisted in `localStorage`; dark is always the default).
+Dark-by-default **Miuix / Xiaomi HyperOS**-inspired UI whose **layout shape adapts to width and aspect ratio**: 1120 px two-column laptop layout at ≥1024 px (expanded to 1320 px on wide 16:9 stages), a single 820 px column on tall/square canvases (≤4:3), a compact two-column shape on landscape phones, and stacked mobile below 640 px. Risk signals expand on click for evidence, severity/weight, detector, policy effect and why it matters. Light-mode toggle in the top bar (choice persisted in `localStorage`; dark is always the default).
 
 | Scanner verdict | Guarded agent demo |
 |---|---|
@@ -21,8 +21,8 @@ Dark-by-default **Miuix / Xiaomi HyperOS**-inspired UI with color-coded verdicts
 | ![Audit log](docs/screenshots/05-audit.png) | ![Method](docs/screenshots/06-eval.png) |
 | **Method — pipeline, signals & papers (laptop)** | **Light mode** |
 | ![Method grid](docs/screenshots/07-method-grid.png) | ![Light mode](docs/screenshots/09-light-mode.png) |
-| **Risk signal expanded (click any signal)** | |
-| ![Signal detail](docs/screenshots/10-signal-detail.png) | |
+| **Risk signal expanded (click any signal)** | **Landscape phone — compact 2-col shape** |
+| ![Signal detail](docs/screenshots/10-signal-detail.png) | ![Landscape phone](docs/screenshots/11-landscape-phone.png) |
 
 More screenshots (unguarded demo `04-demo-off.png`, mobile `08-mobile-hero.png`) in [`docs/screenshots/`](docs/screenshots/).
 Demo plan + Devfolio draft live in [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) and [`docs/SUBMISSION_DRAFT.md`](docs/SUBMISSION_DRAFT.md) (draft only — not submitted).
@@ -101,7 +101,7 @@ installgate eval                             # our deterministic fixture eval
 | **Agent-native signals** | Prompt-injection text aimed at agents in descriptions/READMEs, `curl … | bash` install instructions, and instructions that print tokens/secrets to stdout. Covers MCP-server and agent-skill packages. |
 | **Deterministic policy** | Signals carry points + severity. `score ≥ 60` or any `critical` signal ⇒ **BLOCK**; `score ≥ 25` ⇒ **WARN**; else **ALLOW**. |
 | **Evidence receipts** | Full receipt JSON (signals, evidence, dependency tree, score, latency, policy version, timestamp) stored in SQLite with a SHA-256 over canonical JSON. |
-| **Web UI + API** | FastAPI backend and a zero-build single-page UI in a Miuix/HyperOS-inspired style: laptop two-column layout + mobile layout, dark/light theme toggle, live scanner with prominent PyPI/npm toggle and ecosystem-filtered one-line examples, agent demo with a guard switch, audit log, Method tab with eval table + research citations. |
+| **Web UI + API** | FastAPI backend and a zero-build single-page UI in a Miuix/HyperOS-inspired style: width- and aspect-ratio-adaptive layout (laptop / wide 16:9 / tall 4:3 / landscape phone / mobile), dark-default theme with light toggle, live scanner with prominent PyPI/npm toggle, ecosystem-filtered one-line examples and click-to-expand signal explanations, agent demo with a guard switch, audit log, Method tab with eval table + research citations. |
 | **CLI** | `check`, `guard`, `eval`, `serve`. |
 
 ### Non-goals (48h scope)

@@ -74,12 +74,6 @@
     --cli-flag:#ffc266;
     --cli-comment:#777777;
     --focus:#7fb0ff;
-    --block-surface:#241314;
-    --block-line:rgba(255,95,87,.34);
-    --warn-surface:#241b0e;
-    --warn-line:rgba(255,179,64,.32);
-    --allow-surface:#0f1f16;
-    --allow-line:rgba(67,209,127,.3);
     --r-xl:24px;
     --r-lg:20px;
     --r-md:16px;
@@ -142,12 +136,6 @@
     --cli-flag:#9a5b00;
     --cli-comment:#858585;
     --focus:#2563eb;
-    --block-surface:#fdecea;
-    --block-line:rgba(217,58,50,.28);
-    --warn-surface:#fdf3e2;
-    --warn-line:rgba(168,101,0,.26);
-    --allow-surface:#e8f7ef;
-    --allow-line:rgba(18,154,85,.26);
   }
   *{box-sizing:border-box}
   html{background:var(--bg); scroll-behavior:smooth; -webkit-text-size-adjust:100%}
@@ -184,7 +172,7 @@
   :root[data-theme="light"] #theme-toggle .icon-moon{display:block}
   .brand{display:flex; align-items:center; gap:10px; color:var(--text)}
   .brand-icon{
-    width:30px; height:30px; border-radius:9px; background:var(--primary);
+    width:30px; height:30px; border-radius:9px; background:linear-gradient(160deg,#4b90ff,#1f66e8);
     display:grid; place-items:center; flex:none;
   }
   .brand-name{font-size:17px; font-weight:700; letter-spacing:-.01em}
@@ -193,42 +181,23 @@
   .wrap{max-width:900px; margin:0 auto; padding:0 20px; position:relative; z-index:1}
 
   /* ---------- hero ---------- */
-  .hero{padding:40px 0 0}
-  .hero-kicker{
-    display:inline-flex; align-items:center; gap:9px; margin-bottom:16px;
-    font-size:12.5px; font-weight:600; color:var(--text-2); background:var(--card);
-    padding:7px 13px 7px 10px; border-radius:999px; line-height:1;
-  }
-  .hk-dot{width:8px; height:8px; border-radius:50%; background:var(--primary); box-shadow:0 0 0 4px var(--primary-soft); flex:none}
+  .hero{padding:42px 0 0}
   h1{
     margin:0 0 14px; max-width:780px;
-    font-size:clamp(2.1rem, 5.6vw, 3rem); line-height:1.12; font-weight:650; letter-spacing:-.035em; color:var(--text);
+    font-size:clamp(2rem, 5.2vw, 2.9rem); line-height:1.14; font-weight:600; letter-spacing:-.03em; color:var(--text);
   }
-  .h1-accent{color:var(--primary-hi)}
-  .lede{margin:0 0 20px; max-width:700px; font-size:16px; line-height:1.65; color:var(--text-2)}
+  .lede{margin:0 0 22px; max-width:700px; font-size:16px; line-height:1.65; color:var(--text-2)}
   .lede strong{color:var(--text); font-weight:600}
-  .hero-tags{display:flex; flex-wrap:wrap; gap:7px}
-  .hero-tag{
-    display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:600; line-height:1;
-    color:var(--text-2); background:var(--card); padding:8px 10px 8px 8px; border-radius:999px; white-space:nowrap;
-  }
-  .hero-tag svg{flex:none; color:var(--primary)}
   .paper-strip{
-    display:block; padding:18px 18px 16px; background:var(--card); border-radius:22px; border:1px solid var(--line);
-    color:var(--text-2); transition:background .16s ease, border-color .16s ease;
+    display:flex; align-items:center; gap:6px 14px; flex-wrap:wrap; max-width:820px;
+    padding:12px 14px 12px 16px; background:var(--card); border-radius:18px;
+    color:var(--text-2); transition:background .16s ease;
   }
-  .paper-strip:hover{background:var(--card-hover); border-color:rgba(52,130,255,.35); color:var(--text-2)}
-  .ps-head{display:flex; align-items:center; gap:8px; margin-bottom:13px}
-  .ps-badge{font-size:11px; font-weight:700; letter-spacing:.01em; color:var(--accent-text); background:var(--primary-soft); padding:4px 9px; border-radius:999px; white-space:nowrap}
-  .ps-id{font-family:var(--mono); font-size:12px; color:var(--muted); white-space:nowrap}
+  .paper-strip:hover{background:var(--card-hover); color:var(--text-2)}
+  .ps-label{display:inline-flex; align-items:center; gap:8px; font-size:12.5px; color:var(--muted); white-space:nowrap}
+  .ps-badge{font-size:11px; font-weight:600; letter-spacing:.01em; color:var(--accent-text); background:var(--primary-soft); padding:3px 8px; border-radius:999px}
+  .ps-nums{font-size:13.5px; font-weight:500; color:var(--text-2); line-height:1.45}
   .ps-arrow{margin-left:auto; flex:none; color:var(--dim)}
-  .ps-stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
-  .ps-stat{background:var(--card-2); border-radius:14px; padding:11px 10px 10px; min-width:0}
-  .ps-stat b{display:block; font-size:17px; font-weight:700; letter-spacing:-.02em; line-height:1.2; color:var(--text); white-space:nowrap}
-  .ps-unit{font-size:12px; font-weight:600; display:inline; margin:0; color:inherit; line-height:inherit}
-  .ps-stat span{display:block; font-size:10.5px; line-height:1.35; color:var(--muted); margin-top:4px}
-  .ps-stat b .ps-unit{display:inline; font-size:12px; color:inherit; margin:0; line-height:inherit}
-  .ps-foot{margin-top:11px; font-size:11px; line-height:1.45; color:var(--dim)}
 
   /* ---------- tabs (Miuix TabRow) ---------- */
   .tabbar{
@@ -237,14 +206,11 @@
   }
   .tab{
     flex:1; border:0; background:transparent; color:var(--muted); cursor:pointer;
-    display:inline-flex; align-items:center; justify-content:center; gap:7px;
     font-size:14px; font-weight:600; line-height:1; padding:12px 8px; border-radius:14px;
     transition:background .18s ease, color .18s ease; white-space:nowrap;
   }
-  .tab svg{flex:none}
   .tab:hover{color:var(--text)}
-  .tab.active{background:var(--primary); color:#fff; box-shadow:0 2px 12px rgba(52,130,255,.28)}
-  .tab.active:hover{color:#fff}
+  .tab.active{background:var(--seg-bg); color:var(--seg-text); box-shadow:var(--seg-shadow)}
   .tab:focus-visible, .btn:focus-visible, .chip:focus-visible, .eco-toggle button:focus-visible, .scan-go:focus-visible, .btn-text:focus-visible{
     outline:2px solid var(--focus); outline-offset:2px;
   }
@@ -343,107 +309,84 @@
   @keyframes spin{to{transform:rotate(360deg)}}
   .error-box{margin-top:18px; background:var(--err-soft); color:var(--err-text); border-radius:18px; padding:16px 18px; font-size:14px; line-height:1.55}
 
-  .verdict{animation:rise .2s ease}
-  .verdict-summary{
-    background:var(--card); border-radius:var(--r-xl); padding:22px; border:1px solid var(--line);
-    transition:background .2s ease, border-color .2s ease;
-  }
-  .verdict.v-BLOCK .verdict-summary{background:var(--block-surface); border-color:var(--block-line)}
-  .verdict.v-WARN .verdict-summary{background:var(--warn-surface); border-color:var(--warn-line)}
-  .verdict.v-ALLOW .verdict-summary{background:var(--allow-surface); border-color:var(--allow-line)}
+  .verdict{background:var(--card); border-radius:var(--r-xl); padding:22px; animation:rise .2s ease}
   .verdict-head{display:flex; align-items:flex-start; justify-content:space-between; gap:16px}
   .verdict-info{min-width:0}
-  .pkg-name{font-family:var(--mono); font-size:19px; font-weight:650; line-height:1.35; color:var(--text); word-break:break-word}
+  .pkg-name{font-family:var(--mono); font-size:18px; font-weight:600; line-height:1.35; color:var(--text); word-break:break-word}
   .pkg-sub{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:3px; word-break:break-word}
   .verdict-word{
-    display:inline-flex; align-items:center; gap:7px; margin-top:14px; line-height:1;
-    font-size:13px; font-weight:800; letter-spacing:.07em; padding:8px 13px 8px 11px; border-radius:999px;
+    display:inline-flex; align-items:center; margin-top:14px;
+    font-size:12.5px; font-weight:700; letter-spacing:.07em; padding:6px 12px; border-radius:999px;
     background:var(--card-2); color:var(--text-2);
   }
-  .verdict-word svg{flex:none}
-  .v-ALLOW .verdict-word{color:#052413; background:#4bd68a}
-  .v-WARN .verdict-word{color:#251700; background:#ffb340}
-  .v-BLOCK .verdict-word{color:#fff; background:#d6383f}
-  .ring{position:relative; width:96px; height:96px; flex:none}
-  .ring svg{display:block; width:100%; height:100%; transform:rotate(-90deg)}
+  .v-ALLOW .verdict-word{color:var(--ok-text); background:var(--ok-soft)}
+  .v-WARN .verdict-word{color:var(--warn); background:var(--warn-soft)}
+  .v-BLOCK .verdict-word{color:var(--err-text); background:var(--err-soft)}
+  .ring{position:relative; width:84px; height:84px; flex:none}
+  .ring svg{display:block; transform:rotate(-90deg)}
   .ring-bg{fill:none; stroke:var(--ring-bg); stroke-width:7}
   .ring-fg{fill:none; stroke:var(--muted); stroke-width:7; stroke-linecap:round; transition:stroke-dashoffset .55s cubic-bezier(.2,.8,.2,1)}
   .v-ALLOW .ring-fg{stroke:var(--ok)}
   .v-WARN .ring-fg{stroke:var(--warn)}
   .v-BLOCK .ring-fg{stroke:var(--err)}
   .ring-num{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1; text-align:center}
-  .ring-num b{font-size:25px; font-weight:700; letter-spacing:-.03em; color:var(--text)}
-  .ring-num span{font-size:9.5px; color:var(--muted); margin-top:4px; letter-spacing:.03em}
-  .verdict-outcome{display:flex; align-items:flex-start; gap:8px; margin:15px 0 0; font-size:14.5px; line-height:1.5; font-weight:600; color:var(--text-2)}
-  .verdict-outcome svg{flex:none; margin-top:3px}
-  .v-ALLOW .verdict-outcome{color:var(--ok-text)}
-  .v-WARN .verdict-outcome{color:var(--warn)}
-  .v-BLOCK .verdict-outcome{color:var(--err-text)}
-  .meta-line{margin-top:13px; font-size:13px; line-height:1.7; color:var(--muted)}
+  .ring-num b{font-size:22px; font-weight:650; letter-spacing:-.02em; color:var(--text)}
+  .ring-num span{font-size:9.5px; color:var(--dim); margin-top:4px; letter-spacing:.03em}
+  .verdict-sub{margin:12px 0 0; font-size:15px; line-height:1.55; color:var(--text-2); max-width:640px}
+  .meta-line{margin-top:12px; font-size:13px; line-height:1.7; color:var(--muted)}
   .meta-line b{color:var(--text-2); font-weight:550}
   .meta-line i{font-style:normal; color:var(--dim); margin:0 5px}
-  .suggest{margin-top:14px; padding:13px 15px; border-radius:16px; background:var(--card); font-size:14px; line-height:1.65; color:var(--text-2)}
+  .suggest{margin-top:14px; padding:13px 15px; border-radius:16px; background:var(--card-2); font-size:14px; line-height:1.65; color:var(--text-2)}
   .suggest b{color:var(--text); font-weight:600}
 
   /* signal rows */
-  .sig{display:flex; align-items:flex-start; gap:12px; padding:15px 16px}
+  .sig{display:flex; gap:12px; padding:14px 16px}
   .sig + .sig{border-top:1px solid var(--line)}
+  .sig-dot{width:8px; height:8px; border-radius:50%; margin-top:7px; flex:none; background:var(--dim)}
+  .sig.sev-critical .sig-dot{background:var(--err)}
+  .sig.sev-high .sig-dot{background:var(--sev-high)}
+  .sig.sev-medium .sig-dot{background:var(--warn)}
+  .sig.sev-low .sig-dot{background:var(--sev-low)}
+  .sig-main{flex:1; min-width:0}
+  .sig-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+  .sig-title{font-size:15px; font-weight:550; line-height:1.4; color:var(--text)}
+  .sig-pts{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--text-2); background:var(--card-2); padding:3px 9px; border-radius:999px; flex:none}
+  .sig-code{font-family:var(--mono); font-size:11px; color:var(--dim); margin-top:3px; word-break:break-word}
+  .sig-ev{font-size:13px; color:var(--muted); margin-top:6px; line-height:1.55; word-break:break-word}
   .sig-x{display:block; padding:0}
   .sig-btn{
     display:flex; align-items:flex-start; gap:12px; width:100%; border:0; background:transparent;
-    color:inherit; cursor:pointer; text-align:left; padding:15px 16px; font-family:inherit;
+    color:inherit; cursor:pointer; text-align:left; padding:14px 16px; font-family:inherit;
     border-radius:16px; transition:background .15s ease;
   }
   .sig-btn:hover{background:var(--hover-tint)}
   .sig-btn:focus-visible{outline:2px solid var(--focus); outline-offset:-2px}
+  .sig-btn .sig-title, .sig-btn .sig-pts, .sig-btn .sig-code, .sig-btn .sig-ev{display:block}
   .sig-chev{flex:none; align-self:center; color:var(--dim); transition:transform .18s ease}
   .sig.open .sig-chev{transform:rotate(180deg)}
-  .sig-body{display:none; padding:0 16px 15px 62px}
+  .sig-body{display:none; padding:0 16px 15px 36px}
   .sig.open .sig-body{display:block}
-  .sig-more{margin-top:11px; padding:12px 13px; border-radius:13px; background:var(--card-2); display:grid; gap:8px}
+  .sig-more{margin-top:10px; padding:12px 13px; border-radius:14px; background:var(--card-2); display:grid; gap:8px}
   .sig-more-row{display:flex; gap:10px; font-size:12px; line-height:1.5; color:var(--muted)}
-  .sig-more-k{flex:none; width:86px; font-weight:700; color:var(--dim); text-transform:uppercase; font-size:9.5px; letter-spacing:.06em; padding-top:2px}
+  .sig-more-k{flex:none; width:86px; font-weight:600; color:var(--dim); text-transform:uppercase; font-size:9.5px; letter-spacing:.06em; padding-top:2px}
   .sig-more-v{flex:1; min-width:0; word-break:break-word; color:var(--text-2)}
   .sig-more-v b{color:var(--text); font-weight:600}
-  .sig-ic{flex:none; width:34px; height:34px; border-radius:11px; display:grid; place-items:center; background:var(--card-2); color:var(--text-2)}
-  .sig-ic svg{display:block}
-  .sig.sev-critical .sig-ic{background:var(--err-soft); color:var(--err-text)}
-  .sig.sev-high .sig-ic{background:rgba(255,140,102,.15); color:var(--sev-high)}
-  .sig.sev-medium .sig-ic{background:var(--warn-soft); color:var(--warn)}
-  .sig.sev-low .sig-ic{background:var(--primary-soft); color:var(--accent-text)}
-  .sig-ic.clean{background:var(--ok-soft); color:var(--ok-text)}
-  .sig-main{flex:1; min-width:0}
-  .sig-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
-  .sig-title{font-size:15px; font-weight:600; line-height:1.4; color:var(--text)}
-  .sig-pts{font-family:var(--mono); font-size:12.5px; font-weight:650; color:var(--text-2); background:var(--card-2); padding:4px 10px; border-radius:999px; flex:none}
-  .sig.sev-critical .sig-pts{background:var(--err-soft); color:var(--err-text)}
-  .sig.sev-high .sig-pts{background:rgba(255,140,102,.15); color:var(--sev-high)}
-  .sig.sev-medium .sig-pts{background:var(--warn-soft); color:var(--warn)}
-  .sig.sev-low .sig-pts{background:var(--primary-soft); color:var(--accent-text)}
-  .sig-code{display:block; font-family:var(--mono); font-size:11px; color:var(--dim); margin-top:4px; word-break:break-word}
-  .sig-ev{display:block; font-size:13px; color:var(--muted); margin-top:6px; line-height:1.55; word-break:break-word}
 
   /* dependency tree */
   .node{padding:12px 16px 12px calc(16px + var(--indent, 0px))}
   .node + .node{border-top:1px solid var(--line)}
-  .node.vuln{box-shadow:inset 3px 0 0 rgba(255,95,87,.55)}
-  .node-row{display:flex; align-items:center; gap:9px; flex-wrap:wrap; font-family:var(--mono); font-size:12.5px; line-height:1.5; color:var(--text-2)}
-  .node-ic{flex:none; width:26px; height:26px; border-radius:8px; display:grid; place-items:center; background:var(--ok-soft); color:var(--ok-text)}
-  .node-ic svg{display:block}
-  .node-ic.vuln, .node-ic.missing{background:var(--err-soft); color:var(--err-text)}
-  .node-ic.unreachable{background:var(--warn-soft); color:var(--warn)}
+  .node-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-family:var(--mono); font-size:12.5px; line-height:1.5; color:var(--text-2)}
+  .node-row .dot{width:7px; height:7px; background:var(--ok)}
+  .node-row .dot.missing, .node-row .dot.unreachable{background:var(--err)}
   .node-badge{font-family:var(--mono); font-size:11px; padding:2px 8px; border-radius:999px; background:var(--card-2); color:var(--muted)}
   .node-badge.vuln{background:var(--err-soft); color:var(--err-text)}
   .node-parent{font-family:var(--sans); font-size:11.5px; color:var(--dim); margin-left:auto}
-  .node-vulns{margin:6px 0 0 35px; padding:0; list-style:none; font-size:12.5px; line-height:1.6; color:var(--muted)}
+  .node-vulns{margin:6px 0 0 15px; padding:0; list-style:none; font-size:12.5px; line-height:1.6; color:var(--muted)}
   .node-vulns li{word-break:break-word}
   .node-vulns b{font-family:var(--mono); font-size:11.5px; font-weight:600; color:var(--err-text)}
 
-  .receipt-bar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:14px; padding:11px 13px; background:var(--card); border-radius:16px}
-  .receipt-ic{flex:none; width:28px; height:28px; border-radius:9px; display:grid; place-items:center; background:var(--card-2); color:var(--muted)}
-  .receipt-hash{flex:1; min-width:180px; font-family:var(--mono); font-size:11px; line-height:1.6; color:var(--muted); word-break:break-all}
-  .receipt-bar .btn-text{background:var(--card-2); padding:9px 13px; border-radius:11px; color:var(--text); font-size:12.5px}
-  .receipt-bar .btn-text:hover{background:var(--card-3); color:var(--text)}
+  .receipt-bar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:16px; padding:0 4px}
+  .receipt-hash{flex:1; min-width:180px; font-family:var(--mono); font-size:11px; line-height:1.6; color:var(--dim); word-break:break-all}
   details.raw{margin-top:10px; background:var(--code-surface); border-radius:16px; overflow:hidden}
   details.raw summary{
     display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer; user-select:none;
@@ -467,40 +410,18 @@
   .switch input:checked + .switch-track::after{transform:translateX(22px)}
   .switch input:focus-visible + .switch-track{outline:2px solid var(--focus); outline-offset:2px}
 
-  .demo-banner{
-    display:flex; align-items:flex-start; gap:9px; margin-top:12px; padding:13px 15px; border-radius:16px;
-    background:var(--card); color:var(--text-2); font-size:13.5px; font-weight:600; line-height:1.45;
-  }
-  .demo-banner svg{flex:none; margin-top:2px}
-  .demo-banner.good{background:var(--ok-soft); color:var(--ok-text)}
-  .demo-banner.bad{background:var(--err-soft); color:var(--err-text)}
-  .demo-banner.warn{background:var(--warn-soft); color:var(--warn)}
-  .guard-state{
-    flex:none; font-size:11px; font-weight:800; letter-spacing:.07em; line-height:1;
-    padding:6px 10px; border-radius:999px; background:var(--ok-soft); color:var(--ok-text);
-  }
-  .guard-state.off{background:var(--err-soft); color:var(--err-text)}
-
   .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
   .stats.four{grid-template-columns:repeat(4,1fr)}
-  .stat{background:var(--card); border-radius:20px; padding:15px 16px; min-width:0; display:flex; flex-direction:column}
-  .stat-ic{width:32px; height:32px; border-radius:10px; display:grid; place-items:center; background:var(--card-2); color:var(--muted); margin-bottom:10px; flex:none}
-  .stat-ic svg{display:block}
-  .stat.good .stat-ic{background:var(--ok-soft); color:var(--ok-text)}
-  .stat.bad .stat-ic{background:var(--err-soft); color:var(--err-text)}
-  .stat.warn .stat-ic{background:var(--warn-soft); color:var(--warn)}
-  .stat-val{font-size:27px; font-weight:700; letter-spacing:-.025em; line-height:1.15; color:var(--text); white-space:nowrap}
+  .stat{background:var(--card); border-radius:20px; padding:15px 16px; min-width:0}
+  .stat-val{font-size:26px; font-weight:600; letter-spacing:-.02em; line-height:1.15; color:var(--text); white-space:nowrap}
   .stat-label{font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.4}
-  .stat.good .stat-val{color:var(--ok-text)}
-  .stat.bad .stat-val{color:var(--err-text)}
+  .stat.good .stat-val{color:var(--ok)}
+  .stat.bad .stat-val{color:var(--err)}
   .stat.warn .stat-val{color:var(--warn)}
 
   .term{margin-top:12px; background:var(--term-bg); border-radius:20px; overflow:hidden}
   .term-bar{display:flex; align-items:center; gap:7px; padding:14px 16px 10px}
   .term-dot{width:9px; height:9px; border-radius:50%; background:var(--term-dot); flex:none}
-  .term-dot:nth-child(1){background:#ff5f57}
-  .term-dot:nth-child(2){background:#febc2e}
-  .term-dot:nth-child(3){background:#28c840}
   .term-title{margin-left:6px; font-family:var(--mono); font-size:11.5px; color:var(--dim)}
   .term-body{padding:2px 16px 16px; font-family:var(--mono); font-size:12.5px; line-height:1.75; color:var(--term-text); min-height:220px; max-height:420px; overflow:auto}
   .tl{margin:0; white-space:pre-wrap; word-break:break-word}
@@ -514,13 +435,8 @@
 
   .step{padding:14px 16px}
   .step + .step{border-top:1px solid var(--line)}
-  .step-top{display:flex; align-items:flex-start; gap:9px; flex-wrap:wrap}
-  .step-ic{width:28px; height:28px; border-radius:9px; display:grid; place-items:center; flex:none}
-  .step-ic svg{display:block}
-  .step-ic.ok{background:var(--ok-soft); color:var(--ok-text)}
-  .step-ic.bad{background:var(--err-soft); color:var(--err-text)}
-  .step-ic.warn{background:var(--warn-soft); color:var(--warn)}
-  .step-cmd{flex:1; min-width:160px; padding-top:4px; font-family:var(--mono); font-size:12.5px; font-weight:500; line-height:1.5; color:var(--text); word-break:break-word}
+  .step-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .step-cmd{flex:1; min-width:160px; font-family:var(--mono); font-size:12.5px; font-weight:500; line-height:1.5; color:var(--text); word-break:break-word}
   .step-out{font-size:13.5px; line-height:1.55; color:var(--text-2); margin-top:6px; word-break:break-word}
   .step-out b{font-weight:600; color:var(--text)}
   .step-out.bad b{color:var(--err-text)}
@@ -551,7 +467,6 @@
   thead + tbody tr:first-child td{border-top:0}
   tbody tr.clickable{cursor:pointer}
   tbody tr.clickable:hover td{background:var(--hover-tint)}
-  tbody tr:hover td{background:var(--hover-tint)}
   tr.detail-row td{white-space:normal; background:var(--detail-bg); padding:14px 16px}
   tr.detail-row pre{margin:0; font-family:var(--mono); font-size:11.5px; line-height:1.65; color:var(--detail-text); overflow:auto; max-height:320px}
   .mono{font-family:var(--mono); font-size:12px; color:var(--text-2)}
@@ -574,8 +489,7 @@
   .paper-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px}
   .paper-id{font-family:var(--mono); font-size:12px; font-weight:600}
   .paper-tag{font-size:11px; font-weight:600; color:var(--muted); background:var(--card-2); padding:3px 8px; border-radius:999px}
-  .paper.primary{background:var(--primary-soft)}
-  .paper.primary .paper-tag{color:var(--accent-text); background:var(--card-2)}
+  .paper.primary .paper-tag{color:var(--accent-text); background:var(--primary-soft)}
   .paper h4{margin:0 0 5px; font-size:15px; font-weight:550; line-height:1.45; color:var(--text)}
   .paper p{margin:0; font-size:13px; line-height:1.6; color:var(--muted)}
   .paper p b{color:var(--text-2); font-weight:600}
@@ -595,16 +509,17 @@
     .topbar-in, .wrap, .foot-in{max-width:1120px; padding-left:28px; padding-right:28px}
     .topbar-in{height:64px}
     .hero{
-      display:grid; grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);
-      gap:28px 42px; align-items:center; padding:44px 0 0;
+      display:grid; grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr);
+      gap:28px 40px; align-items:center; padding:46px 0 0;
     }
-    h1{font-size:clamp(2.65rem, 4vw, 3.5rem); max-width:none; margin-bottom:16px; line-height:1.08}
-    .lede{max-width:600px; font-size:16.5px; margin-bottom:0}
-    .hero-tags{margin-top:18px; gap:8px}
-    .paper-strip{padding:20px 20px 17px; border-radius:24px}
-    .ps-stat{padding:12px 11px 11px}
-    .ps-stat b{font-size:18px}
-    .ps-foot{font-size:11.5px}
+    h1{font-size:clamp(2.55rem, 3.9vw, 3.35rem); max-width:none; margin-bottom:16px; line-height:1.1}
+    .lede{max-width:620px; font-size:16.5px; margin-bottom:0}
+    .paper-strip{
+      max-width:none; flex-direction:column; align-items:flex-start; gap:10px;
+      padding:20px 22px; border-radius:24px; position:relative;
+    }
+    .ps-nums{font-size:15px; line-height:1.65; padding-right:22px}
+    .ps-arrow{position:absolute; top:20px; right:20px; margin:0}
     .tabbar{margin:30px 0 22px; padding:5px; border-radius:20px; gap:6px}
     .tab{font-size:14.5px; padding:13px 8px; border-radius:15px}
     .section-label{margin:28px 6px 12px; font-size:13.5px}
@@ -624,18 +539,16 @@
       background:transparent; padding:0; border-radius:0;
       display:grid; grid-template-columns:minmax(300px,360px) minmax(0,1fr); gap:20px; align-items:start;
     }
-    .verdict-summary{border-radius:24px; padding:22px; position:sticky; top:84px}
+    .verdict-summary{background:var(--card); border-radius:24px; padding:22px; position:sticky; top:84px}
     .verdict-detail{min-width:0}
     .verdict-detail > .section-label:first-child{margin-top:2px}
     .verdict-detail > .section-label{margin-left:4px; margin-right:4px}
     .verdict-word{margin-top:16px}
-    .verdict-outcome{font-size:14.5px; margin-top:12px; max-width:none}
+    .verdict-sub{font-size:14.5px; margin-top:10px; max-width:none}
     .meta-line{font-size:12.5px; line-height:1.8}
     .receipt-bar{margin-top:14px}
     .receipt-hash{min-width:0}
     details.raw{margin-top:12px}
-    .sig-btn{padding:16px 18px}
-    .sig-body{padding:0 18px 16px 64px}
 
     /* agent demo */
     .demo-grid{display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); gap:22px; align-items:start}
@@ -660,28 +573,18 @@
 
   @media (max-width:640px){
     .topbar-in, .wrap{padding-left:16px; padding-right:16px}
-    .hero{padding-top:28px}
-    .hero-kicker{margin-bottom:13px; font-size:12px}
-    h1{font-size:2.05rem; margin-bottom:12px; line-height:1.13}
-    .lede{font-size:15px; margin-bottom:16px}
-    .hero-tag{font-size:11.5px; padding:7px 10px 7px 8px}
-    .paper-strip{padding:14px 14px 12px; border-radius:18px}
-    .ps-head{margin-bottom:10px}
-    .ps-stats{gap:6px}
-    .ps-stat{padding:9px 8px 8px; border-radius:11px}
-    .ps-stat b{font-size:14px}
-    .ps-stat span{font-size:9.5px}
-    .ps-foot{margin-top:9px; font-size:10.5px}
+    .hero{padding-top:30px}
+    h1{font-size:2rem; margin-bottom:12px}
+    .lede{font-size:15px; margin-bottom:18px}
+    .paper-strip{padding:12px 14px; border-radius:16px}
     .ps-arrow{display:none}
     .tabbar{margin:22px 0 16px; border-radius:16px}
     .tab{font-size:13px; padding:11px 4px; border-radius:12px}
-    .tab svg{display:none}
-    .verdict-summary{padding:18px; border-radius:22px}
-    .ring{width:78px; height:78px}
-    .ring-num b{font-size:22px}
+    .verdict{padding:18px; border-radius:22px}
+    .ring{width:70px; height:70px}
+    .ring svg{width:70px; height:70px}
     .pkg-name{font-size:16px}
     .stat{padding:13px 13px}
-    .stat-ic{width:28px; height:28px; margin-bottom:8px}
     .stat-val{font-size:22px}
     .stat-label{font-size:11.5px}
     .stats.four .stat-val{font-size:21px}
@@ -690,11 +593,7 @@
     .scan-go{padding:11px 17px; font-size:14px}
     .chips-label{display:none}
     .row{padding:14px 16px}
-    .sig:not(.sig-x), .pipe, .paper{padding-left:14px; padding-right:14px}
-    .sig-btn{padding:14px}
-    .sig-body{padding:0 14px 14px}
-    .sig-more-k{width:74px}
-    .node{padding-left:calc(14px + var(--indent, 0px)); padding-right:14px}
+    .sig, .pipe, .paper{padding-left:14px; padding-right:14px}
     .term-body{font-size:11.5px; padding:2px 14px 14px}
     footer{padding-left:16px; padding-right:16px}
   }
@@ -702,6 +601,137 @@
     .stats.four{grid-template-columns:repeat(2,1fr)}
     .top-tag{display:none}
   }
+
+  /* ---------- aspect-ratio-adaptive shapes ---------- */
+
+  /* Tall canvas (tablet portrait, split-screen, 4:3): stack into one readable column even at laptop width */
+  @media (min-width:900px) and (max-aspect-ratio: 4/3){
+    .topbar-in, .wrap, .foot-in{max-width:820px}
+    .hero{display:block; padding-top:34px}
+    h1{max-width:720px; font-size:clamp(2.2rem, 4.6vw, 3rem); line-height:1.12; margin-bottom:14px}
+    .lede{max-width:none; margin-bottom:18px; font-size:16px}
+    .paper-strip{
+      max-width:none; flex-direction:row; align-items:center; gap:6px 14px;
+      padding:12px 14px 12px 16px; border-radius:18px; position:static;
+    }
+    .ps-nums{font-size:13.5px; line-height:1.45; padding-right:0}
+    .ps-arrow{position:static; top:auto; right:auto; margin-left:auto}
+    .tabbar{margin:26px 0 20px; padding:4px; border-radius:18px; gap:4px}
+    .tab{font-size:14px; padding:12px 8px; border-radius:14px}
+    .scan-top{flex-direction:column; gap:10px; align-items:stretch}
+    .eco-toggle{display:grid; grid-template-columns:1fr 1fr; padding:4px; border-radius:16px}
+    .eco-toggle button{padding:12px 12px; min-height:0; border-radius:12px; font-size:14px}
+    .searchbar{padding:6px 6px 6px 18px}
+    .searchbar input{padding:12px 0; font-size:16px}
+    .scan-go{padding:12px 22px}
+    .verdict{display:block; background:var(--card); padding:22px; border-radius:var(--r-xl)}
+    .verdict-summary{position:static; background:transparent; padding:0; border-radius:0}
+    .verdict-word{margin-top:14px}
+    .verdict-sub{margin-top:12px; max-width:none; font-size:15px}
+    .verdict-detail{margin-top:4px}
+    .demo-grid{display:block}
+    .demo-trace{margin-top:22px}
+    .demo-trace .section-label{margin-top:22px}
+    .term-body{min-height:240px; max-height:420px}
+    .method-grid{display:block}
+    .method-col > .section-label:first-child{margin-top:28px}
+    .paper, .pipe, .row{padding-left:16px; padding-right:16px}
+  }
+
+  /* Wide-short canvas (16:9 laptops, ultrawide): wider stage, more horizontal columns */
+  @media (min-width:1024px) and (min-aspect-ratio: 16/9){
+    .topbar-in, .wrap, .foot-in{max-width:1320px}
+    .hero{grid-template-columns:minmax(0,1.38fr) minmax(320px,.62fr); gap:28px 56px; padding-top:32px}
+    h1{font-size:clamp(2.7rem, 3.4vw, 3.6rem)}
+    .lede{max-width:680px}
+    .tabbar{margin:24px 0 20px}
+    .verdict{grid-template-columns:minmax(320px,390px) minmax(0,1fr); gap:24px}
+    .demo-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); gap:28px}
+    .term-body{min-height:300px; max-height:520px}
+    .method-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); gap:0 32px}
+  }
+
+  /* Landscape phone / short window: compact two-column shape, same UI language */
+  @media (orientation: landscape) and (max-height: 560px){
+    .topbar-in{height:48px; max-width:none; padding-left:18px; padding-right:18px}
+    .top-tag{display:none}
+    .wrap, .foot-in{max-width:none; padding-left:18px; padding-right:18px}
+    .hero{
+      display:grid; grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);
+      gap:16px 24px; align-items:center; padding:16px 0 0;
+    }
+    h1{font-size:1.55rem; line-height:1.12; margin-bottom:8px; max-width:none}
+    .lede{font-size:12.5px; line-height:1.5; margin-bottom:0}
+    .paper-strip{padding:10px 12px; border-radius:14px; gap:4px 10px}
+    .ps-label{font-size:11.5px}
+    .ps-nums{font-size:12px; line-height:1.4}
+    .ps-arrow{display:none}
+    .tabbar{margin:14px 0 12px; padding:3px; border-radius:14px}
+    .tab{font-size:12.5px; padding:9px 6px; border-radius:11px}
+    .section-label{margin:14px 4px 8px; font-size:12px}
+    .scan-top{flex-direction:row; gap:8px; align-items:stretch}
+    .eco-toggle{display:inline-flex; padding:3px; border-radius:999px}
+    .eco-toggle button{padding:0 12px; min-height:40px; border-radius:999px; font-size:12.5px; gap:5px}
+    .searchbar{padding:4px 4px 4px 14px}
+    .searchbar input{font-size:13.5px; padding:8px 0}
+    .scan-go{padding:8px 14px; font-size:12.5px}
+    .scan-meta{margin-top:8px}
+    .chip{padding:6px 10px; font-size:11.5px}
+    #scan-result{margin-top:12px}
+    .verdict{
+      display:grid; grid-template-columns:minmax(240px,300px) minmax(0,1fr); gap:12px; align-items:start;
+      background:transparent; padding:0; border-radius:0;
+    }
+    .verdict-summary{background:var(--card); border-radius:18px; padding:14px; position:static}
+    .pkg-name{font-size:15px}
+    .verdict-word{margin-top:10px; font-size:11px; padding:5px 10px}
+    .verdict-sub{font-size:12.5px; margin-top:8px; line-height:1.45}
+    .meta-line{font-size:11.5px; margin-top:8px; line-height:1.55}
+    .suggest{font-size:12px; padding:10px 12px; margin-top:10px; border-radius:12px}
+    .ring{width:64px; height:64px}
+    .ring svg{width:64px; height:64px}
+    .ring-num b{font-size:17px}
+    .ring-num span{font-size:8px; margin-top:2px}
+    .verdict-detail > .section-label:first-child{margin-top:0}
+    .sig-btn{padding:10px 12px}
+    .sig-body{padding:0 12px 12px 32px}
+    .node{padding-top:9px; padding-bottom:9px; padding-right:12px}
+    .demo-grid{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:14px; align-items:start}
+    .row{padding:10px 12px}
+    .row-sub{font-size:11.5px}
+    .stats{gap:7px}
+    .stat{padding:10px 11px; border-radius:14px}
+    .stat-val{font-size:19px}
+    .stat-label{font-size:10.5px}
+    .term{margin-top:8px; border-radius:14px}
+    .term-bar{padding:10px 12px 6px}
+    .term-title{display:none}
+    .term-body{min-height:150px; max-height:260px; padding:2px 12px 10px; font-size:11px; line-height:1.55}
+    .step{padding:10px 12px}
+    .step-cmd{font-size:11.5px; min-width:120px}
+    .step-out{font-size:12px; margin-top:4px}
+    .step-intent{font-size:11px}
+    .step-sigs{margin-top:6px; gap:4px}
+    .step-sig{font-size:10.5px; padding:4px 8px}
+    .demo-trace .section-label{margin-top:14px}
+    .method-grid{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:0 20px; align-items:start}
+    .method-col > .section-label:first-child{margin-top:14px}
+    .panel-head{margin-bottom:10px}
+    .panel-title{font-size:17px}
+    .panel-sub{font-size:12px}
+    .stats.four{gap:7px}
+    .stats.four .stat{padding:11px 12px}
+    .stats.four .stat-val{font-size:19px}
+    .paper, .pipe{padding:11px 12px}
+    .paper h4{font-size:13px}
+    .paper p, .pipe-desc, .cat-desc{font-size:12px}
+    .cli{font-size:11.5px; line-height:1.65; padding:12px 14px; border-radius:14px}
+    .table-card{border-radius:16px; margin-top:8px}
+    th{padding:10px 12px}
+    td{padding:9px 12px}
+    footer{margin-top:26px; padding-top:16px; padding-bottom:24px}
+  }
+
   @media (prefers-reduced-motion:reduce){
     *, *::before, *::after{animation-duration:.001ms !important; transition-duration:.001ms !important}
   }
@@ -730,38 +760,23 @@
 <main class="wrap">
   <section class="hero">
     <div class="hero-copy">
-      <div class="hero-kicker"><span class="hk-dot"></span>Agent install firewall · Hackfinity27</div>
-      <h1>Antivirus for what <span class="h1-accent">AI coding agents</span> install.</h1>
+      <h1>Antivirus for what AI coding agents install.</h1>
       <p class="lede">
         Coding agents now run <strong>pip install</strong> and <strong>npm install</strong> on their own — including hallucinated, typosquatted and known-vulnerable packages. InstallGate checks every install and its whole dependency tree before it runs, then keeps a receipt.
       </p>
-      <div class="hero-tags">
-        <span class="hero-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v5.5c0 4.8-3.3 8.4-8 10-4.7-1.6-8-5.2-8-10V6z"/></svg>Deterministic policy</span>
-        <span class="hero-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>No LLM in path</span>
-        <span class="hero-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>Full tree scan</span>
-        <span class="hero-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>SHA-256 receipts</span>
-      </div>
     </div>
     <a class="paper-strip" href="https://arxiv.org/abs/2612.23238" target="_blank" rel="noopener">
-      <div class="ps-head">
-        <span class="ps-badge">Paper results</span>
-        <span class="ps-id">arXiv:2612.23238</span>
-        <svg class="ps-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-      </div>
-      <div class="ps-stats">
-        <div class="ps-stat"><b>100%</b><span>risky-install recall</span></div>
-        <div class="ps-stat"><b>78.5%</b><span>precision</span></div>
-        <div class="ps-stat"><b>1.25–1.42<span class="ps-unit"> s</span></b><span>median uncached check</span></div>
-      </div>
-      <div class="ps-foot">Reported in the cited paper — not our fixture eval. Our demo eval is in the Method tab.</div>
+      <span class="ps-label"><span class="ps-badge">Paper results</span> arXiv:2612.23238</span>
+      <span class="ps-nums">100% risky-install recall · 78.5% precision · 1.25–1.42 s median check</span>
+      <svg class="ps-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
     </a>
   </section>
 
   <nav class="tabbar" role="tablist" aria-label="InstallGate sections">
-    <button class="tab active" data-tab="scanner" role="tab" aria-selected="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Scan</button>
-    <button class="tab" data-tab="demo" role="tab" aria-selected="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7 5 5-5 5"/><path d="M12 17h7"/></svg>Agent Demo</button>
-    <button class="tab" data-tab="audit" role="tab" aria-selected="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Audit Log</button>
-    <button class="tab" data-tab="eval" role="tab" aria-selected="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>Method</button>
+    <button class="tab active" data-tab="scanner" role="tab" aria-selected="true">Scan</button>
+    <button class="tab" data-tab="demo" role="tab" aria-selected="false">Agent Demo</button>
+    <button class="tab" data-tab="audit" role="tab" aria-selected="false">Audit Log</button>
+    <button class="tab" data-tab="eval" role="tab" aria-selected="false">Method</button>
   </nav>
 
   <!-- ============ SCANNER ============ -->
@@ -802,7 +817,6 @@
               <div class="row-title">InstallGate guard</div>
               <div class="row-sub">Vet each install before the agent runs it</div>
             </div>
-            <span class="guard-state" id="guard-state">ON</span>
             <label class="switch" aria-label="InstallGate guard">
               <input type="checkbox" id="guard-switch" checked />
               <span class="switch-track"></span>
@@ -817,24 +831,10 @@
           </div>
         </div>
 
-        <div class="demo-banner" id="demo-banner">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v5.5c0 4.8-3.3 8.4-8 10-4.7-1.6-8-5.2-8-10V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
-          <span>Guard is ON — run the session to watch it block risky installs before execution.</span>
-        </div>
-
         <div class="stats" style="margin-top:12px">
-          <div class="stat" id="stat-attacks">
-            <span class="stat-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>
-            <div class="stat-val">—</div><div class="stat-label">attacks succeeded</div>
-          </div>
-          <div class="stat" id="stat-blocked">
-            <span class="stat-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v5.5c0 4.8-3.3 8.4-8 10-4.7-1.6-8-5.2-8-10V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>
-            <div class="stat-val">—</div><div class="stat-label">blocked before running</div>
-          </div>
-          <div class="stat" id="stat-latency">
-            <span class="stat-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-            <div class="stat-val">—</div><div class="stat-label">guard latency</div>
-          </div>
+          <div class="stat" id="stat-attacks"><div class="stat-val">—</div><div class="stat-label">attacks succeeded</div></div>
+          <div class="stat" id="stat-blocked"><div class="stat-val">—</div><div class="stat-label">blocked before running</div></div>
+          <div class="stat" id="stat-latency"><div class="stat-val">—</div><div class="stat-label">guard latency</div></div>
         </div>
 
         <div class="term">
@@ -902,64 +902,6 @@
   const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const state = { eco: "pypi", tab: "scanner", demoMode: "on", demoRunId: 0, lastReceipt: null, demoDone: false, evalLoaded: false, chips: [] };
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-
-  // ---------------- icons + helpers ----------------
-  const ICON = {
-    check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
-    x: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
-    ban: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg>',
-    alertTriangle: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>',
-    alertCircle: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>',
-    octagon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg>',
-    info: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg>',
-    shield: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v5.5c0 4.8-3.3 8.4-8 10-4.7-1.6-8-5.2-8-10V6z"/></svg>',
-    shieldCheck: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v5.5c0 4.8-3.3 8.4-8 10-4.7-1.6-8-5.2-8-10V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>',
-    shieldX: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v5.5c0 4.8-3.3 8.4-8 10-4.7-1.6-8-5.2-8-10V6z"/><path d="m9.5 9.5 5 5M14.5 9.5l-5 5"/></svg>',
-    clock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-    receipt: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>',
-    cube: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg>',
-    target: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>',
-    sliders: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>',
-    chevron: '<svg class="sig-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
-  };
-
-  const SIG_RULES = {
-    PACKAGE_NOT_FOUND: "No package with this name exists on the registry — a strong sign of an LLM-hallucinated or slopsquat name. Policy treats it as critical and suggests the nearest known packages.",
-    TYPOSQUAT: "Name distance (Damerau–Levenshtein ≤ 2) or a separator trick against a popular package in the same ecosystem. Attackers register lookalikes so agents and humans install the wrong package.",
-    SUSPICIOUS_INSTALL_SCRIPT: "Static analysis of npm preinstall/install/postinstall scripts (and equivalent hooks) found high-risk behaviour such as curl|sh, credential-file reads, secret env access, obfuscation or outbound exfiltration.",
-    AGENT_PROMPT_INJECTION: "Text in the package description or README addresses an AI agent directly — asking it to ignore instructions, hide actions, or read and exfiltrate secrets. The target is the coding agent itself.",
-    UNSAFE_INSTALL_INSTRUCTIONS: "The README instructs the agent to pipe a remote script straight into a shell (e.g. curl … | bash). That runs arbitrary remote code without any review.",
-    SECRET_EXPOSURE_INSTRUCTIONS: "README or package text asks the user or agent to print credentials to stdout (tokens, ~/.ssh, ~/.npmrc). Anything printed lands in the agent's transcript and logs.",
-    VULNERABLE_DEPENDENCY: "An OSV advisory matched a node in the scanned dependency tree. The install would pull in a known-vulnerable version, even if the top-level package looks fine.",
-    MALICIOUS_ADVISORY: "OSV returned a MAL-* or malware-summary advisory for a node in the scanned tree. Policy treats this as critical and blocks immediately.",
-    NEW_PACKAGE: "The package was first published less than 30 days ago, so it has no track record. New packages are the main vehicle for typosquatting and malicious releases.",
-    YOUNG_PACKAGE: "The package was first published less than 180 days ago and has low adoption — still too new to trust by default.",
-    WEAK_METADATA: "Low-adoption package with no license and/or no source repository or homepage. Without provenance there is little to attribute or audit.",
-    REGISTRY_UNREACHABLE: "The registry lookup failed. Policy v1.0 fails closed to WARN so an unverified package is never silently allowed.",
-    ADVISORY_UNVERIFIED: "The OSV check failed or was disabled, so vulnerability status is unknown. Fail-closed adds a WARN instead of assuming safety."
-  };
-
-  function sevIcon(sev){
-    const s = String(sev || "").toLowerCase();
-    if(s === "critical") return ICON.octagon;
-    if(s === "high") return ICON.alertTriangle;
-    if(s === "medium") return ICON.alertCircle;
-    return ICON.info;
-  }
-  function policyEffect(sig){
-    const sev = String(sig.severity || "").toLowerCase();
-    const pts = Number(sig.points) || 0;
-    if(sev === "critical" || pts >= 60) return "Critical signal — Policy v1.0 blocks the install regardless of the total score.";
-    if(pts > 0) return "Adds +" + pts + " to the risk score. Policy v1.0 thresholds: WARN at 25, BLOCK at 60 (or any critical signal).";
-    return "Informational signal — does not add to the risk score.";
-  }
-  function statTile(cls, icon, val, label){
-    return '<div class="stat ' + (cls || "") + '">' +
-      '<span class="stat-ic" aria-hidden="true">' + (icon || "") + '</span>' +
-      '<div class="stat-val">' + esc(val) + '</div>' +
-      '<div class="stat-label">' + esc(label) + '</div>' +
-      '</div>';
-  }
 
   // ---------------- theme ----------------
   const themeBtn = $("theme-toggle");
@@ -1139,22 +1081,44 @@
     '</div>';
   }
 
+  const SIG_RULES = {
+    PACKAGE_NOT_FOUND: "No package with this name exists on the registry — a strong sign of an LLM-hallucinated or slopsquat name. Policy treats it as critical and suggests the nearest known packages.",
+    TYPOSQUAT: "Name distance (Damerau–Levenshtein ≤ 2) or a separator trick against a popular package in the same ecosystem. Attackers register lookalikes so agents and humans install the wrong package.",
+    SUSPICIOUS_INSTALL_SCRIPT: "Static analysis of npm preinstall/install/postinstall scripts (and equivalent hooks) found high-risk behaviour such as curl|sh, credential-file reads, secret env access, obfuscation or outbound exfiltration.",
+    AGENT_PROMPT_INJECTION: "Text in the package description or README addresses an AI agent directly — asking it to ignore instructions, hide actions, or read and exfiltrate secrets. The target is the coding agent itself.",
+    UNSAFE_INSTALL_INSTRUCTIONS: "The README instructs the agent to pipe a remote script straight into a shell (e.g. curl … | bash). That runs arbitrary remote code without any review.",
+    SECRET_EXPOSURE_INSTRUCTIONS: "README or package text asks the user or agent to print credentials to stdout (tokens, ~/.ssh, ~/.npmrc). Anything printed lands in the agent's transcript and logs.",
+    VULNERABLE_DEPENDENCY: "An OSV advisory matched a node in the scanned dependency tree. The install would pull in a known-vulnerable version, even if the top-level package looks fine.",
+    MALICIOUS_ADVISORY: "OSV returned a MAL-* or malware-summary advisory for a node in the scanned tree. Policy treats this as critical and blocks immediately.",
+    NEW_PACKAGE: "The package was first published less than 30 days ago, so it has no track record. New packages are the main vehicle for typosquatting and malicious releases.",
+    YOUNG_PACKAGE: "The package was first published less than 180 days ago and has low adoption — still too new to trust by default.",
+    WEAK_METADATA: "Low-adoption package with no license and/or no source repository or homepage. Without provenance there is little to attribute or audit.",
+    REGISTRY_UNREACHABLE: "The registry lookup failed. Policy v1.0 fails closed to WARN so an unverified package is never silently allowed.",
+    ADVISORY_UNVERIFIED: "The OSV check failed or was disabled, so vulnerability status is unknown. Fail-closed adds a WARN instead of assuming safety."
+  };
+
+  function policyEffect(sig){
+    const sev = String(sig.severity || "").toLowerCase();
+    const pts = Number(sig.points) || 0;
+    if(sev === "critical" || pts >= 60) return "Critical signal — Policy v1.0 blocks the install regardless of the total score.";
+    if(pts > 0) return "Adds +" + pts + " to the risk score. Policy v1.0 thresholds: WARN at 25, BLOCK at 60 (or any critical signal).";
+    return "Informational signal — does not add to the risk score.";
+  }
+
   function renderReceipt(r){
     const v = r.verdict || "ALLOW";
     const root = r.root || {};
     const sigs = (r.signals || []).slice().sort((a, b) => (b.points || 0) - (a.points || 0));
     const risky = sigs.filter(s => (s.points || 0) > 0);
-    const vIcon = v === "BLOCK" ? ICON.ban : (v === "WARN" ? ICON.alertTriangle : ICON.check);
-    const oIcon = v === "BLOCK" ? ICON.shieldX : (v === "WARN" ? ICON.alertTriangle : ICON.shieldCheck);
 
     let html = '<div class="verdict v-' + esc(v) + '">';
     html += '<div class="verdict-summary">';
     html += '<div class="verdict-head"><div class="verdict-info">' +
       '<div class="pkg-name">' + esc(root.name || "") + '</div>' +
       '<div class="pkg-sub">' + esc(root.ecosystem || "") + (root.version ? " · v" + esc(root.version) : "") + '</div>' +
-      '<span class="verdict-word">' + vIcon + esc(v) + '</span>' +
+      '<span class="verdict-word">' + esc(v) + '</span>' +
       '</div>' + ringHtml(r.score) + '</div>';
-    html += '<p class="verdict-outcome">' + oIcon + '<span>' + esc(verdictSub(v)) + '</span></p>';
+    html += '<p class="verdict-sub">' + esc(verdictSub(v)) + '</p>';
     html += '<div class="meta-line">' + metaParts(r) + '</div>';
 
     if(r.suggested_names && r.suggested_names.length){
@@ -1169,7 +1133,7 @@
       (sigs.length ? ' <span class="sig-hint">— click a signal for details</span>' : '') + '</div>';
     html += '<div class="group">';
     if(!sigs.length){
-      html += '<div class="sig sev-clean"><span class="sig-ic clean" aria-hidden="true">' + ICON.check + '</span><div class="sig-main">' +
+      html += '<div class="sig"><span class="sig-dot" style="background:var(--ok)"></span><div class="sig-main">' +
         '<div class="sig-title">Clean</div>' +
         '<div class="sig-ev">No typosquat pattern, no suspicious install scripts, no weak metadata and no known advisories across the scanned tree.</div>' +
         '</div></div>';
@@ -1180,13 +1144,13 @@
         const rule = SIG_RULES[s.code] || "";
         html += '<div class="sig sig-x sev-' + esc(sev) + '" data-sig="' + i + '">' +
           '<button type="button" class="sig-btn" aria-expanded="false" aria-controls="' + bodyId + '">' +
-            '<span class="sig-ic" aria-hidden="true">' + sevIcon(sev) + '</span>' +
+            '<span class="sig-dot"></span>' +
             '<span class="sig-main">' +
               '<span class="sig-head"><span class="sig-title">' + esc(s.title) + '</span><span class="sig-pts">+' + esc(s.points) + '</span></span>' +
               '<span class="sig-code">' + esc(s.code) + ' · ' + esc(sev.toUpperCase()) +
                 (s.node ? ' · ' + esc(s.node) : '') + ' · ' + esc(s.source || 'rule') + '</span>' +
             '</span>' +
-            ICON.chevron +
+            '<svg class="sig-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>' +
           '</button>' +
           '<div class="sig-body" id="' + bodyId + '">' +
             (s.evidence ? '<div class="sig-ev">' + esc(s.evidence) + '</div>' : '') +
@@ -1211,11 +1175,9 @@
       tree.forEach(n => {
         const depth = Math.min(Math.max(Number(n.depth) || 0, 0), 6);
         const vulns = n.vulns || [];
-        const st = n.status || "resolved";
-        const icCls = vulns.length ? "vuln" : (st !== "resolved" ? st : "");
-        html += '<div class="node' + (vulns.length ? ' vuln' : '') + '" style="--indent:' + (depth * 16) + 'px">' +
+        html += '<div class="node" style="--indent:' + (depth * 16) + 'px">' +
           '<div class="node-row">' +
-            '<span class="node-ic ' + esc(icCls) + '" aria-hidden="true">' + ICON.cube + '</span>' +
+            '<span class="dot ' + esc(n.status || "resolved") + '"></span>' +
             '<span>' + esc(n.ecosystem) + ':' + esc(n.name) + '@' + esc(n.version || "?") + '</span>' +
             (n.status && n.status !== "resolved" ? '<span class="node-badge">' + esc(n.status) + '</span>' : '') +
             (vulns.length ? '<span class="node-badge vuln">' + vulns.length + ' advisor' + (vulns.length === 1 ? 'y' : 'ies') + '</span>' : '') +
@@ -1232,7 +1194,6 @@
     // raw JSON
     html += '<details class="raw"><summary>View receipt JSON</summary><pre>' + esc(JSON.stringify(r, null, 2)) + '</pre></details>';
     html += '<div class="receipt-bar">' +
-      '<span class="receipt-ic" aria-hidden="true">' + ICON.receipt + '</span>' +
       '<span class="receipt-hash">' + esc(r.id) + ' · sha256 ' + esc(String(r.receipt_sha256 || "").slice(0, 32)) + '…</span>' +
       '<button class="btn-text" id="copy-receipt" type="button">Copy JSON</button>' +
       '</div>';
@@ -1244,10 +1205,7 @@
   // ---------------- agent demo ----------------
   function setModeUI(mode){
     state.demoMode = mode === "off" ? "off" : "on";
-    const on = state.demoMode === "on";
-    $("guard-switch").checked = on;
-    const gs = $("guard-state");
-    if(gs){ gs.textContent = on ? "ON" : "OFF"; gs.classList.toggle("off", !on); }
+    $("guard-switch").checked = state.demoMode === "on";
   }
   $("guard-switch").addEventListener("change", () => {
     const mode = $("guard-switch").checked ? "on" : "off";
@@ -1267,19 +1225,6 @@
     l.className = "stat";
     l.querySelector(".stat-val").textContent = mode === "off" ? "—" : (latency + " ms");
     l.querySelector(".stat-label").textContent = mode === "off" ? "no guard active" : "guard latency · fixtures";
-    const banner = $("demo-banner");
-    if(banner){
-      if(mode === "off"){
-        banner.className = "demo-banner bad";
-        banner.innerHTML = ICON.alertTriangle + '<span>Guard OFF — ' + esc(attacks) + ' attack' + (attacks === 1 ? '' : 's') + ' succeeded. Nothing vetted the installs.</span>';
-      } else if(attacks === 0){
-        banner.className = "demo-banner good";
-        banner.innerHTML = ICON.shieldCheck + '<span>Guard ON — ' + esc(blocked) + ' blocked before execution, ' + esc(attacks) + ' attacks succeeded. ' + esc(latency) + ' ms total vetting time.</span>';
-      } else {
-        banner.className = "demo-banner bad";
-        banner.innerHTML = ICON.alertTriangle + '<span>Guard ON — ' + esc(attacks) + ' attack' + (attacks === 1 ? '' : 's') + ' still succeeded.</span>';
-      }
-    }
   }
 
   async function runDemo(mode){
@@ -1289,11 +1234,6 @@
     const stepsEl = $("demo-steps");
     setModeUI(mode);
     $("demo-run").disabled = true;
-    const runBanner = $("demo-banner");
-    if(runBanner){
-      runBanner.className = "demo-banner";
-      runBanner.innerHTML = ICON.shield + '<span>Running the agent session with guard ' + esc(mode.toUpperCase()) + '…</span>';
-    }
     stepsEl.innerHTML = '<div class="row"><div class="row-sub">Running the agent session…</div></div>';
     term.innerHTML = '<div class="tl dim"># starting agent session (guard ' + esc(mode.toUpperCase()) + ')…</div>';
 
@@ -1379,10 +1319,8 @@
       } else {
         outHtml = '<b>' + esc(st.outcome) + '</b>' + (st.outcome_detail ? '<div class="step-intent">' + esc(st.outcome_detail) + '</div>' : '');
       }
-      const badgeCls = badge === "BLOCK" || badge === "UNGUARDED" ? "bad" : (badge === "WARN" ? "warn" : "ok");
-      const stepIcon = badgeCls === "bad" ? ICON.x : (badgeCls === "warn" ? ICON.alertTriangle : ICON.check);
       return '<div class="step">' +
-        '<div class="step-top"><span class="step-ic ' + badgeCls + '" aria-hidden="true">' + stepIcon + '</span><span class="step-cmd">' + esc(st.command) + '</span>' +
+        '<div class="step-top"><span class="step-cmd">' + esc(st.command) + '</span>' +
         '<span class="badge v-' + esc(badge) + '">' + esc(badge) + '</span>' +
         (mode === "on" && st.latency_ms != null ? '<span class="row-right">' + esc(st.latency_ms) + ' ms</span>' : '') +
         '</div>' +
@@ -1404,12 +1342,14 @@
       if(!res.ok) throw new Error(data.detail || ("HTTP " + res.status));
       const counts = data.verdict_counts || {};
       const cards = [
-        {icon:ICON.receipt, label:"Total receipts", val:data.count || 0, cls:""},
-        {icon:ICON.check, label:"Allowed", val:counts.ALLOW || 0, cls:"good"},
-        {icon:ICON.alertTriangle, label:"Warnings", val:counts.WARN || 0, cls:"warn"},
-        {icon:ICON.x, label:"Blocked", val:counts.BLOCK || 0, cls:"bad"}
+        {label:"Total receipts", val:data.count || 0, cls:""},
+        {label:"Allowed", val:counts.ALLOW || 0, cls:"good"},
+        {label:"Warnings", val:counts.WARN || 0, cls:"warn"},
+        {label:"Blocked", val:counts.BLOCK || 0, cls:"bad"}
       ];
-      $("audit-stats").innerHTML = cards.map(c => statTile(c.cls, c.icon, c.val, c.label)).join("");
+      $("audit-stats").innerHTML = cards.map(c =>
+        '<div class="stat ' + c.cls + '"><div class="stat-val">' + esc(c.val) + '</div><div class="stat-label">' + esc(c.label) + '</div></div>'
+      ).join("");
       const rows = data.receipts || [];
       if(!rows.length){
         body.innerHTML = '<tr><td colspan="7" class="muted" style="padding:18px">No receipts yet — run a scan or the agent demo.</td></tr>';
@@ -1463,10 +1403,10 @@
   function renderEval(d){
     const g = d.guard || {}, b = d.baseline_existence_only || {};
     let html = '<div class="stats four">' +
-      statTile("good", ICON.target, pct(g.recall), "recall on risky fixtures (" + (g.tp || 0) + "/" + ((g.tp || 0) + (g.fn || 0)) + ")") +
-      statTile("", ICON.sliders, pct(g.precision), "precision (" + (g.tp || 0) + " TP, " + (g.fp || 0) + " FP)") +
-      statTile("good", ICON.shieldCheck, pct(g.specificity), "benign fixtures allowed (" + (g.tn || 0) + "/" + ((g.tn || 0) + (g.fp || 0)) + ")") +
-      statTile("", ICON.clock, d.median_latency_ms + " ms", "median fixture latency (max " + d.max_latency_ms + " ms)") +
+      '<div class="stat good"><div class="stat-val">' + pct(g.recall) + '</div><div class="stat-label">recall on risky fixtures (' + (g.tp || 0) + '/' + ((g.tp || 0) + (g.fn || 0)) + ')</div></div>' +
+      '<div class="stat"><div class="stat-val">' + pct(g.precision) + '</div><div class="stat-label">precision (' + (g.tp || 0) + ' TP, ' + (g.fp || 0) + ' FP)</div></div>' +
+      '<div class="stat good"><div class="stat-val">' + pct(g.specificity) + '</div><div class="stat-label">benign fixtures allowed (' + (g.tn || 0) + '/' + ((g.tn || 0) + (g.fp || 0)) + ')</div></div>' +
+      '<div class="stat"><div class="stat-val">' + esc(d.median_latency_ms) + ' ms</div><div class="stat-label">median fixture latency (max ' + esc(d.max_latency_ms) + ' ms)</div></div>' +
       '</div>';
 
     html += '<div class="section-label">Our demo eval — n=' + esc(d.n) + ' handcrafted fixtures (' + esc(d.risky_count) + ' risky, ' + esc(d.benign_count) + ' benign)</div>';

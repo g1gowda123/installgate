@@ -54,7 +54,7 @@
 | Problem relevance / impact | Directly addresses OWASP ASI04 agentic supply-chain risk; one-liner is immediately legible; reusable after the hackathon | README top, `docs/GOALS.md`, `docs/RESEARCH.md` |
 | Research grounding / novelty | Built on fresh Dec 2026 arXiv papers; deterministic LLM-free policy at the agent tool boundary; extends paper's PyPI reference to npm + PyPI, receipts, agent-native signals | README research section, Method tab, `docs/RESEARCH.md` |
 | Technical depth | Command parser (9+ install forms), registry + OSV clients, capped BFS dependency tree, typosquat Damerau–Levenshtein, install-script static analysis, prompt-injection/agent-skill signals, SHA-256 receipts, SQLite ledger | `src/installgate/`, `docs/ARCHITECTURE.md` |
-| Working demo | Zero-build SPA + FastAPI; expressive Miuix/HyperOS-inspired dark-by-default (light toggle) responsive UI; live scanner with click-to-expand signal explanations, guard-switch agent demo, audit log, Method tab; offline-safe fixtures | Screenshots `docs/screenshots/01`–`10`, `docs/DEMO_SCRIPT.md` |
+| Working demo | Zero-build SPA + FastAPI; Miuix/HyperOS-inspired dark-by-default (light toggle) UI whose layout shape adapts to width and aspect ratio (laptop / wide 16:9 / tall 4:3 / landscape phone / mobile); live scanner with click-to-expand signal explanations, guard-switch agent demo, audit log, Method tab; offline-safe fixtures | Screenshots `docs/screenshots/01`–`11`, `docs/DEMO_SCRIPT.md` |
 | Security & honesty | Paper vs our-eval numbers labelled separately everywhere; fail-closed to WARN; no real execution/detonation; evidence strings per signal; bounded latency | README honesty note, UI labels, `tests/` |
 | Code quality / tests | 79 pytest tests, offline fixtures, CI workflow, custom regression tests for CLI parser, clear module boundaries | `tests/`, `.github/workflows/tests.yml`, `pytest` |
 | Docs & reproducibility | README, architecture, research, progress log, demo script, submission draft, this guide; one-command quickstart; HTTP API table | `README.md`, `docs/` |
@@ -109,7 +109,7 @@ curl -s http://127.0.0.1:8000/api/eval
 | `src/installgate/bench.py` | 16-fixture demo eval + existence-only baseline |
 | `src/installgate/cli.py` | `check`, `guard`, `eval`, `serve` |
 | `src/installgate/web/app.py` | FastAPI routes + static UI serving |
-| `src/installgate/web/static/index.html` | zero-build SPA (Miuix-style, responsive laptop/mobile, dark/light theme) |
+| `src/installgate/web/static/index.html` | zero-build SPA (Miuix-style, dark-default theme, aspect-ratio-adaptive layouts) |
 | `src/installgate/fixtures/` | deterministic registry + OSV fixtures |
 | `tests/` | 79 offline tests (parser, names, analyzers, policy, scanner, store, API, CLI) |
 | `.github/workflows/tests.yml` | CI: pytest on push / PR |
