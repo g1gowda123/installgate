@@ -6,7 +6,7 @@
 ## Fields
 
 - **Project name:** InstallGate
-- **Tagline:** A deterministic install firewall for AI coding agents. No LLM in the decision path.
+- **Tagline (published, 45 chars; Devfolio limit is 50):** Deterministic install firewall for AI agents.
 - **Hackathon:** Hackfinity27 (online, Dec 16–19, 2026; ends Sat 19 Dec 2026 01:00 IST; results 1 Jan 2027).
 
 ### Short description / elevator pitch

@@ -3,7 +3,11 @@
 > Update this file after every work session. New context: read `GOALS.md`, `RESEARCH.md`,
 > `ARCHITECTURE.md`, then this file. Tick checkboxes as things actually become true.
 
-## Status: OPTION A BUILT — deterministic InstallGate with literal Custodian engine reuse, enforcement surfaces, real-world eval and six-tab UI (local; awaiting explicit go-ahead for external publish + submission)
+## Status: PUBLISHED & SUBMITTED to Hackfinity27 — goal is to WIN, not just submit
+
+Devfolio: https://devfolio.co/projects/installgate-50fc (submitted 17 Dec 2026; editable until deadline).
+Repo main: `1f28e1b` (https://github.com/g1gowda123/installgate) — Option A built, Miuix restyle done, 183 tests passing, `installgate prove` 8/8.
+**Win-critical remaining gaps:** hosted one-click live demo URL, 90-second demo video, optionally add extra project media screenshots.
 
 **Clock:** Hackathon ends **Sat 19 Dec 2026, 01:00 IST**. Internal target submit **Fri 18 Dec, 20:00 IST**.
 Started Wed 16 Dec 2026 ~20:15 IST.
@@ -15,7 +19,7 @@ Started Wed 16 Dec 2026 ~20:15 IST.
 - [x] Original Miuix/HyperOS-inspired UI: aspect-ratio layouts, dark default + persisted light toggle, click-to-expand risk signals
 - [x] FastAPI app, CLI, fixture eval, agent demo; pushed earlier MVP (`3c414fb`) with green CI
 
-## Done — Option A: "Custodian InstallGate" (current uncommitted work → commit/push)
+## Done — Option A: "Custodian InstallGate" (committed `f1b24ef`, pushed main)
 - [x] **Custodian engine vendored byte-for-byte** (`src/installgate/custodian/js/engine/*.js` + `config.js`, commit `46381ed`, MIT + `LICENSE` + `NOTICE.md`, SHA-256 checked)
 - [x] **Node bridge** `kernel.mjs` + Python `kernel.py` (`selftest`, `engine_benchmark`, `keygen`, passport issue/verify/attenuate, policy compile/eval, ticket issue/verify, capability check, audit append/verify); selftest 6/6; benchmark 54 attacks / 22 benign (labelled separately)
 - [x] **Install Passport**: ECDSA P-256 signed grant scoped to subject/ecosystems/package patterns/depth/nodes/scripts/hooks/TTL; monotonic attenuation; widening rejected; revocation propagates to children; active pointer empty/invalid fails closed
@@ -30,17 +34,25 @@ Started Wed 16 Dec 2026 ~20:15 IST.
   - Enforce result card: deterministic pill, exit/latency, passport, ledger event, per-package verdict vs policy, reasons (deduped), inalienable notice, inline one-time approval + consume-once retry, artifact card with file/line evidence, arithmetic, receipt/decision hashes
   - Access: active passport verification (fixed revoked/ancestor-revoked display), issue form, list with Use/Verify/Attenuate/Revoke + inline attenuation, approval form, verify signatures, revoke
   - Prove: offline proof cards, held-out real-world eval cards/table with label caveats, ledger Verify/Tamper/Repair, audit stats/table with clickable JSON, comparison table vs generic LLM wrapper / metadata scanner
-  - Method: 6-stage pipeline, expanded signal catalogue, fixture eval table, six papers, CLI; hero has "Prove it" / "Enforce a command" + fact pills
+  - Method: 6-stage pipeline, expanded signal catalogue, fixture eval table, six papers, CLI
+  - Miuix/HyperOS restyle pass (from actual Miuix source tokens): unboxed hero with quiet text actions, compact paper strip, 16dp flat grouped surfaces, capsule tabs/controls, reduced colored pills, lighter nested radii; light-mode contrast fixed (fresh-paint verified), mobile example chips wrap
 - [x] **Tests**: 183 offline pytest tests passing (enforce, artifact, passports, approvals, ledger, proof, shim, hooks, MCP, Custodian kernel, API, plus original suite)
 - [x] **CI**: `.github/workflows/tests.yml` adds Node 22 setup and `installgate prove` after pytest; `pyproject.toml` includes `src/installgate/custodian/**` in wheel build
 - [x] **Docs**: README rewritten (comparison table, 3 proof commands, Custodian attribution, four labelled eval sources, enforcement surfaces), `docs/ARCHITECTURE.md`, `docs/JUDGE_GUIDE.md`, `docs/DEMO_SCRIPT.md`, `docs/SUBMISSION_DRAFT.md`, `docs/PROGRESS.md`
 
-## Remaining (external — await explicit user go-ahead)
-- [ ] Confirm refreshed screenshots `docs/screenshots/` committed
-- [ ] Deploy prepared public URL / tunnel (and set repo homepage if deployed)
-- [ ] Record 90-sec video per `docs/DEMO_SCRIPT.md`
-- [ ] Fill links in `docs/SUBMISSION_DRAFT.md`
-- [ ] **Do not submit to Devfolio until user explicitly confirms the word.**
+## Submitted — Devfolio (17 Dec 2026)
+- [x] Refreshed screenshots `docs/screenshots/01`–`14` captured and committed (`f1b24ef` + `1f28e1b`)
+- [x] Devfolio project published as **InstallGate** — https://devfolio.co/projects/installgate-50fc
+  - Tagline (≤50 char limit): "Deterministic install firewall for AI agents."
+  - Cover image uploaded (`docs/screenshots/01-hero.png`), GitHub link added, problem/challenges filled, tech: Node.js/JavaScript/Python
+  - Published/submitted; dashboard shows "Project published" / "SUBMITTED"
+- [x] Public page content verified logged-out via `curl` (InstallGate/tagline/GitHub link present)
+
+## Remaining before deadline (win-critical; page editable until deadline)
+- [ ] Hosted one-click live demo URL (or tunnel/free host) + add to Devfolio project links
+- [ ] Record 90-second demo video per `docs/DEMO_SCRIPT.md` + add link on Devfolio
+- [ ] Optional: add more screenshots to Devfolio project media (enforce/access/prove)
+- [ ] Keep docs/claims honesty labels intact (paper ≠ Custodian ≠ our demo eval ≠ our held-out eval)
 
 ## Decisions log
 - **2026-12-16:** Chose InstallGate over ProvGuard/VoiceGuard/RuleRadar/HintFirst. Reason: highest judge legibility + deterministic live demo + reusable security patterns.
@@ -53,7 +65,8 @@ Started Wed 16 Dec 2026 ~20:15 IST.
 - **2026-12-16:** Earlier decision that Custodian was *not* reused in code was **superseded on 2026-12-17** when the user rejected a generic LLM-wrapper/scanner positioning and authorized Option A: literal Custodian engine reuse (MIT, vendored byte-for-byte) plus Install Passport, artifact inspection, enforcement surfaces and real-world eval.
 - **2026-12-17:** Added `Custodian InstallGate` Option A: signed Install Passport (new on top of Custodian capabilities), one-time artifact-bound approvals, static archive-byte inspection, hash-chained ledger, PATH shims / Claude Code hook / MCP server, offline 8-check proof, held-out real-world eval with separate labels.
 - **2026-12-17:** Enforce result reasons deduped at package level; `/api/passports` now includes active verification and UI only treats `valid === true` as valid (fixes revoked active passport shown as valid).
-- **2026-12-17:** **Do not submit to Devfolio until user explicitly says so** (user instruction). `docs/SUBMISSION_DRAFT.md` is a draft only.
+- **2026-12-17:** User gave explicit go-ahead; Devfolio page published/submitted (https://devfolio.co/projects/installgate-50fc). Earlier hold superseded.
+- **2026-12-17:** Miuix/HyperOS restyle grounded in actual `compose-miuix-ui/miuix` source (CardDefaults 16dp, TabRow 42dp/12dp radius, ButtonDefaults 40dp/secondaryVariant default, dark palette), not Material Expressive; CSS squircle lookup unavailable in Firefox so look approximated via radius/capsule tuning.
 
 ## Risks / watchouts
 - Live registry calls can be slow/unavailable → fixtures/cache fallback; demo works offline.

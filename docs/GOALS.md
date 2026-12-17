@@ -3,12 +3,19 @@
 > This file exists so that no larger context gets lost: mission, scope, deadline and
 > winning criteria stay here. Re-read this + `PROGRESS.md` at the start of every work session.
 >
-> **Build status (17 Dec 2026):** Option A "Custodian InstallGate" built locally — literal
+> **Build status (17 Dec 2026):** Option A "Custodian InstallGate" built — literal
 > Custodian engine reuse (MIT), signed Install Passports, one-time artifact-bound approvals,
 > static archive inspection, PATH shims/Claude Code hook/MCP, hash-chained ledger, offline
 > proof (8/8), held-out real-world eval, six-tab Miuix UI, 183 tests passing. Public repo:
-> https://github.com/g1gowda123/installgate. Remaining external steps: hosted URL, 90-sec
-> video, Devfolio submission (explicitly on hold until Jeevan says go).
+> https://github.com/g1gowda123/installgate (main at `1f28e1b`).
+>
+> **Submission status (17 Dec 2026):** PUBLISHED & SUBMITTED to Hackfinity27 on Devfolio —
+> https://devfolio.co/projects/installgate-50fc (tagline "Deterministic install firewall for
+> AI agents.", cover image, GitHub link, problem/challenges, Python/JavaScript/Node.js).
+> **Goal is to WIN, not just submit.** Page remains editable until the deadline. Win-critical
+> gaps still open: hosted one-click live demo URL, 90-second demo video, optional extra
+> project media. Judges open the live link and watch the first 30 s of video — close these
+> before Sat 19 Dec 2026 01:00 IST.
 > See `JUDGE_GUIDE.md` for rubric map + claims ledger and `PROGRESS.md` for latest state.
 
 ## 1. The event
@@ -126,12 +133,13 @@ labelled "our demo eval". Never blur the two.
 ## 6. Submission checklist (must all be true before deadline)
 
 - [x] Public GitHub repo with README + citations + tests passing (CI workflow added)
-- [ ] Hosted one-click live demo URL (or local demo + video if hosting blocked)
-- [ ] 90-second demo video uploaded (unlisted YouTube / Drive / Loom)
-- [ ] Cover image / screenshots (screenshots done in `docs/screenshots/`; cover image TBD)
-- [ ] Devfolio project page filled: name, tagline, description, tech stack, links, video
-- [ ] Devfolio draft submitted early (explicit hold: wait for Jeevan's go-ahead)
-- [ ] Verify from a logged-out browser / phone-sized viewport (phone viewport verified locally)
+- [ ] Hosted one-click live demo URL (or local demo + video if hosting blocked) — **biggest open gap**
+- [ ] 90-second demo video uploaded (unlisted YouTube / Drive / Loom) — **biggest open gap**
+- [x] Cover image uploaded to Devfolio (`01-hero.png`) and refreshed screenshots in `docs/screenshots/` (`01`–`14`)
+- [x] Devfolio project page filled: name, tagline, description, tech stack, GitHub link, cover image
+- [x] Devfolio project published & submitted (17 Dec 2026): https://devfolio.co/projects/installgate-50fc
+- [ ] Add hosted live demo URL + demo video to Devfolio page before deadline (Edit project)
+- [x] Verify public project page content logged-out (`curl` check confirms InstallGate/tagline/GitHub link); phone-sized viewport verified locally
 
 ## 7. Assets & environment
 
