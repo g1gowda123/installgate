@@ -48,3 +48,63 @@ def compute_receipt_hash(receipt: Receipt) -> str:
     payload.pop("receipt_sha256", None)
     canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def decision_digest(receipt: Receipt) -> str:
+    """Deterministic digest of the *decision content* of a receipt.
+
+    Unlike ``receipt_sha256`` (which also commits to the ephemeral id, timestamp
+    and latency), this digest is identical for repeated scans of the same
+    package bytes + metadata. ``installgate prove`` asserts it stays equal.
+    """
+    artifact = receipt.artifact if isinstance(receipt.artifact, dict) else {}
+    payload = {
+        "policy_version": receipt.policy_version,
+        "root": {
+            "ecosystem": receipt.root.ecosystem,
+            "name": receipt.root.name,
+            "version": receipt.root.version,
+        },
+        "verdict": receipt.verdict,
+        "score": receipt.score,
+        "signals": sorted(
+            (
+                {
+                    "code": s.code,
+                    "severity": s.severity,
+                    "points": int(s.points),
+                    "evidence": s.evidence,
+                    "node": s.node,
+                    "source": s.source,
+                }
+                for s in receipt.signals
+            ),
+            key=lambda item: (-item["points"], item["code"], item["node"] or "", item["evidence"]),
+        ),
+        "artifact": {
+            "sha256": artifact.get("sha256", ""),
+            "filename": artifact.get("filename", ""),
+            "integrity_verified": artifact.get("integrity_verified"),
+        },
+    }
+    canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def signal_arithmetic(receipt: Receipt) -> dict:
+    """Explain the score line-by-line: sum of signal points, capped at 100."""
+    lines = [
+        {"code": s.code, "title": s.title, "severity": s.severity, "points": int(s.points)}
+        for s in sorted(receipt.signals, key=lambda s: (-s.points, s.code))
+    ]
+    raw = sum(max(0, int(s.points)) for s in receipt.signals)
+    return {
+        "lines": lines,
+        "raw_sum": raw,
+        "score": receipt.score,
+        "cap": 100,
+        "block_threshold": BLOCK_THRESHOLD,
+        "warn_threshold": WARN_THRESHOLD,
+        "has_critical": any(s.severity == "critical" for s in receipt.signals),
+        "verdict": receipt.verdict,
+    }

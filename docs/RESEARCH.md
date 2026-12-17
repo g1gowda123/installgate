@@ -2,7 +2,7 @@
 
 > Every research claim used in the product, README, landing page or video comes from here.
 > **Paper numbers are always labelled as the paper's results — never as our own.**
-> Our own fixture-eval numbers live in `PROGRESS.md` / README "Our demo eval".
+> Our own numbers live in `docs/PROGRESS.md`, README and `docs/REALWORLD_EVAL.md` and are labelled either "our 16-fixture demo eval" or "our held-out real-world eval". Custodian's fixed-corpus benchmark is labelled separately too.
 >
 > All papers below are fresh (Nov–Dec 2026) as of Hackfinity27 (16–19 Dec 2026).
 
@@ -26,9 +26,10 @@
   - 252 runs with guard: **14 false alarms → precision 78.5%**.
   - **Median time to check an uncached package: 1.25–1.42 s.**
 - **How InstallGate uses it:**
-  - Same core philosophy: **deterministic, LLM-free policy** (allow / warn / block) at the agent's tool boundary; optional LLM only *explains* the verdict.
-  - Full dependency tree vetted against registry + OSV advisories + malware signals.
-  - We extend beyond the paper's PyPI reference: **npm + PyPI**, live hosted scanner UI, audit receipts, MCP/skills signals, agent demo.
+  - Same core philosophy: **deterministic, LLM-free policy** (allow / warn / block) at the agent's tool boundary; no LLM needed at runtime.
+  - Full dependency tree vetted against registry + OSV advisories + malware signals, plus **static inspection of the actual npm/PyPI archive bytes** without execution.
+  - The consent/capability/audit engine is **literally reused** from Custodian (MIT, vendored byte-for-byte) for the hash-chained ledger, signed capability grants + attenuation, policy DSL, taint/declassification and approval budget.
+  - We extend beyond the paper's PyPI reference: **npm + PyPI**, signed scoped Install Passports, one-time approvals bound to exact version + artifact SHA-256, PATH shims / Claude Code PreToolUse hook / MCP server / CLI enforcement, hash-chained receipts, MCP/skills signals, agent demo and offline proof.
 - **Citation:**
   ```
   Vetting What AI Coding Agents Install: Threats, Requirements and a Reference Implementation.
@@ -45,14 +46,14 @@
   - Reachable through agent input in only **3.0%** of affected skills, while **21 of 22** sampled first-party flaws were exploited end-to-end in a sandbox.
   - Live LLM agent executes an injected payload in **48.5%** of sampled flagged skills (almost always in its own shell before the skill runs; reaches a flaw in the skill itself in only 5.0%).
   - Recommendation: registries should prioritise first-party flaws over dependency alerts; agent runtimes should not pass skill arguments through a shell.
-- **Use in InstallGate:** Agent-Skills/MCP tab signals: first-party code red flags, `curl|bash` install instructions, credentials printed to stdout, CVE-affected dependencies; "born-vulnerable" = new package + CVE. Copy the "prioritise first-party flaws" framing.
+- **Use in InstallGate:** Scan-tab agent-native signals for MCP/skill packages: first-party code red flags, `curl|bash` install instructions, credentials printed to stdout, CVE-affected dependencies; "born-vulnerable" = new package + CVE. Prioritise first-party flaws in wording.
 
 ### Characterizing Malicious MCP Server Packages: Observable Signals and Security Scanner
 - **arXiv:** [2612.16868](https://arxiv.org/abs/2612.16868) — **10 Dec 2026**
 - 264 labeled packages (130 benign, 134 malicious), 86 observable features / 387 variables from source, relations, rules, metadata.
 - 21 features discriminate broadly, 8 robust, 5 rare complementary indicators; **security-sensitive capabilities also occur in benign packages** → a single API match or statistical association is not proof of malice.
 - Evaluated Cisco MCP Scanner, MCP Shield, Snyk Agent Scan: coverage 77.65%–96.97%; detection wildly varies — Cisco source config **100% recall / 0% specificity**, MCP Shield **3.05% recall**, Snyk **71.76% recall / 25.97% specificity**; package-level alerts don't identify the relevant attack indicator/goal/component/sink.
-- **Use in InstallGate:** MCP tab shows multiple combined signals with evidence, never a single-API "malicious" verdict; label findings as investigation signals; include prompt-injection-in-tool-description heuristic.
+- **Use in InstallGate:** Scan tab shows multiple combined signals with evidence, never a single-API "malicious" verdict; label findings as investigation signals; include the prompt-injection-in-tool-description heuristic.
 
 ### Preflight: Agentic Last-Mile Verification for AI Software Supply Chains
 - **arXiv:** [2611.31110](https://arxiv.org/abs/2611.31110) — **23 Nov 2026**
@@ -90,3 +91,4 @@ Kept here so we don't lose the research if we pivot or add a stretch tab:
 - In UI: small footer "Research grounding" section with arXiv IDs and a note that paper numbers are from the paper.
 - In video: one on-screen citation card: `arXiv:2612.23238 (Dec 2026)`.
 - Never say "our system achieves 100% recall" without the qualifier "in our 16-fixture demo eval". The 100% vs 12.5%/9.1% number always belongs to arXiv:2612.23238.
+- Our held-out real-world eval numbers (91.0% strict BLOCK recall, 69.2% artifact-only flagged, 0% benign FPR, 0/24 bypassed) are always labelled "our held-out real-world eval" with the root-only witness + selection-bias caveats, and never blended with paper numbers or Custodian's fixed-corpus benchmark.

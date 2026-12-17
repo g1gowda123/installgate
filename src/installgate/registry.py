@@ -92,6 +92,12 @@ class PackageInfo:
     keywords: list[str] = field(default_factory=list)
     readme_excerpt: str = ""
     package_type: str = "package"
+    artifact_url: str = ""
+    artifact_local_path: str = ""  # offline replay snapshots (real-world eval, air-gapped runs)
+    artifact_filename: str = ""
+    artifact_sha256: str = ""
+    artifact_integrity: str = ""
+    artifact_shasum: str = ""
     meta: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -166,6 +172,21 @@ class FixtureStore:
 
     def is_missing(self, ecosystem: str, name: str) -> bool:
         return f"{ecosystem}:{name.strip().lower()}" in self._missing_keys
+
+    def artifact_path(self, ecosystem: str, name: str, version: str | None) -> Optional[Path]:
+        """Bundled deterministic fixture archive path (if one exists)."""
+        safe = re.sub(r"[^A-Za-z0-9._-]+", "_", name.strip())
+        ver = re.sub(r"[^A-Za-z0-9._-]+", "_", str(version or "latest"))
+        folder = self.dir / "artifacts" / ecosystem.strip().lower()
+        suffixes = [".whl", ".tar.gz", ".tgz", ".zip"]
+        for suffix in suffixes:
+            for candidate in (
+                folder / f"{safe}-{ver}{suffix}",
+                folder / f"{safe}{suffix}",
+            ):
+                if candidate.exists():
+                    return candidate
+        return None
 
     def osv(self, ecosystem: str, name: str, version: Optional[str]) -> Optional[list[dict[str, Any]]]:
         key = f"{ecosystem}:{name.strip().lower()}@{version or ''}"
@@ -482,8 +503,28 @@ class RegistryClient:
             keywords = []
         summary = _clean_text(version_info.get("summary"), 300)
         readme = str(version_info.get("description") or "")[:1600]
+
+        # Pick a deterministic archive for static inspection: wheel first, else sdist.
+        def _file_rank(item: dict[str, Any]) -> tuple[int, int, str]:
+            pkg_type = str(item.get("packagetype") or "")
+            filename_i = str(item.get("filename") or "")
+            return (
+                0 if pkg_type == "bdist_wheel" else 1,
+                1 if item.get("yanked") else 0,
+                filename_i,
+            )
+
+        chosen_files_sorted = sorted(
+            (f for f in chosen_files if isinstance(f, dict) and f.get("url")),
+            key=_file_rank,
+        )
+        chosen_file = chosen_files_sorted[0] if chosen_files_sorted else {}
+        digests = chosen_file.get("digests") if isinstance(chosen_file.get("digests"), dict) else {}
         return PackageInfo(
             ecosystem="pypi",
+            artifact_url=str(chosen_file.get("url") or ""),
+            artifact_filename=str(chosen_file.get("filename") or ""),
+            artifact_sha256=str(digests.get("sha256") or ""),
             name=info.get("name") or name,
             version=chosen,
             requested_version=version,
@@ -573,8 +614,17 @@ class RegistryClient:
             keywords = []
         summary = _clean_text(vdoc.get("description") or data.get("description"), 300)
         readme = str(data.get("readme") or summary)[:1600]
+        dist = vdoc.get("dist") or data.get("dist") or {}
+        if not isinstance(dist, dict):
+            dist = {}
+        tarball = str(dist.get("tarball") or "")
+        tar_name = tarball.rsplit("/", 1)[-1].split("?", 1)[0] if tarball else ""
         return PackageInfo(
             ecosystem="npm",
+            artifact_url=tarball,
+            artifact_filename=tar_name or (f"{name}-{chosen}.tgz" if chosen else ""),
+            artifact_integrity=str(dist.get("integrity") or ""),
+            artifact_shasum=str(dist.get("shasum") or ""),
             name=data.get("name") or name,
             version=chosen,
             requested_version=version,

@@ -118,7 +118,9 @@ class Receipt:
     fixture: bool = False
     package_source: str = ""
     suggested_names: list[str] = field(default_factory=list)
+    artifact: dict[str, Any] = field(default_factory=dict)
     meta: dict[str, Any] = field(default_factory=dict)
+    decision_sha256: str = ""
     receipt_sha256: str = ""
 
     def to_dict(self) -> dict[str, Any]:
@@ -136,7 +138,9 @@ class Receipt:
             "fixture": self.fixture,
             "package_source": self.package_source,
             "suggested_names": list(self.suggested_names),
+            "artifact": self.artifact,
             "meta": self.meta,
+            "decision_sha256": self.decision_sha256,
             "receipt_sha256": self.receipt_sha256,
         }
 

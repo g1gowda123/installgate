@@ -32,6 +32,7 @@ include = [
   "src/installgate/**/*.py",
   "src/installgate/web/static/**",
   "src/installgate/fixtures/**",
+  "src/installgate/custodian/**",
 ]
 
 [tool.pytest.ini_options]

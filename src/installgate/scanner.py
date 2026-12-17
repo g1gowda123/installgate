@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from typing import Optional
 
 from .analyzers import analyze_package
+from .artifact import ArtifactInspector, artifact_signals
 from .models import (
     DependencyNode,
     PackageRef,
@@ -20,7 +21,7 @@ from .models import (
     Vuln,
 )
 from .osv import OsvClient
-from .policy import compute_receipt_hash, score_signals
+from .policy import compute_receipt_hash, decision_digest, score_signals
 from .registry import PackageInfo, RegistryClient
 
 MAX_DEPTH_FIXTURE = 3
@@ -36,11 +37,16 @@ class Scanner:
         osv: Optional[OsvClient] = None,
         store=None,
         max_workers: int = 8,
+        artifacts: Optional[ArtifactInspector] = None,
     ):
         self.registry = registry or RegistryClient()
         self.osv = osv or OsvClient(fixtures=self.registry.fixtures, cache=self.registry.cache)
         self.store = store
         self.max_workers = max(1, int(max_workers))
+        self.artifacts = artifacts or ArtifactInspector(
+            fixtures=getattr(self.registry, "fixtures", None),
+            allow_live=bool(getattr(self.registry, "allow_live", True)),
+        )
 
     # ------------------------------------------------------------------ utils
     @staticmethod
@@ -140,6 +146,7 @@ class Scanner:
         all_signals: list[Signal] = []
         tree_nodes: list[DependencyNode] = []
         root_info = entries[0][1]
+        artifact_dict: dict = {}
 
         for idx, ((node_ref, node_info, depth, parent), vulns_or_none) in enumerate(zip(entries, advisories)):
             is_root = idx == 0
@@ -154,6 +161,26 @@ class Scanner:
                 advisories_checked=advisories_checked,
                 node=node_label,
             )
+            # Root artifact bytes: inspect npm tarball / PyPI wheel or sdist statically (never execute).
+            if is_root and node_info.exists:
+                artifact_result = self.artifacts.inspect(node_info)
+                artifact_dict = artifact_result.to_dict()
+                if artifact_result.available:
+                    signals.extend(artifact_signals(
+                        artifact_result,
+                        node=node_label,
+                        existing_codes={s.code for s in signals},
+                    ))
+                else:
+                    signals.append(Signal(
+                        code="ARTIFACT_UNAVAILABLE",
+                        title="Package artifact could not be inspected",
+                        severity="medium",
+                        points=25,
+                        evidence=f"Static artifact inspection unavailable: {artifact_result.error or 'unknown reason'}. Policy never silently treats an uninspected archive as safe.",
+                        source="artifact",
+                        node=node_label,
+                    ))
             all_signals.extend(signals)
             tree_nodes.append(DependencyNode(
                 ecosystem=node_info.ecosystem,
@@ -208,8 +235,10 @@ class Scanner:
             fixture=bool(root_info.fixture),
             package_source=root_info.source,
             suggested_names=suggested,
+            artifact=artifact_dict,
             meta=meta,
         )
+        receipt.decision_sha256 = decision_digest(receipt)
         receipt.receipt_sha256 = compute_receipt_hash(receipt)
         if save and record and self.store is not None:
             self.store.save(receipt)

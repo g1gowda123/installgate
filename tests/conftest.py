@@ -41,6 +41,6 @@ def scanner(fixtures, store, tmp_path):
 @pytest.fixture()
 def client(fixtures, store, tmp_path):
     cache = DiskCache(path=tmp_path / "cache.json", ttl=60)
-    app = create_app(fixtures=fixtures, store=store, cache=cache, allow_live=False)
+    app = create_app(fixtures=fixtures, store=store, cache=cache, allow_live=False, data_dir=tmp_path / "data")
     with TestClient(app) as test_client:
         yield test_client

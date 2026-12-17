@@ -74,9 +74,9 @@
     --cli-flag:#ffc266;
     --cli-comment:#777777;
     --focus:#7fb0ff;
-    --r-xl:24px;
-    --r-lg:20px;
-    --r-md:16px;
+    --r-xl:20px;
+    --r-lg:16px;
+    --r-md:12px;
     --sans:"MiSans","HarmonyOS Sans SC","HarmonyOS Sans","Inter",system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Helvetica Neue",Arial,sans-serif;
     --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
   }
@@ -138,6 +138,7 @@
     --focus:#2563eb;
   }
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   html{background:var(--bg); scroll-behavior:smooth; -webkit-text-size-adjust:100%}
   body{
     margin:0; background:var(--bg); color:var(--text); font-family:var(--sans);
@@ -172,7 +173,7 @@
   :root[data-theme="light"] #theme-toggle .icon-moon{display:block}
   .brand{display:flex; align-items:center; gap:10px; color:var(--text)}
   .brand-icon{
-    width:30px; height:30px; border-radius:9px; background:linear-gradient(160deg,#4b90ff,#1f66e8);
+    width:30px; height:30px; border-radius:10px; background:var(--primary);
     display:grid; place-items:center; flex:none;
   }
   .brand-name{font-size:17px; font-weight:700; letter-spacing:-.01em}
@@ -181,32 +182,48 @@
   .wrap{max-width:900px; margin:0 auto; padding:0 20px; position:relative; z-index:1}
 
   /* ---------- hero ---------- */
-  .hero{padding:42px 0 0}
+  .hero{padding:38px 0 0; align-items:center}
   h1{
-    margin:0 0 14px; max-width:780px;
-    font-size:clamp(2rem, 5.2vw, 2.9rem); line-height:1.14; font-weight:600; letter-spacing:-.03em; color:var(--text);
+    margin:0 0 14px; max-width:760px;
+    font-size:clamp(2rem, 5.2vw, 2.9rem); line-height:1.12; font-weight:600; letter-spacing:-.03em; color:var(--text);
   }
-  .lede{margin:0 0 22px; max-width:700px; font-size:16px; line-height:1.65; color:var(--text-2)}
+  .lede{margin:0 0 16px; max-width:660px; font-size:16px; line-height:1.65; color:var(--text-2)}
   .lede strong{color:var(--text); font-weight:600}
+  .hero-actions{display:flex; align-items:center; gap:6px 20px; flex-wrap:wrap; margin-top:14px}
+  .hero-actions .btn{
+    background:transparent; color:var(--primary); padding:4px 0; border-radius:0; min-height:0;
+    font-size:14px; font-weight:600; gap:6px;
+  }
+  .hero-actions .btn:hover{background:transparent; color:var(--primary-hi)}
+  .hero-actions .btn-secondary{background:transparent; color:var(--text-2)}
+  .hero-actions .btn-secondary:hover{background:transparent; color:var(--text)}
+  .hero-actions .arrow{display:inline-block; transition:transform .15s ease}
+  .hero-actions .btn:hover .arrow{transform:translateX(2px)}
+  .hero-facts{display:flex; flex-wrap:wrap; gap:4px 16px; margin-top:12px}
+  .fact{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:450; color:var(--muted); line-height:1.4}
+  .fact i{width:5px; height:5px; border-radius:50%; background:var(--ok); flex:none}
+  .fact.blue i{background:var(--primary)}
+  .fact.warn i{background:var(--warn)}
   .paper-strip{
     display:flex; align-items:center; gap:6px 14px; flex-wrap:wrap; max-width:820px;
-    padding:12px 14px 12px 16px; background:var(--card); border-radius:18px;
+    padding:14px 16px; background:var(--card); border-radius:16px;
     color:var(--text-2); transition:background .16s ease;
   }
   .paper-strip:hover{background:var(--card-hover); color:var(--text-2)}
-  .ps-label{display:inline-flex; align-items:center; gap:8px; font-size:12.5px; color:var(--muted); white-space:nowrap}
-  .ps-badge{font-size:11px; font-weight:600; letter-spacing:.01em; color:var(--accent-text); background:var(--primary-soft); padding:3px 8px; border-radius:999px}
-  .ps-nums{font-size:13.5px; font-weight:500; color:var(--text-2); line-height:1.45}
+  .ps-label{display:inline-flex; align-items:center; gap:10px; font-size:12.5px; color:var(--muted); white-space:nowrap}
+  .ps-badge{font-size:12px; font-weight:600; letter-spacing:.01em; color:var(--accent-text)}
+  .ps-nums{font-size:13.5px; font-weight:450; color:var(--text-2); line-height:1.5}
+  .ps-br{display:none}
   .ps-arrow{margin-left:auto; flex:none; color:var(--dim)}
 
   /* ---------- tabs (Miuix TabRow) ---------- */
   .tabbar{
-    display:flex; gap:4px; padding:4px; margin:26px 0 20px;
-    background:var(--card); border-radius:18px;
+    display:flex; gap:4px; padding:4px; margin:24px 0 20px;
+    background:var(--card); border-radius:16px;
   }
   .tab{
     flex:1; border:0; background:transparent; color:var(--muted); cursor:pointer;
-    font-size:14px; font-weight:600; line-height:1; padding:12px 8px; border-radius:14px;
+    font-size:14px; font-weight:550; line-height:1; padding:11px 8px; border-radius:12px;
     transition:background .18s ease, color .18s ease; white-space:nowrap;
   }
   .tab:hover{color:var(--text)}
@@ -220,7 +237,7 @@
   @keyframes rise{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
 
   .section-label{font-size:13px; font-weight:600; color:var(--muted); margin:22px 4px 10px; letter-spacing:.01em}
-  .sig-hint{font-weight:500; color:var(--dim); letter-spacing:0}
+  .sig-hint{font-weight:450; color:var(--dim); letter-spacing:0}
   .group{background:var(--card); border-radius:var(--r-lg); overflow:hidden}
   .row{display:flex; align-items:flex-start; gap:12px; padding:15px 18px}
   .row-center{align-items:center}
@@ -232,17 +249,17 @@
 
   .btn{
     appearance:none; border:0; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:7px;
-    font-size:14px; font-weight:600; line-height:1; padding:12px 20px; border-radius:14px;
-    transition:background .15s ease, transform .1s ease;
+    font-size:14px; font-weight:550; line-height:1; padding:11px 18px; border-radius:14px; min-height:40px;
+    transition:background .15s ease, transform .1s ease, color .15s ease;
   }
   .btn:active{transform:scale(.97)}
   .btn:disabled{opacity:.5; cursor:default}
   .btn-primary{background:var(--primary); color:#fff}
   .btn-primary:hover{background:var(--primary-hi)}
-  .btn-secondary{background:var(--card-2); color:var(--text)}
-  .btn-secondary:hover{background:var(--card-3)}
-  .btn-sm{padding:10px 16px; font-size:13px; border-radius:12px}
-  .btn-text{appearance:none; border:0; background:transparent; color:var(--primary); cursor:pointer; font-size:13px; font-weight:600; padding:6px 4px; border-radius:8px}
+  .btn-secondary{background:var(--card-2); color:var(--text-2)}
+  .btn-secondary:hover{background:var(--card-3); color:var(--text)}
+  .btn-sm{padding:9px 14px; font-size:13px; border-radius:12px; min-height:36px}
+  .btn-text{appearance:none; border:0; background:transparent; color:var(--primary); cursor:pointer; font-size:13px; font-weight:550; padding:6px 4px; border-radius:8px}
   .btn-text:hover{color:var(--accent-text)}
 
   /* ---------- scanner ---------- */
@@ -303,20 +320,20 @@
   #scan-result{margin-top:18px}
   .placeholder{
     display:flex; align-items:center; justify-content:center; gap:10px; text-align:center;
-    background:var(--card); border-radius:var(--r-xl); padding:34px 20px; color:var(--muted); font-size:14px;
+    background:var(--card); border-radius:var(--r-lg); padding:34px 20px; color:var(--muted); font-size:14px;
   }
   .spinner{width:16px; height:16px; border-radius:50%; border:2px solid var(--spinner-track); border-top-color:var(--primary); animation:spin .8s linear infinite; flex:none}
   @keyframes spin{to{transform:rotate(360deg)}}
-  .error-box{margin-top:18px; background:var(--err-soft); color:var(--err-text); border-radius:18px; padding:16px 18px; font-size:14px; line-height:1.55}
+  .error-box{margin-top:18px; background:var(--err-soft); color:var(--err-text); border-radius:14px; padding:16px 18px; font-size:14px; line-height:1.55}
 
-  .verdict{background:var(--card); border-radius:var(--r-xl); padding:22px; animation:rise .2s ease}
+  .verdict{background:var(--card); border-radius:var(--r-lg); padding:20px; animation:rise .2s ease}
   .verdict-head{display:flex; align-items:flex-start; justify-content:space-between; gap:16px}
   .verdict-info{min-width:0}
   .pkg-name{font-family:var(--mono); font-size:18px; font-weight:600; line-height:1.35; color:var(--text); word-break:break-word}
   .pkg-sub{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:3px; word-break:break-word}
   .verdict-word{
     display:inline-flex; align-items:center; margin-top:14px;
-    font-size:12.5px; font-weight:700; letter-spacing:.07em; padding:6px 12px; border-radius:999px;
+    font-size:12px; font-weight:700; letter-spacing:.07em; padding:5px 10px; border-radius:10px;
     background:var(--card-2); color:var(--text-2);
   }
   .v-ALLOW .verdict-word{color:var(--ok-text); background:var(--ok-soft)}
@@ -333,10 +350,12 @@
   .ring-num b{font-size:22px; font-weight:650; letter-spacing:-.02em; color:var(--text)}
   .ring-num span{font-size:9.5px; color:var(--dim); margin-top:4px; letter-spacing:.03em}
   .verdict-sub{margin:12px 0 0; font-size:15px; line-height:1.55; color:var(--text-2); max-width:640px}
+  .verdict-policy{margin-top:12px; padding-top:12px; border-top:1px solid var(--line); font-size:11.5px; font-weight:450; line-height:1.65; color:var(--muted)}
+  .verdict-policy b{color:var(--text-2); font-weight:600}
   .meta-line{margin-top:12px; font-size:13px; line-height:1.7; color:var(--muted)}
   .meta-line b{color:var(--text-2); font-weight:550}
   .meta-line i{font-style:normal; color:var(--dim); margin:0 5px}
-  .suggest{margin-top:14px; padding:13px 15px; border-radius:16px; background:var(--card-2); font-size:14px; line-height:1.65; color:var(--text-2)}
+  .suggest{margin-top:14px; padding-top:12px; border-top:1px solid var(--line); font-size:13.5px; line-height:1.65; color:var(--text-2)}
   .suggest b{color:var(--text); font-weight:600}
 
   /* signal rows */
@@ -350,14 +369,14 @@
   .sig-main{flex:1; min-width:0}
   .sig-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
   .sig-title{font-size:15px; font-weight:550; line-height:1.4; color:var(--text)}
-  .sig-pts{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--text-2); background:var(--card-2); padding:3px 9px; border-radius:999px; flex:none}
+  .sig-pts{font-family:var(--mono); font-size:12px; font-weight:600; color:var(--text-2); background:var(--card-2); padding:3px 8px; border-radius:8px; flex:none}
   .sig-code{font-family:var(--mono); font-size:11px; color:var(--dim); margin-top:3px; word-break:break-word}
   .sig-ev{font-size:13px; color:var(--muted); margin-top:6px; line-height:1.55; word-break:break-word}
   .sig-x{display:block; padding:0}
   .sig-btn{
     display:flex; align-items:flex-start; gap:12px; width:100%; border:0; background:transparent;
     color:inherit; cursor:pointer; text-align:left; padding:14px 16px; font-family:inherit;
-    border-radius:16px; transition:background .15s ease;
+    border-radius:0; transition:background .15s ease;
   }
   .sig-btn:hover{background:var(--hover-tint)}
   .sig-btn:focus-visible{outline:2px solid var(--focus); outline-offset:-2px}
@@ -366,9 +385,9 @@
   .sig.open .sig-chev{transform:rotate(180deg)}
   .sig-body{display:none; padding:0 16px 15px 36px}
   .sig.open .sig-body{display:block}
-  .sig-more{margin-top:10px; padding:12px 13px; border-radius:14px; background:var(--card-2); display:grid; gap:8px}
-  .sig-more-row{display:flex; gap:10px; font-size:12px; line-height:1.5; color:var(--muted)}
-  .sig-more-k{flex:none; width:86px; font-weight:600; color:var(--dim); text-transform:uppercase; font-size:9.5px; letter-spacing:.06em; padding-top:2px}
+  .sig-more{margin-top:12px; padding-top:8px; border-top:1px solid var(--line); display:grid; gap:0}
+  .sig-more-row{display:flex; gap:12px; font-size:12px; line-height:1.55; color:var(--muted); padding:4px 0}
+  .sig-more-k{flex:none; width:106px; font-weight:550; color:var(--dim); text-transform:uppercase; font-size:9.5px; letter-spacing:.07em; padding-top:3px}
   .sig-more-v{flex:1; min-width:0; word-break:break-word; color:var(--text-2)}
   .sig-more-v b{color:var(--text); font-weight:600}
 
@@ -378,7 +397,7 @@
   .node-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-family:var(--mono); font-size:12.5px; line-height:1.5; color:var(--text-2)}
   .node-row .dot{width:7px; height:7px; background:var(--ok)}
   .node-row .dot.missing, .node-row .dot.unreachable{background:var(--err)}
-  .node-badge{font-family:var(--mono); font-size:11px; padding:2px 8px; border-radius:999px; background:var(--card-2); color:var(--muted)}
+  .node-badge{font-family:var(--mono); font-size:11px; padding:2px 7px; border-radius:8px; background:var(--card-2); color:var(--muted)}
   .node-badge.vuln{background:var(--err-soft); color:var(--err-text)}
   .node-parent{font-family:var(--sans); font-size:11.5px; color:var(--dim); margin-left:auto}
   .node-vulns{margin:6px 0 0 15px; padding:0; list-style:none; font-size:12.5px; line-height:1.6; color:var(--muted)}
@@ -387,7 +406,7 @@
 
   .receipt-bar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:16px; padding:0 4px}
   .receipt-hash{flex:1; min-width:180px; font-family:var(--mono); font-size:11px; line-height:1.6; color:var(--dim); word-break:break-all}
-  details.raw{margin-top:10px; background:var(--code-surface); border-radius:16px; overflow:hidden}
+  details.raw{margin-top:10px; background:var(--card); border-radius:14px; overflow:hidden}
   details.raw summary{
     display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer; user-select:none;
     list-style:none; padding:13px 16px; font-size:13.5px; font-weight:500; color:var(--text-2);
@@ -410,16 +429,17 @@
   .switch input:checked + .switch-track::after{transform:translateX(22px)}
   .switch input:focus-visible + .switch-track{outline:2px solid var(--focus); outline-offset:2px}
 
-  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:0; background:var(--card); border-radius:16px; overflow:hidden}
   .stats.four{grid-template-columns:repeat(4,1fr)}
-  .stat{background:var(--card); border-radius:20px; padding:15px 16px; min-width:0}
+  .stat{background:transparent; border-radius:0; padding:15px 18px; min-width:0}
+  .stat + .stat{border-left:1px solid var(--line)}
   .stat-val{font-size:26px; font-weight:600; letter-spacing:-.02em; line-height:1.15; color:var(--text); white-space:nowrap}
   .stat-label{font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.4}
   .stat.good .stat-val{color:var(--ok)}
   .stat.bad .stat-val{color:var(--err)}
   .stat.warn .stat-val{color:var(--warn)}
 
-  .term{margin-top:12px; background:var(--term-bg); border-radius:20px; overflow:hidden}
+  .term{margin-top:12px; background:var(--term-bg); border-radius:16px; overflow:hidden}
   .term-bar{display:flex; align-items:center; gap:7px; padding:14px 16px 10px}
   .term-dot{width:9px; height:9px; border-radius:50%; background:var(--term-dot); flex:none}
   .term-title{margin-left:6px; font-family:var(--mono); font-size:11.5px; color:var(--dim)}
@@ -442,20 +462,20 @@
   .step-out.bad b{color:var(--err-text)}
   .step-intent{font-size:12.5px; color:var(--muted); margin-top:2px}
   .step-sigs{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px}
-  .step-sig{font-size:12px; line-height:1.3; color:var(--text-2); background:var(--card-2); padding:5px 10px; border-radius:999px}
+  .step-sig{font-size:12px; line-height:1.3; color:var(--text-2); background:var(--card-2); padding:4px 8px; border-radius:8px}
   .step-sig b{font-family:var(--mono); font-weight:600; color:var(--err-text); margin-left:3px}
   .step-rid{font-family:var(--mono); font-size:11px; color:var(--dim); margin-top:7px; word-break:break-all}
 
-  .badge{display:inline-flex; align-items:center; font-size:11.5px; font-weight:700; letter-spacing:.04em; line-height:1; padding:5px 9px; border-radius:999px; white-space:nowrap; background:var(--card-2); color:var(--text-2)}
+  .badge{display:inline-flex; align-items:center; font-size:11.5px; font-weight:650; letter-spacing:.04em; line-height:1; padding:5px 9px; border-radius:9px; white-space:nowrap; background:var(--card-2); color:var(--text-2)}
   .badge.v-ALLOW{color:var(--ok-text); background:var(--ok-soft)}
   .badge.v-WARN{color:var(--warn); background:var(--warn-soft)}
   .badge.v-BLOCK, .badge.v-UNGUARDED{color:var(--err-text); background:var(--err-soft)}
 
   /* ---------- audit / tables ---------- */
-  .panel-head{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin:2px 4px 14px}
+  .panel-head{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin:2px 4px 16px}
   .panel-title{margin:0; font-size:20px; font-weight:600; letter-spacing:-.01em; color:var(--text)}
   .panel-sub{margin:5px 0 0; font-size:13.5px; line-height:1.55; color:var(--muted); max-width:640px}
-  .table-card{background:var(--card); border-radius:var(--r-lg); overflow:hidden; margin-top:10px}
+  .table-card{background:var(--card); border-radius:16px; overflow:hidden; margin-top:10px}
   .table-scroll{overflow-x:auto}
   table{width:100%; border-collapse:collapse; font-size:13px}
   th{
@@ -481,23 +501,143 @@
   .pipe-desc{font-size:13px; line-height:1.55; color:var(--muted); margin-top:2px}
 
   .cat-code{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--text); line-height:1.45; word-break:break-word}
-  .cat-pts{flex:none; font-family:var(--mono); font-size:11.5px; font-weight:600; color:var(--text-2); background:var(--card-2); border-radius:999px; padding:3px 9px; white-space:nowrap}
+  .cat-pts{flex:none; font-family:var(--mono); font-size:11.5px; font-weight:600; color:var(--text-2); background:var(--card-2); border-radius:8px; padding:2px 7px; white-space:nowrap}
   .cat-desc{font-size:13px; line-height:1.55; color:var(--muted); margin-top:3px}
 
   .paper{padding:15px 16px}
   .paper + .paper{border-top:1px solid var(--line)}
   .paper-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px}
   .paper-id{font-family:var(--mono); font-size:12px; font-weight:600}
-  .paper-tag{font-size:11px; font-weight:600; color:var(--muted); background:var(--card-2); padding:3px 8px; border-radius:999px}
+  .paper-tag{font-size:11px; font-weight:600; color:var(--muted); background:var(--card-2); padding:3px 7px; border-radius:8px}
   .paper.primary .paper-tag{color:var(--accent-text); background:var(--primary-soft)}
   .paper h4{margin:0 0 5px; font-size:15px; font-weight:550; line-height:1.45; color:var(--text)}
   .paper p{margin:0; font-size:13px; line-height:1.6; color:var(--muted)}
   .paper p b{color:var(--text-2); font-weight:600}
 
-  .cli{margin:0; background:var(--cli-bg); border-radius:18px; padding:16px 18px; font-family:var(--mono); font-size:12.5px; line-height:1.85; color:var(--cli-text); overflow:auto}
+  .cli{margin:0; background:var(--cli-bg); border-radius:16px; padding:16px 18px; font-family:var(--mono); font-size:12.5px; line-height:1.85; color:var(--cli-text); overflow:auto}
   .cli .cm{color:var(--cli-cmd)}
   .cli .fl{color:var(--cli-flag)}
   .cli .cp{color:var(--cli-comment)}
+
+  /* ---------- enforcement / passports / proof ---------- */
+  .enforce-box{background:transparent; border-radius:0; padding:0}
+  .enforce-box .examples{margin-top:12px; align-items:flex-start}
+  .enforce-box .examples .chips-label{padding-top:8px}
+  .examples{display:flex; align-items:center; gap:8px; margin-top:10px; min-width:0}
+  .enforce-note{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:12px; padding:0 4px; font-size:12.5px; line-height:1.5; color:var(--muted)}
+  .enforce-note code{font-size:11.5px}
+  .enforce-result{margin-top:16px}
+  .result-card{padding:0; animation:rise .2s ease}
+  .result-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap}
+  .result-cmd{font-family:var(--mono); font-size:14px; font-weight:600; color:var(--text); line-height:1.5; word-break:break-word}
+  .result-meta{font-size:12px; color:var(--muted); margin-top:4px; line-height:1.65; word-break:break-word}
+  .result-meta b{color:var(--text-2); font-weight:600}
+  .decision-badge{display:inline-flex; align-items:center; font-size:12px; font-weight:650; letter-spacing:.05em; padding:6px 10px; border-radius:10px; white-space:nowrap; background:var(--card-2); color:var(--text-2)}
+  .decision-badge.d-ALLOW, .decision-badge.d-ALLOW_ONCE{color:var(--ok-text); background:var(--ok-soft)}
+  .decision-badge.d-APPROVAL_REQUIRED{color:var(--warn); background:var(--warn-soft)}
+  .decision-badge.d-DENY{color:var(--err-text); background:var(--err-soft)}
+  .decision-badge.d-PASS_THROUGH{color:var(--accent-text); background:var(--primary-soft)}
+  .reason-list{margin:12px 0 0; padding:0; list-style:none; display:grid; gap:6px}
+  .reason-list li{font-size:13px; line-height:1.55; color:var(--text-2); padding-left:16px; position:relative; word-break:break-word}
+  .reason-list li::before{content:""; position:absolute; left:2px; top:7px; width:5px; height:5px; border-radius:50%; background:var(--dim)}
+  .reason-list li.bad::before{background:var(--err)}
+  .policy-line{font-size:12.5px; color:var(--muted); margin-top:10px; line-height:1.6}
+  .policy-line b{color:var(--text-2); font-weight:600}
+  .action-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; align-items:center}
+  .notice{margin-top:12px; background:var(--card); border-radius:14px; padding:12px 14px; font-size:13px; line-height:1.6; color:var(--text-2); word-break:break-word}
+  .notice.ok{background:var(--ok-soft); color:var(--ok-text)}
+  .notice.bad{background:var(--err-soft); color:var(--err-text)}
+  .notice.warn{background:var(--warn-soft); color:var(--warn)}
+  .notice code{font-size:11.5px}
+  .enforce-pkg{margin-top:18px}
+  .enforce-pkg + .enforce-pkg{padding-top:18px; border-top:1px solid var(--line)}
+  .pkg-decision{display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin:0 4px 8px}
+  .pkg-decision .pkg-name{font-size:15px}
+  .verify-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 20px; margin-top:10px}
+  .kv{background:transparent; border-radius:0; padding:10px 0; min-width:0; border-top:1px solid var(--line)}
+  .kv.wide{grid-column:1 / -1}
+  .kv-k{font-size:10px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--dim)}
+  .kv-v{font-family:var(--mono); font-size:12px; line-height:1.6; color:var(--text-2); margin-top:3px; overflow-wrap:anywhere; word-break:normal}
+  .kv-v b{color:var(--text); font-weight:600}
+  .kv-v.ok{color:var(--ok-text)}
+  .kv-v.bad{color:var(--err-text)}
+  .artifact-card{background:var(--card); border-radius:var(--r-lg); overflow:hidden}
+  .artifact-head{padding:14px 16px; display:grid; gap:7px}
+  .artifact-sha{font-family:var(--mono); font-size:11.5px; line-height:1.6; color:var(--text-2); word-break:break-all}
+  .artifact-sha b{color:var(--dim); font-weight:600; letter-spacing:.04em; text-transform:uppercase; font-size:10px}
+  .artifact-meta{font-size:12px; color:var(--muted); line-height:1.6; word-break:break-word}
+  .finding{padding:12px 16px; border-top:1px solid var(--line)}
+  .finding-head{display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; font-size:12.5px; color:var(--text-2)}
+  .finding-code{font-family:var(--mono); font-weight:600; color:var(--err-text)}
+  .finding-loc{font-family:var(--mono); font-size:11.5px; color:var(--muted); word-break:break-all}
+  .finding-snip{font-family:var(--mono); font-size:11.5px; line-height:1.6; color:var(--text-2); background:var(--code-surface); border-radius:10px; padding:8px 10px; margin-top:7px; overflow-x:auto; white-space:pre-wrap; word-break:break-word}
+  .arith{padding:0 4px}
+  .arith-formula{display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-family:var(--mono); font-size:12px; line-height:1.6; color:var(--text-2)}
+  .arith-term{background:var(--card); padding:4px 8px; border-radius:8px; word-break:break-word}
+  .arith-term b{color:var(--text)}
+  .arith-op{color:var(--dim); font-weight:600}
+  .arith-total{font-weight:600; color:var(--text)}
+  .arith-rule{font-size:12.5px; line-height:1.6; color:var(--muted); margin-top:10px; padding-top:10px; border-top:1px solid var(--line)}
+  .arith-rule b{color:var(--text); font-weight:600}
+  .chain-line{margin-top:10px; padding:0 4px; font-size:11.5px; line-height:1.7; color:var(--dim); word-break:break-all}
+  .chain-line code{font-size:11px}
+  .chain-line b{color:var(--text-2); font-weight:600}
+  .ledger-status{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:14px 16px}
+  .ledger-status .row-title{font-size:14px}
+  .ledger-actions{display:flex; gap:8px; flex-wrap:wrap}
+  .btn-danger{background:var(--card-2); color:var(--err-text)}
+  .btn-danger:hover{background:var(--err-soft)}
+  .ledger-table td, .ledger-table th{padding:9px 12px}
+  .form-card{padding:16px}
+  .form-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+  .field{display:flex; flex-direction:column; gap:5px; min-width:0}
+  .field.wide{grid-column:1 / -1}
+  .field label{font-size:12px; font-weight:600; color:var(--muted)}
+  .field input[type="text"], .field input[type="number"], .field select{
+    width:100%; border:1px solid transparent; outline:0; background:var(--card-2); color:var(--text);
+    font-family:var(--mono); font-size:13px; border-radius:12px; padding:10px 12px; line-height:1.4;
+  }
+  .field input::placeholder{color:var(--placeholder); font-family:var(--sans)}
+  .field input:focus, .field select:focus{border-color:rgba(52,130,255,.7); background:var(--field-focus-bg)}
+  .field select{appearance:none; cursor:pointer}
+  .checks{display:flex; flex-wrap:wrap; gap:8px 14px; margin-top:12px}
+  .check{display:inline-flex; align-items:center; gap:7px; font-size:12.5px; color:var(--text-2); cursor:pointer}
+  .check input{accent-color:var(--primary); width:15px; height:15px}
+  .form-actions{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:14px}
+  .form-status{font-size:12.5px; line-height:1.5; color:var(--muted); flex:1; min-width:140px}
+  .form-status.ok{color:var(--ok-text)}
+  .form-status.bad{color:var(--err-text)}
+  .passport-card{padding:16px}
+  .passport-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap}
+  .passport-id{font-family:var(--mono); font-size:14px; font-weight:600; color:var(--text); word-break:break-all}
+  .passport-item{padding:13px 16px}
+  .passport-item + .passport-item{border-top:1px solid var(--line)}
+  .passport-scope{font-size:12px; line-height:1.65; color:var(--muted); margin-top:5px; word-break:break-word}
+  .passport-scope b{color:var(--text-2); font-weight:600}
+  .passport-scope code{font-size:11px}
+  .passport-item-actions{display:flex; gap:6px; flex-wrap:wrap; margin-top:9px}
+  .btn-xs{padding:7px 11px; font-size:11.5px; border-radius:9px}
+  .inline-att{margin-top:12px; padding:14px 16px; border-radius:16px; background:var(--card)}
+  .inline-att .field input{background:var(--card-2)}
+  .sec-label-row{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:22px 4px 10px}
+  .sec-label-row .section-label{margin:0}
+  .proof-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; margin-top:10px; background:var(--line); border-radius:16px; overflow:hidden}
+  .proof-check{display:flex; gap:11px; padding:13px 16px; align-items:flex-start; background:var(--card); border-radius:0; min-width:0}
+  .proof-mark{flex:none; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font-size:12px; font-weight:700; background:var(--ok-soft); color:var(--ok-text)}
+  .proof-check.bad .proof-mark{background:var(--err-soft); color:var(--err-text)}
+  .proof-title{font-size:13.5px; font-weight:600; color:var(--text); line-height:1.45}
+  .proof-detail{font-size:12px; line-height:1.55; color:var(--muted); margin-top:2px; word-break:break-word}
+  .proof-meta{font-family:var(--mono); font-size:11px; color:var(--dim); margin-top:3px}
+  .cmp-table td, .cmp-table th{white-space:normal; vertical-align:top; line-height:1.55; font-size:12.5px}
+  .cmp-table td:first-child{color:var(--text-2); font-weight:600; width:17%}
+  .cmp-table td.us{color:var(--text); background:rgba(52,130,255,.07)}
+  .cmp-table td.us b{color:var(--accent-text)}
+  .realworld-note{font-size:12px; color:var(--muted); line-height:1.65; margin:10px 4px 0}
+  .realworld-note b{color:var(--text-2); font-weight:600}
+  .kv-note{font-size:11px; color:var(--dim); line-height:1.5; margin-top:4px}
+  .enforce-result .section-label{margin-top:16px}
+  .enforce-result .section-label:first-child{margin-top:0}
+  .fail-closed{color:var(--err-text); font-weight:600}
 
   footer{margin-top:56px; padding:22px 20px 44px; color:var(--dim); font-size:12.5px; line-height:1.7}
   .foot-in{max-width:900px; margin:0 auto; display:flex; justify-content:space-between; gap:4px 24px; flex-wrap:wrap}
@@ -508,6 +648,7 @@
   @media (min-width:1024px){
     .topbar-in, .wrap, .foot-in{max-width:1120px; padding-left:28px; padding-right:28px}
     .topbar-in{height:64px}
+    #enforce-chips{flex-wrap:wrap; overflow:visible}
     .hero{
       display:grid; grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr);
       gap:28px 40px; align-items:center; padding:46px 0 0;
@@ -516,13 +657,14 @@
     .lede{max-width:620px; font-size:16.5px; margin-bottom:0}
     .paper-strip{
       max-width:none; flex-direction:column; align-items:flex-start; gap:10px;
-      padding:20px 22px; border-radius:24px; position:relative;
+      padding:18px 20px; border-radius:16px; position:relative;
     }
-    .ps-nums{font-size:15px; line-height:1.65; padding-right:22px}
-    .ps-arrow{position:absolute; top:20px; right:20px; margin:0}
-    .tabbar{margin:30px 0 22px; padding:5px; border-radius:20px; gap:6px}
-    .tab{font-size:14.5px; padding:13px 8px; border-radius:15px}
-    .section-label{margin:28px 6px 12px; font-size:13.5px}
+    .ps-nums{font-size:14.5px; line-height:1.6; padding-right:22px}
+    .ps-br{display:inline}
+    .ps-arrow{position:absolute; top:18px; right:18px; margin:0}
+    .tabbar{margin:26px 0 22px; padding:4px; border-radius:16px; gap:4px}
+    .tab{font-size:14px; padding:12px 8px; border-radius:12px}
+    .section-label{margin:26px 6px 10px; font-size:13px}
 
     /* scanner */
     .scan-top{flex-direction:row; gap:12px; align-items:stretch}
@@ -539,7 +681,7 @@
       background:transparent; padding:0; border-radius:0;
       display:grid; grid-template-columns:minmax(300px,360px) minmax(0,1fr); gap:20px; align-items:start;
     }
-    .verdict-summary{background:var(--card); border-radius:24px; padding:22px; position:sticky; top:84px}
+    .verdict-summary{background:var(--card); border-radius:16px; padding:20px; position:sticky; top:84px}
     .verdict-detail{min-width:0}
     .verdict-detail > .section-label:first-child{margin-top:2px}
     .verdict-detail > .section-label{margin-left:4px; margin-right:4px}
@@ -573,14 +715,15 @@
 
   @media (max-width:640px){
     .topbar-in, .wrap{padding-left:16px; padding-right:16px}
+    .proof-grid{grid-template-columns:1fr}
     .hero{padding-top:30px}
     h1{font-size:2rem; margin-bottom:12px}
     .lede{font-size:15px; margin-bottom:18px}
     .paper-strip{padding:12px 14px; border-radius:16px}
     .ps-arrow{display:none}
-    .tabbar{margin:22px 0 16px; border-radius:16px}
-    .tab{font-size:13px; padding:11px 4px; border-radius:12px}
-    .verdict{padding:18px; border-radius:22px}
+    .tabbar{margin:22px 0 16px; border-radius:16px; gap:3px; padding:3px}
+    .tab{font-size:11px; padding:10px 2px; border-radius:11px}
+    .verdict{padding:18px; border-radius:16px}
     .ring{width:70px; height:70px}
     .ring svg{width:70px; height:70px}
     .pkg-name{font-size:16px}
@@ -598,8 +741,19 @@
     footer{padding-left:16px; padding-right:16px}
   }
   @media (max-width:520px){
+    .chips{flex-wrap:wrap; overflow-x:visible}
     .stats.four{grid-template-columns:repeat(2,1fr)}
+    .stats.four .stat:nth-child(odd){border-left:0}
+    .stats.four .stat:nth-child(n+3){border-top:1px solid var(--line)}
     .top-tag{display:none}
+    .form-grid{grid-template-columns:1fr}
+    .verify-grid{grid-template-columns:1fr}
+    .result-card{padding:0}
+  }
+  @media (max-width:360px){
+    .tab{font-size:10px; padding:10px 1px}
+    .hero-actions{gap:4px 14px}
+    .hero-actions .btn{padding:4px 0; font-size:12.5px}
   }
 
   /* ---------- aspect-ratio-adaptive shapes ---------- */
@@ -612,19 +766,19 @@
     .lede{max-width:none; margin-bottom:18px; font-size:16px}
     .paper-strip{
       max-width:none; flex-direction:row; align-items:center; gap:6px 14px;
-      padding:12px 14px 12px 16px; border-radius:18px; position:static;
+      padding:12px 14px 12px 16px; border-radius:16px; position:static;
     }
-    .ps-nums{font-size:13.5px; line-height:1.45; padding-right:0}
+    .ps-nums{font-size:13.5px; line-height:1.5; padding-right:0}
     .ps-arrow{position:static; top:auto; right:auto; margin-left:auto}
-    .tabbar{margin:26px 0 20px; padding:4px; border-radius:18px; gap:4px}
-    .tab{font-size:14px; padding:12px 8px; border-radius:14px}
+    .tabbar{margin:24px 0 20px; padding:4px; border-radius:16px; gap:4px}
+    .tab{font-size:14px; padding:12px 8px; border-radius:12px}
     .scan-top{flex-direction:column; gap:10px; align-items:stretch}
     .eco-toggle{display:grid; grid-template-columns:1fr 1fr; padding:4px; border-radius:16px}
     .eco-toggle button{padding:12px 12px; min-height:0; border-radius:12px; font-size:14px}
     .searchbar{padding:6px 6px 6px 18px}
     .searchbar input{padding:12px 0; font-size:16px}
     .scan-go{padding:12px 22px}
-    .verdict{display:block; background:var(--card); padding:22px; border-radius:var(--r-xl)}
+    .verdict{display:block; background:var(--card); padding:20px; border-radius:16px}
     .verdict-summary{position:static; background:transparent; padding:0; border-radius:0}
     .verdict-word{margin-top:14px}
     .verdict-sub{margin-top:12px; max-width:none; font-size:15px}
@@ -641,7 +795,7 @@
   /* Wide-short canvas (16:9 laptops, ultrawide): wider stage, more horizontal columns */
   @media (min-width:1024px) and (min-aspect-ratio: 16/9){
     .topbar-in, .wrap, .foot-in{max-width:1320px}
-    .hero{grid-template-columns:minmax(0,1.38fr) minmax(320px,.62fr); gap:28px 56px; padding-top:32px}
+    .hero{grid-template-columns:minmax(0,1.38fr) minmax(320px,.62fr); gap:28px 56px; padding-top:30px}
     h1{font-size:clamp(2.7rem, 3.4vw, 3.6rem)}
     .lede{max-width:680px}
     .tabbar{margin:24px 0 20px}
@@ -662,12 +816,18 @@
     }
     h1{font-size:1.55rem; line-height:1.12; margin-bottom:8px; max-width:none}
     .lede{font-size:12.5px; line-height:1.5; margin-bottom:0}
-    .paper-strip{padding:10px 12px; border-radius:14px; gap:4px 10px}
+    .hero-actions{margin-top:8px; gap:6px 14px}
+    .hero-actions .btn{font-size:12px}
+    .hero-facts{display:none}
+    .proof-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px}
+    .proof-check{padding:10px 12px}
+    .realworld-note{font-size:11.5px}
+    .paper-strip{padding:10px 12px; border-radius:16px; gap:4px 10px}
     .ps-label{font-size:11.5px}
     .ps-nums{font-size:12px; line-height:1.4}
     .ps-arrow{display:none}
-    .tabbar{margin:14px 0 12px; padding:3px; border-radius:14px}
-    .tab{font-size:12.5px; padding:9px 6px; border-radius:11px}
+    .tabbar{margin:14px 0 12px; padding:3px; border-radius:16px}
+    .tab{font-size:11.5px; padding:9px 3px; border-radius:11px}
     .section-label{margin:14px 4px 8px; font-size:12px}
     .scan-top{flex-direction:row; gap:8px; align-items:stretch}
     .eco-toggle{display:inline-flex; padding:3px; border-radius:999px}
@@ -682,12 +842,13 @@
       display:grid; grid-template-columns:minmax(240px,300px) minmax(0,1fr); gap:12px; align-items:start;
       background:transparent; padding:0; border-radius:0;
     }
-    .verdict-summary{background:var(--card); border-radius:18px; padding:14px; position:static}
+    .verdict-summary{background:var(--card); border-radius:16px; padding:14px; position:static}
     .pkg-name{font-size:15px}
-    .verdict-word{margin-top:10px; font-size:11px; padding:5px 10px}
+    .verdict-word{margin-top:10px; font-size:11px; padding:4px 8px}
     .verdict-sub{font-size:12.5px; margin-top:8px; line-height:1.45}
     .meta-line{font-size:11.5px; margin-top:8px; line-height:1.55}
-    .suggest{font-size:12px; padding:10px 12px; margin-top:10px; border-radius:12px}
+    .verdict-policy{margin-top:8px; padding-top:8px; font-size:10.5px}
+    .suggest{font-size:12px; margin-top:10px; padding-top:8px}
     .ring{width:64px; height:64px}
     .ring svg{width:64px; height:64px}
     .ring-num b{font-size:17px}
@@ -699,11 +860,11 @@
     .demo-grid{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:14px; align-items:start}
     .row{padding:10px 12px}
     .row-sub{font-size:11.5px}
-    .stats{gap:7px}
-    .stat{padding:10px 11px; border-radius:14px}
+    .stats{gap:0}
+    .stat{padding:10px 11px; border-radius:0}
     .stat-val{font-size:19px}
     .stat-label{font-size:10.5px}
-    .term{margin-top:8px; border-radius:14px}
+    .term{margin-top:8px; border-radius:16px}
     .term-bar{padding:10px 12px 6px}
     .term-title{display:none}
     .term-body{min-height:150px; max-height:260px; padding:2px 12px 10px; font-size:11px; line-height:1.55}
@@ -719,8 +880,16 @@
     .panel-head{margin-bottom:10px}
     .panel-title{font-size:17px}
     .panel-sub{font-size:12px}
-    .stats.four{gap:7px}
-    .stats.four .stat{padding:11px 12px}
+    .result-card{padding:0}
+    .enforce-box{padding:0}
+    .form-card,.passport-card{padding:12px}
+    .artifact-head,.finding{padding:10px 12px}
+    .arith{padding:0 4px}
+    .proof-title{font-size:12.5px}
+    .proof-detail{font-size:11px}
+    .cmp-table td, .cmp-table th{font-size:11.5px}
+    .stats.four{gap:0}
+    .stats.four .stat{padding:11px 12px; border-radius:0}
     .stats.four .stat-val{font-size:19px}
     .paper, .pipe{padding:11px 12px}
     .paper h4{font-size:13px}
@@ -762,20 +931,31 @@
     <div class="hero-copy">
       <h1>Antivirus for what AI coding agents install.</h1>
       <p class="lede">
-        Coding agents now run <strong>pip install</strong> and <strong>npm install</strong> on their own — including hallucinated, typosquatted and known-vulnerable packages. InstallGate checks every install and its whole dependency tree before it runs, then keeps a receipt.
+        A <strong>deterministic install firewall</strong> at the agent's tool boundary. InstallGate parses the command, inspects the real package bytes and its whole dependency tree, requires a signed Install Passport, then blocks before the binary runs. <strong>No LLM in the decision path.</strong>
       </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="hero-prove" type="button">Prove it <span class="arrow" aria-hidden="true">→</span></button>
+        <button class="btn btn-secondary" id="hero-enforce" type="button">Enforce a command <span class="arrow" aria-hidden="true">→</span></button>
+      </div>
+      <div class="hero-facts">
+        <span class="fact"><i></i>Policy v1.0 · zero LLM in decisions</span>
+        <span class="fact blue"><i></i>Custodian JS engine vendored (MIT)</span>
+        <span class="fact warn"><i></i>Signed passports · SHA-256 chained ledger</span>
+      </div>
     </div>
     <a class="paper-strip" href="https://arxiv.org/abs/2612.23238" target="_blank" rel="noopener">
       <span class="ps-label"><span class="ps-badge">Paper results</span> arXiv:2612.23238</span>
-      <span class="ps-nums">100% risky-install recall · 78.5% precision · 1.25–1.42 s median check</span>
+      <span class="ps-nums">100% risky-install recall · 78.5%<br class="ps-br" /> precision · 1.25–1.42 s median check</span>
       <svg class="ps-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
     </a>
   </section>
 
   <nav class="tabbar" role="tablist" aria-label="InstallGate sections">
     <button class="tab active" data-tab="scanner" role="tab" aria-selected="true">Scan</button>
-    <button class="tab" data-tab="demo" role="tab" aria-selected="false">Agent Demo</button>
-    <button class="tab" data-tab="audit" role="tab" aria-selected="false">Audit Log</button>
+    <button class="tab" data-tab="enforce" role="tab" aria-selected="false">Enforce</button>
+    <button class="tab" data-tab="access" role="tab" aria-selected="false">Access</button>
+    <button class="tab" data-tab="demo" role="tab" aria-selected="false">Demo</button>
+    <button class="tab" data-tab="prove" role="tab" aria-selected="false">Prove</button>
     <button class="tab" data-tab="eval" role="tab" aria-selected="false">Method</button>
   </nav>
 
@@ -804,6 +984,104 @@
     </div>
     <div id="scan-result">
       <div class="placeholder"><span class="spinner"></span> Scanning reqeusts…</div>
+    </div>
+  </section>
+
+  <!-- ============ ENFORCE ============ -->
+  <section class="panel" id="tab-enforce" role="tabpanel">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">Enforce at the tool boundary</h2>
+        <p class="panel-sub">Paste the command an agent wants to run. InstallGate parses wrapped, chained and obfuscated installs, requires a valid signed Install Passport, vets every package plus its archive bytes, and stops execution <em>before</em> the binary runs.</p>
+      </div>
+      <span class="badge" id="enforce-passport-pill">active passport: none</span>
+    </div>
+    <div class="enforce-box">
+      <div class="searchbar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v5.5c0 4.8-3.3 8.4-8 10-4.7-1.6-8-5.2-8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
+        <input id="enforce-input" type="text" placeholder="pip install requests · npm install legacy-chart-widget" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Install command" />
+        <button class="scan-go" id="enforce-btn" type="button">Enforce</button>
+      </div>
+      <div class="examples">
+        <span class="chips-label">Try</span>
+        <span class="chips" id="enforce-chips" role="group" aria-label="Example install commands"></span>
+      </div>
+      <div class="enforce-note">
+        <span>Active passport: <code id="enforce-passport">none</code> · default fails closed without one</span>
+        <button class="btn-text" id="enforce-open-access" type="button">Issue or manage passports →</button>
+      </div>
+    </div>
+    <div class="enforce-result" id="enforce-result">
+      <div class="placeholder">Paste an install command and press Enforce. Without a signed passport, enforcement fails closed with <code>DENY</code>.</div>
+    </div>
+  </section>
+
+  <!-- ============ ACCESS (passports + approvals) ============ -->
+  <section class="panel" id="tab-access" role="tabpanel">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">Access &amp; one-time approvals</h2>
+        <p class="panel-sub">Install Passports are ECDSA P-256 signed grants scoped by ecosystem, package pattern, dependency depth and script policy — backed by the vendored Custodian engine. One-time approvals are signed tickets bound to the exact version and artifact SHA-256.</p>
+      </div>
+    </div>
+
+    <div class="section-label">Active passport</div>
+    <div id="passport-active"><div class="placeholder"><span class="spinner"></span> Loading passport state…</div></div>
+
+    <div class="method-grid">
+      <div class="method-col">
+        <div class="section-label">Issue a signed passport</div>
+        <form id="passport-form" class="group form-card" autocomplete="off">
+          <div class="form-grid">
+            <div class="field"><label for="pp-subject">Subject (agent)</label><input id="pp-subject" type="text" value="claude-code" /></div>
+            <div class="field"><label for="pp-ttl">TTL (minutes)</label><input id="pp-ttl" type="number" min="1" max="43200" value="120" /></div>
+            <div class="field wide"><label for="pp-packages">Package patterns (comma-separated)</label><input id="pp-packages" type="text" value="pypi:*,npm:*" /></div>
+            <div class="field"><label for="pp-depth">Max dependency depth</label><input id="pp-depth" type="number" min="0" max="8" value="2" /></div>
+            <div class="field"><label for="pp-nodes">Max dependency nodes</label><input id="pp-nodes" type="number" min="1" max="100" value="25" /></div>
+          </div>
+          <div class="checks">
+            <label class="check"><input type="checkbox" id="pp-eco-pypi" checked /> pypi</label>
+            <label class="check"><input type="checkbox" id="pp-eco-npm" checked /> npm</label>
+            <label class="check"><input type="checkbox" id="pp-use" checked /> make active</label>
+            <label class="check"><input type="checkbox" id="pp-delegable" /> delegable</label>
+            <label class="check"><input type="checkbox" id="pp-scripts" /> allow lifecycle install scripts</label>
+            <label class="check"><input type="checkbox" id="pp-hooks" /> allow build hooks</label>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary btn-sm" type="submit">Issue signed passport</button>
+            <span class="form-status" id="passport-form-status"></span>
+          </div>
+        </form>
+
+        <div class="section-label">Issue a one-time approval</div>
+        <div class="group form-card">
+          <p class="panel-sub" style="margin:0 0 12px">Only for a package policy rated WARN/BLOCK after human review — never for ALLOW packages, and never for inalienable findings (e.g. credential exfiltration or prompt injection). Bound to exact name, version and artifact SHA-256.</p>
+          <form id="approval-form" autocomplete="off">
+            <div class="form-grid">
+              <div class="field"><label for="ap-eco">Ecosystem</label><select id="ap-eco"><option value="pypi">pypi</option><option value="npm">npm</option></select></div>
+              <div class="field"><label for="ap-name">Package name</label><input id="ap-name" type="text" placeholder="legacy-chart-widget" /></div>
+              <div class="field"><label for="ap-version">Exact version (optional)</label><input id="ap-version" type="text" placeholder="2.1.0" /></div>
+              <div class="field"><label for="ap-ttl">TTL (minutes)</label><input id="ap-ttl" type="number" min="1" max="1440" value="10" /></div>
+              <div class="field wide"><label for="ap-reason">Human review reason</label><input id="ap-reason" type="text" placeholder="Reviewed source and behaviour; approved for this exact artifact" /></div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-secondary btn-sm" type="submit">Issue one-time approval</button>
+              <button class="btn btn-secondary btn-sm" id="approvals-verify" type="button">Verify signatures</button>
+              <span class="form-status" id="approval-form-status"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="method-col">
+        <div class="section-label">Signed passports</div>
+        <div id="passport-list-status" class="notice" hidden></div>
+        <div class="group" id="passport-list"><div class="row"><div class="row-sub">Loading passports…</div></div></div>
+
+        <div class="section-label">Approval tickets</div>
+        <div id="approval-list-status" class="notice" hidden></div>
+        <div class="group" id="approvals-list"><div class="row"><div class="row-sub">Loading approvals…</div></div></div>
+      </div>
     </div>
   </section>
 
@@ -855,25 +1133,69 @@
     </div>
   </section>
 
-  <!-- ============ AUDIT ============ -->
-  <section class="panel" id="tab-audit" role="tabpanel">
+  <!-- ============ PROVE ============ -->
+  <section class="panel" id="tab-prove" role="tabpanel">
     <div class="panel-head">
       <div>
-        <h2 class="panel-title">Receipts</h2>
-        <p class="panel-sub">Every verdict is stored locally with its evidence, dependency tree and SHA-256 hash. Tap a row to inspect it.</p>
+        <h2 class="panel-title">Prove it — offline, repeatable, falsifiable</h2>
+        <p class="panel-sub">Eight checks run locally with network disabled: vendored Custodian self-test and benchmark, repeat-scan determinism, signed passports + attenuation, one-time approvals, static artifact inspection, real enforcement, and ledger tamper/repair. No LLM, no package code executed.</p>
       </div>
+      <button class="btn btn-secondary btn-sm" id="prove-run" type="button">Run proof again</button>
+    </div>
+    <div id="proof-body"><div class="placeholder"><span class="spinner"></span> Running offline proof…</div></div>
+
+    <div class="sec-label-row">
+      <div class="section-label">Our held-out real-world eval — labelled separately</div>
+      <span class="badge">not paper results</span>
+    </div>
+    <div id="realworld-body"><div class="placeholder"><span class="spinner"></span> Loading real-world eval…</div></div>
+
+    <div class="sec-label-row">
+      <div class="section-label">Hash-chained ledger + audit receipts</div>
       <button class="btn btn-secondary btn-sm" id="audit-refresh" type="button">Refresh</button>
     </div>
-    <div class="stats four" id="audit-stats"></div>
-    <div class="section-label">Recent decisions</div>
+    <div class="group ledger-status" id="ledger-status">
+      <div style="min-width:0; flex:1">
+        <div class="row-title" id="ledger-title">Ledger status</div>
+        <div class="row-sub" id="ledger-sub">Loading chain verification…</div>
+        <div class="chain-line" id="ledger-head" style="margin-top:8px"></div>
+      </div>
+      <div class="ledger-actions">
+        <button class="btn btn-secondary btn-sm" id="ledger-verify" type="button">Verify chain</button>
+        <button class="btn btn-danger btn-sm" id="ledger-tamper" type="button">Tamper entry</button>
+        <button class="btn btn-secondary btn-sm" id="ledger-repair" type="button">Repair from backup</button>
+      </div>
+    </div>
+    <div id="ledger-action" class="notice" hidden></div>
+
+    <div class="stats four" id="audit-stats" style="margin-top:10px"></div>
     <div class="table-card">
       <div class="table-scroll">
-        <table>
+        <table class="ledger-table">
           <thead><tr><th>Time (UTC)</th><th>Package</th><th>Verdict</th><th>Score</th><th>Latency</th><th>Receipt</th><th>SHA-256</th></tr></thead>
           <tbody id="audit-body"><tr><td colspan="7" class="muted" style="padding:18px">Loading receipts…</td></tr></tbody>
         </table>
       </div>
     </div>
+
+    <div class="section-label">Why this is not a generic LLM wrapper or an AI metadata scanner</div>
+    <div class="table-card" style="margin-top:0">
+      <div class="table-scroll">
+        <table class="cmp-table" style="min-width:760px">
+          <thead><tr><th>Property</th><th>Generic LLM install wrapper</th><th>Metadata / advisory scanner</th><th>InstallGate</th></tr></thead>
+          <tbody>
+            <tr><td>Decision path</td><td>Prompted LLM decides; temperature, context and prompt injection can change the verdict.</td><td>Heuristics or classifier over metadata; may call an LLM for summaries.</td><td class="us"><b>Deterministic policy v1.0</b> plus vendored Custodian engine modules. <b>Zero LLM calls</b> in the decision path; same input yields the same digest.</td></tr>
+            <tr><td>What it inspects</td><td>Whatever README/metadata the prompt includes.</td><td>Registry metadata and advisories; archive bytes usually untouched.</td><td class="us"><b>Registry + OSV tree + actual npm tgz / PyPI wheel or sdist bytes</b> statically (no extraction execution). SHA-256 verified against the registry digest; file:line findings for scripts, obfuscation, credential access, exfil, reverse shells.</td></tr>
+            <tr><td>Authority &amp; scope</td><td>None — advice only.</td><td>None — dashboard alert.</td><td class="us"><b>ECDSA P-256 signed Install Passport</b> scoped to ecosystems, package patterns, max depth/nodes, script/build-hook policy, TTL. Attenuation is monotonic; revocation propagates to children.</td></tr>
+            <tr><td>Enforcement point</td><td>Often asks the model to “be careful”; may not block.</td><td>Usually advisory or CI-only.</td><td class="us"><b>PATH shims</b> (pip/pip3/uv/npm/npx/yarn/pnpm &amp; Python wrappers), <b>Claude Code PreToolUse hook</b>, <b>MCP server</b>, CLI exit codes. Parses chained/wrapped/obfuscated commands and fails closed on unknown installers. Block happens before the binary runs.</td></tr>
+            <tr><td>Exceptions</td><td>Ask the LLM again.</td><td>Allowlist/ignore file.</td><td class="us"><b>One-time signed approval</b> bound to exact name + version + artifact SHA-256, consumed once. Inalienable findings (credential exfil, prompt injection, malicious advisory, etc.) cannot be approved.</td></tr>
+            <tr><td>Audit</td><td>Prompt logs, if any.</td><td>Scan database.</td><td class="us"><b>SHA-256 receipts + hash-chained ledger</b> with receipt bindings, tamper detection and backup repair. Every verdict, score arithmetic, artifact hash and judge can be recomputed offline.</td></tr>
+            <tr><td>Evidence</td><td>“Trust the model.”</td><td>“Trust our benchmark.”</td><td class="us"><b>Offline 8-check <code>installgate prove</code></b> + held-out real-world eval reported separately from the 16-fixture demo eval, Custodian’s fixed corpus, and arXiv:2612.23238.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="realworld-note">Comparison is about mechanism, not a strawman: any guard that puts an LLM in the decision path inherits nondeterminism and prompt-injection risk at the exact boundary where an agent is executing untrusted package instructions. Metadata-only scanners cannot see a credential-stealing postinstall script or an obfuscated hex loader.</p>
   </section>
 
   <!-- ============ METHOD ============ -->
@@ -890,7 +1212,7 @@
 
 <footer>
   <div class="foot-in">
-    <div>InstallGate · built for Hackfinity27 · Dec 2026</div>
+    <div>InstallGate · built for Hackfinity27 · Dec 2026 · Custodian engine modules vendored under MIT (<a href="https://github.com/g1gowda123/custodian" target="_blank" rel="noopener">Custodian</a>)</div>
     <div>Research: <a href="https://arxiv.org/abs/2612.23238" target="_blank" rel="noopener">arXiv:2612.23238</a> and five related papers</div>
   </div>
 </footer>
@@ -900,8 +1222,58 @@
   "use strict";
   const $ = (id) => document.getElementById(id);
   const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const state = { eco: "pypi", tab: "scanner", demoMode: "on", demoRunId: 0, lastReceipt: null, demoDone: false, evalLoaded: false, chips: [] };
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+  const state = {
+    eco: "pypi", tab: "scanner", demoMode: "on", demoRunId: 0, lastReceipt: null, demoDone: false,
+    evalLoaded: false, chips: [], lastEnforce: null, lastLedger: null
+  };
+  let sigUid = 0;
+
+  // ---------------- API helpers ----------------
+  async function apiCall(url, options){
+    const res = await fetch(url, options);
+    let data = null;
+    try { data = await res.json(); } catch(e) { data = null; }
+    if(!res.ok){
+      const detail = data && data.detail;
+      let msg = "HTTP " + res.status;
+      if(typeof detail === "string") msg = detail;
+      else if(detail && typeof detail === "object") msg = detail.message || JSON.stringify(detail);
+      const err = new Error(msg);
+      err.detail = detail;
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  }
+  function postJSON(url, body){
+    return apiCall(url, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(body || {})
+    });
+  }
+  function errorDetail(err){
+    const d = err && err.detail;
+    if(d && typeof d === "object"){
+      const codes = Array.isArray(d.inalienable_codes) && d.inalienable_codes.length
+        ? " · Inalienable codes: " + d.inalienable_codes.join(", ")
+        : "";
+      return (d.message || (err && err.message) || "Request failed") + codes;
+    }
+    return (err && err.message) || String(err);
+  }
+  function showInlineMessage(id, cls, html){
+    const el = $(id);
+    if(!el) return;
+    el.className = "notice " + (cls || "");
+    el.innerHTML = html;
+    el.hidden = false;
+  }
+  function hideInlineMessage(id){
+    const el = $(id);
+    if(el){ el.hidden = true; el.innerHTML = ""; }
+  }
 
   // ---------------- theme ----------------
   const themeBtn = $("theme-toggle");
@@ -924,7 +1296,8 @@
 
   // ---------------- tabs ----------------
   const tabBtns = Array.from(document.querySelectorAll(".tab"));
-  function switchTab(name){
+  function switchTab(name, opts){
+    opts = opts || {};
     state.tab = name;
     tabBtns.forEach(b => {
       const on = b.dataset.tab === name;
@@ -932,11 +1305,29 @@
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
     document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + name));
-    if(name === "audit") loadAudit();
-    if(name === "eval") loadEval();
     if(name === "demo" && !state.demoDone) runDemo(state.demoMode);
+    if(name === "enforce") loadActivePassport();
+    if(name === "access") loadAccess();
+    if(name === "prove"){ loadProof(!!opts.refresh); loadRealworld(); loadAudit(); }
+    if(name === "eval") loadEval();
   }
   tabBtns.forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+  if($("hero-prove")) $("hero-prove").addEventListener("click", () => switchTab("prove", {refresh: true}));
+  if($("hero-enforce")) $("hero-enforce").addEventListener("click", () => {
+    switchTab("enforce");
+    const inp = $("enforce-input");
+    if(inp) inp.focus();
+  });
+
+  // global click-to-expand for every risk signal (scanner, enforce, receipts)
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".sig-btn");
+    if(!b) return;
+    const wrap = b.closest(".sig");
+    if(!wrap) return;
+    const open = wrap.classList.toggle("open");
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+  });
 
   // ---------------- scanner ----------------
   function setEco(eco){
@@ -971,8 +1362,7 @@
 
   async function loadFixtures(){
     try {
-      const res = await fetch("/api/fixtures");
-      const data = await res.json();
+      const data = await apiCall("/api/fixtures");
       state.chips = data.chips || [];
       renderChips();
     } catch(e) {
@@ -1005,17 +1395,12 @@
     try {
       const payload = {ecosystem: eco, name: name};
       if(version) payload.version = version;
-      const res = await fetch("/api/scan", {
-        method: "POST", headers: {"Content-Type": "application/json"},
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      if(!res.ok) throw new Error(data.detail || ("HTTP " + res.status));
+      const data = await postJSON("/api/scan", payload);
       state.lastReceipt = data;
       resultEl.innerHTML = renderReceipt(data);
       bindReceiptActions();
     } catch(err) {
-      resultEl.innerHTML = '<div class="error-box"><b>Scan failed:</b> ' + esc(err.message || String(err)) + '</div>';
+      resultEl.innerHTML = '<div class="error-box"><b>Scan failed:</b> ' + esc(errorDetail(err)) + '</div>';
     } finally {
       $("scan-btn").disabled = false;
     }
@@ -1024,12 +1409,6 @@
   function bindReceiptActions(){
     const btn = $("copy-receipt");
     if(btn) btn.addEventListener("click", () => copyText(JSON.stringify(state.lastReceipt, null, 2), btn));
-    document.querySelectorAll("#scan-result .sig-btn").forEach(b => b.addEventListener("click", () => {
-      const wrap = b.closest(".sig");
-      if(!wrap) return;
-      const open = wrap.classList.toggle("open");
-      b.setAttribute("aria-expanded", open ? "true" : "false");
-    }));
   }
 
   function copyText(text, btn){
@@ -1094,7 +1473,25 @@
     YOUNG_PACKAGE: "The package was first published less than 180 days ago and has low adoption — still too new to trust by default.",
     WEAK_METADATA: "Low-adoption package with no license and/or no source repository or homepage. Without provenance there is little to attribute or audit.",
     REGISTRY_UNREACHABLE: "The registry lookup failed. Policy v1.0 fails closed to WARN so an unverified package is never silently allowed.",
-    ADVISORY_UNVERIFIED: "The OSV check failed or was disabled, so vulnerability status is unknown. Fail-closed adds a WARN instead of assuming safety."
+    ADVISORY_UNVERIFIED: "The OSV check failed or was disabled, so vulnerability status is unknown. Fail-closed adds a WARN instead of assuming safety.",
+    ARTIFACT_LIFECYCLE_SCRIPT: "Archive contains a lifecycle hook (npm preinstall/install/postinstall or Python setup hook) with high-risk shell findings. Lifecycle scripts run automatically at install time with the user's privileges.",
+    ARTIFACT_INSTALL_CMD_HOOK: "Python packaging runs a shell/process command during install (setup.py cmdclass, custom install command or .pth exec). Inspecting it statically avoids running it.",
+    ARTIFACT_BUILD_HOOK: "Archive triggers a build/install hook that policy may forbid via a signed passport's script or build-hook scope.",
+    ARTIFACT_CREDENTIAL_ACCESS: "Archive code reads credential or secret-bearing files/paths (e.g. ~/.ssh, ~/.npmrc, browser profile data, /proc/self/environ). This is a classic stealer stage.",
+    ARTIFACT_EXFILTRATION: "Archive code reads local data or environment secrets and sends them out via network or process channels. Evidence includes the exact file and line.",
+    ARTIFACT_EXFIL_ENDPOINT: "Archive code references a known exfiltration endpoint, webhook or paste/collector URL alongside data access.",
+    ARTIFACT_SECRET_EXFIL: "Environment or credential dump combined with network exfiltration or an outbound endpoint.",
+    ARTIFACT_SUBPROCESS_EXFIL: "Archive spawns a subprocess (e.g. curl/wget) to send local data out.",
+    ARTIFACT_BEACON_EXFIL: "Archive code combines data collection/credential access with a beacon-style outbound call.",
+    ARTIFACT_DYNAMIC_EXEC: "Archive evaluates dynamic code at runtime (eval, exec, Function constructor, pickle load). Static inspection marks the eval site.",
+    ARTIFACT_OBFUSCATED_CODE: "Highly obfuscated or encoded code payload (hex table, long decoder loop, base64/rot chain) — used to hide what an install hook actually does.",
+    ARTIFACT_OBFUSCATED_EXEC: "Obfuscated/encoded payload is decoded and passed to an executor (eval/exec/Function) in the same file window.",
+    ARTIFACT_REMOTE_CODE_EXEC: "Archive downloads remote content and executes it (or pipes it to a shell) without integrity verification.",
+    ARTIFACT_DOWNLOAD_EXEC: "Archive fetches a remote payload and executes it in the same code window.",
+    ARTIFACT_SHELL_NETWORK: "Archive combines shell command execution with outbound network tooling.",
+    ARTIFACT_REVERSE_SHELL: "Archive constructs a reverse shell (socket + shell or named pipe) to hand control of the install host to a remote party.",
+    ARTIFACT_STEALER_DEPENDENCIES: "Archive pulls in a dependency set associated with infostealers alongside suspicious code.",
+    ARTIFACT_PTH_EXEC: "A Python .pth file contains executable code — .pth files execute automatically on interpreter startup."
   };
 
   function policyEffect(sig){
@@ -1105,44 +1502,23 @@
     return "Informational signal — does not add to the risk score.";
   }
 
-  function renderReceipt(r){
-    const v = r.verdict || "ALLOW";
-    const root = r.root || {};
-    const sigs = (r.signals || []).slice().sort((a, b) => (b.points || 0) - (a.points || 0));
+  function renderSignalList(rawSigs){
+    const sigs = (rawSigs || []).slice().sort((a, b) => (b.points || 0) - (a.points || 0));
     const risky = sigs.filter(s => (s.points || 0) > 0);
-
-    let html = '<div class="verdict v-' + esc(v) + '">';
-    html += '<div class="verdict-summary">';
-    html += '<div class="verdict-head"><div class="verdict-info">' +
-      '<div class="pkg-name">' + esc(root.name || "") + '</div>' +
-      '<div class="pkg-sub">' + esc(root.ecosystem || "") + (root.version ? " · v" + esc(root.version) : "") + '</div>' +
-      '<span class="verdict-word">' + esc(v) + '</span>' +
-      '</div>' + ringHtml(r.score) + '</div>';
-    html += '<p class="verdict-sub">' + esc(verdictSub(v)) + '</p>';
-    html += '<div class="meta-line">' + metaParts(r) + '</div>';
-
-    if(r.suggested_names && r.suggested_names.length){
-      html += '<div class="suggest"><b>Did you mean</b> ' + r.suggested_names.map(n => '<code>' + esc(n) + '</code>').join(" ") + ' — that name does not exist on the registry.</div>';
-    }
-    html += '</div>'; // /verdict-summary
-
-    html += '<div class="verdict-detail">';
-
-    // signals
-    html += '<div class="section-label">' + (risky.length ? risky.length + ' risk signal' + (risky.length === 1 ? '' : 's') : 'Signals') +
+    let html = '<div class="section-label">' + (risky.length ? risky.length + ' risk signal' + (risky.length === 1 ? '' : 's') : 'Signals') +
       (sigs.length ? ' <span class="sig-hint">— click a signal for details</span>' : '') + '</div>';
     html += '<div class="group">';
     if(!sigs.length){
       html += '<div class="sig"><span class="sig-dot" style="background:var(--ok)"></span><div class="sig-main">' +
         '<div class="sig-title">Clean</div>' +
-        '<div class="sig-ev">No typosquat pattern, no suspicious install scripts, no weak metadata and no known advisories across the scanned tree.</div>' +
+        '<div class="sig-ev">No typosquat pattern, no suspicious install scripts or archive findings, no weak metadata and no known advisories across the scanned tree.</div>' +
         '</div></div>';
     } else {
-      sigs.forEach((s, i) => {
+      sigs.forEach(s => {
         const sev = String(s.severity || "info").toLowerCase();
-        const bodyId = "sig-body-" + i;
+        const bodyId = "sig-body-" + (++sigUid);
         const rule = SIG_RULES[s.code] || "";
-        html += '<div class="sig sig-x sev-' + esc(sev) + '" data-sig="' + i + '">' +
+        html += '<div class="sig sig-x sev-' + esc(sev) + '" data-sig="' + esc(s.code) + '">' +
           '<button type="button" class="sig-btn" aria-expanded="false" aria-controls="' + bodyId + '">' +
             '<span class="sig-dot"></span>' +
             '<span class="sig-main">' +
@@ -1166,8 +1542,123 @@
       });
     }
     html += '</div>';
+    return html;
+  }
 
-    // dependency tree
+  function renderArithmetic(arith, receipt){
+    if(!arith) return "";
+    const lines = (arith.lines || []).filter(l => Number(l.points) > 0);
+    const raw = arith.raw_sum != null ? Number(arith.raw_sum) : Number((receipt && receipt.score) || 0);
+    const score = arith.score != null ? Number(arith.score) : raw;
+    const warnT = arith.warn_threshold != null ? Number(arith.warn_threshold) : 25;
+    const blockT = arith.block_threshold != null ? Number(arith.block_threshold) : 60;
+    const ver = arith.verdict || (receipt && receipt.verdict) || "";
+    const pv = (receipt && receipt.policy_version) || "1.0";
+    let html = '<div class="arith" style="margin-top:12px">';
+    html += '<div class="section-label" style="margin:0 0 8px">Deterministic score arithmetic</div>';
+    html += '<div class="arith-formula">';
+    if(lines.length){
+      lines.forEach((ln, i) => {
+        html += (i ? '<span class="arith-op">+</span>' : '') +
+          '<span class="arith-term" title="' + esc(ln.title || "") + '">' + esc(ln.code) + ' <b>+' + esc(ln.points) + '</b></span>';
+      });
+      html += '<span class="arith-op">=</span>';
+    } else {
+      html += '<span class="arith-term">no positive signals</span><span class="arith-op">=</span>';
+    }
+    html += '<span class="arith-term arith-total">raw ' + esc(raw) + ' → score ' + esc(score) + '/100</span>';
+    html += '</div>';
+    let rule;
+    if(arith.has_critical) rule = 'A <b>critical</b> signal is present ⇒ Policy v' + esc(pv) + ' blocks regardless of the total score.';
+    else if(score >= blockT) rule = esc(score) + ' ≥ <b>' + esc(blockT) + '</b> ⇒ <b>BLOCK</b>.';
+    else if(score >= warnT) rule = esc(warnT) + ' ≤ ' + esc(score) + ' &lt; ' + esc(blockT) + ' ⇒ <b>WARN</b>.';
+    else rule = esc(score) + ' &lt; <b>' + esc(warnT) + '</b> ⇒ <b>ALLOW</b>.';
+    html += '<div class="arith-rule">' + rule + ' Thresholds: WARN ≥ ' + esc(warnT) + ', BLOCK ≥ ' + esc(blockT) + ' or any critical. Policy verdict: <b>' + esc(ver) + '</b>.</div>';
+    html += '</div>';
+    return html;
+  }
+
+  function renderArtifactCard(artifact){
+    if(!artifact) return "";
+    const findings = artifact.findings || [];
+    const available = !!artifact.available;
+    const sha = String(artifact.sha256 || "");
+    const hasAnything = available || sha || findings.length || artifact.error || artifact.filename;
+    if(!hasAnything) return "";
+    const count = artifact.findings_count != null ? Number(artifact.findings_count) : findings.length;
+    const inspected = artifact.inspected_files_count != null
+      ? Number(artifact.inspected_files_count)
+      : ((artifact.inspected_files || []).length);
+    const scriptKeys = Object.keys(artifact.install_scripts || {});
+    const meta = [];
+    if(artifact.filename) meta.push(esc(artifact.filename));
+    if(artifact.source) meta.push('source <b>' + esc(artifact.source) + '</b>');
+    if(artifact.integrity_verified === true) meta.push('<span style="color:var(--ok-text)">digest verified</span>');
+    else if(artifact.integrity_verified === false) meta.push('<span style="color:var(--err-text)">digest mismatch</span>');
+    if(artifact.size) meta.push(esc(artifact.size) + ' bytes');
+    if(inspected) meta.push(esc(inspected) + ' file' + (inspected === 1 ? '' : 's') + ' inspected statically');
+    if(scriptKeys.length) meta.push('lifecycle hooks: <b>' + esc(scriptKeys.join(', ')) + '</b>');
+    if(available) meta.push('<b>' + esc(count) + '</b> finding' + (count === 1 ? '' : 's'));
+    let html = '<div class="section-label" style="margin:14px 4px 8px">Artifact bytes — static inspection, never executed</div>';
+    html += '<div class="artifact-card">';
+    html += '<div class="artifact-head">';
+    html += '<div class="artifact-sha"><b>Artifact SHA-256</b><br>' + (sha ? esc(sha) : '<span class="muted">not available</span>') + '</div>';
+    if(meta.length) html += '<div class="artifact-meta">' + meta.join(' · ') + '</div>';
+    if(artifact.error) html += '<div class="artifact-meta" style="color:var(--err-text)">' + esc(artifact.error) + '</div>';
+    if(!available && !artifact.error) html += '<div class="artifact-meta">Artifact bytes were not available; this verdict used metadata/advisories only.</div>';
+    html += '</div>';
+    if(available && !findings.length){
+      html += '<div class="finding"><div class="finding-head"><span style="color:var(--ok-text)">No static findings in the inspected archive bytes.</span></div></div>';
+    }
+    findings.forEach(f => {
+      const sev = String(f.severity || '').toLowerCase();
+      const loc = (f.file || '') + (f.line ? ':' + f.line : '');
+      const pts = f.points != null ? ' · +' + esc(f.points) + ' · ' + esc(sev) : '';
+      html += '<div class="finding">' +
+        '<div class="finding-head"><span class="finding-code">' + esc(f.code) + '</span><span>' + esc(f.title || '') + '</span>' + pts + '</div>' +
+        (loc ? '<div class="finding-loc">' + esc(loc) + '</div>' : '') +
+        (f.snippet ? '<div class="finding-snip">' + esc(f.snippet) + '</div>' : '') +
+      '</div>';
+    });
+    html += '</div>';
+    return html;
+  }
+
+  function renderChain(ledger){
+    if(!ledger) return "";
+    return '<div class="chain-line"><b>Hash-chain ledger</b> · entry <b>#' + esc(ledger.seq) + '</b> · decision <b>' + esc(ledger.decision) + '</b>' +
+      ' · hash <code>' + esc(ledger.hash) + '</code><br>prev <code>' + esc(ledger.prev_hash || ledger.prevHash || '') + '</code>' +
+      (ledger.action_id ? ' · action <code>' + esc(ledger.action_id) + '</code>' : '') + '</div>';
+  }
+
+  function renderReceipt(r){
+    const v = r.verdict || "ALLOW";
+    const root = r.root || {};
+    const art = r.artifact || {};
+    const shaShort = art.sha256 ? String(art.sha256).slice(0, 16) + "…" : "not inspected";
+    const ledShort = r.ledger ? "#" + r.ledger.seq + " · " + String(r.ledger.hash || "").slice(0, 12) + "…" : "not linked";
+
+    let html = '<div class="verdict v-' + esc(v) + '">';
+    html += '<div class="verdict-summary">';
+    html += '<div class="verdict-head"><div class="verdict-info">' +
+      '<div class="pkg-name">' + esc(root.name || "") + '</div>' +
+      '<div class="pkg-sub">' + esc(root.ecosystem || "") + (root.version ? " · v" + esc(root.version) : "") + '</div>' +
+      '<span class="verdict-word">' + esc(v) + '</span>' +
+      '</div>' + ringHtml(r.score) + '</div>';
+    html += '<p class="verdict-sub">' + esc(verdictSub(v)) + '</p>';
+    html += '<div class="meta-line">' + metaParts(r) + '</div>';
+    html += '<div class="verdict-policy">Decision path: <b>deterministic policy v' + esc(r.policy_version || '1.0') + '</b> · LLM in loop: <b>no</b> · artifact <b>' + esc(shaShort) + '</b> · ledger <b>' + esc(ledShort) + '</b></div>';
+    if(r.suggested_names && r.suggested_names.length){
+      html += '<div class="suggest"><b>Did you mean</b> ' + r.suggested_names.map(n => '<code>' + esc(n) + '</code>').join(" ") + ' — that name does not exist on the registry.</div>';
+    }
+    html += '</div>'; // /verdict-summary
+
+    html += '<div class="verdict-detail">';
+    html += renderSignalList(r.signals || []);
+    html += renderArtifactCard(art);
+    html += renderArithmetic(r.arithmetic, r);
+    html += renderChain(r.ledger);
+
     const tree = r.tree || [];
     if(tree.length){
       html += '<div class="section-label">Dependency tree · ' + tree.length + ' node' + (tree.length === 1 ? '' : 's') + ' (capped)</div>';
@@ -1175,6 +1666,7 @@
       tree.forEach(n => {
         const depth = Math.min(Math.max(Number(n.depth) || 0, 0), 6);
         const vulns = n.vulns || [];
+        const clicks = n.install_scripts && Object.keys(n.install_scripts).length ? ' · scripts: ' + Object.keys(n.install_scripts).join(', ') : '';
         html += '<div class="node" style="--indent:' + (depth * 16) + 'px">' +
           '<div class="node-row">' +
             '<span class="dot ' + esc(n.status || "resolved") + '"></span>' +
@@ -1183,6 +1675,7 @@
             (vulns.length ? '<span class="node-badge vuln">' + vulns.length + ' advisor' + (vulns.length === 1 ? 'y' : 'ies') + '</span>' : '') +
             (n.parent ? '<span class="node-parent">via ' + esc(n.parent) + '</span>' : '') +
           '</div>';
+        if(clicks) html += '<div class="node-parent" style="margin-left:15px; margin-top:4px">' + esc(clicks) + '</div>';
         if(vulns.length){
           html += '<ul class="node-vulns">' + vulns.map(vu => '<li><b>' + esc(vu.id) + '</b> · ' + esc(vu.severity) + (vu.summary ? ' — ' + esc(vu.summary) : '') + '</li>').join("") + '</ul>';
         }
@@ -1191,7 +1684,6 @@
       html += '</div>';
     }
 
-    // raw JSON
     html += '<details class="raw"><summary>View receipt JSON</summary><pre>' + esc(JSON.stringify(r, null, 2)) + '</pre></details>';
     html += '<div class="receipt-bar">' +
       '<span class="receipt-hash">' + esc(r.id) + ' · sha256 ' + esc(String(r.receipt_sha256 || "").slice(0, 32)) + '…</span>' +
@@ -1201,6 +1693,521 @@
     html += '</div>'; // /verdict
     return html;
   }
+
+  // ---------------- enforce ----------------
+  const ENFORCE_EXAMPLES = [
+    "pip install requests",
+    "pip install reqeusts",
+    "npm install analytics-sdk-pro",
+    "npm install legacy-chart-widget",
+    "npm install shopfront-ui"
+  ];
+  function renderEnforceExamples(){
+    const el = $("enforce-chips");
+    if(!el) return;
+    el.innerHTML = ENFORCE_EXAMPLES.map(cmd =>
+      '<button type="button" class="chip" data-cmd="' + esc(cmd) + '">' + esc(cmd) + '</button>'
+    ).join("");
+    el.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+      $("enforce-input").value = b.dataset.cmd;
+      doEnforce();
+    }));
+  }
+  function setEnforcePassportUI(active, verification){
+    const v = verification || {};
+    const valid = !!(active && v.valid === true);
+    const pill = $("enforce-passport-pill");
+    if(pill){
+      pill.textContent = active ? ("active passport " + active + (valid ? " · valid" : " · invalid")) : "active passport: none";
+      pill.className = "badge " + (active ? (valid ? "v-ALLOW" : "v-BLOCK") : "v-WARN");
+    }
+    const label = $("enforce-passport");
+    if(label) label.textContent = active ? (active + (valid ? " · signature valid" : " · INVALID: " + (v.reason || "failed verification"))) : "none · fails closed";
+  }
+  async function loadActivePassport(){
+    try {
+      const data = await apiCall("/api/passports/active");
+      setEnforcePassportUI(data.active, data.verification);
+    } catch(err) {
+      setEnforcePassportUI(null, null);
+    }
+  }
+  if($("enforce-open-access")) $("enforce-open-access").addEventListener("click", () => switchTab("access"));
+  $("enforce-btn").addEventListener("click", () => doEnforce());
+  $("enforce-input").addEventListener("keydown", (e) => { if(e.key === "Enter"){ e.preventDefault(); doEnforce(); } });
+
+  function decisionLabel(d){
+    return {
+      ALLOW: "ALLOW", WARN: "WARN", BLOCK: "BLOCK", DENY: "DENY",
+      ALLOW_ONCE: "ALLOW ONCE", ALLOW_ONCE_READY: "ALLOW ONCE (ready)",
+      APPROVAL_REQUIRED: "APPROVAL REQUIRED", PASS_THROUGH: "PASS THROUGH"
+    }[d] || String(d || "");
+  }
+
+  async function doEnforce(){
+    const cmd = $("enforce-input").value.trim();
+    if(!cmd){ $("enforce-input").focus(); return; }
+    const out = $("enforce-result");
+    out.innerHTML = '<div class="placeholder"><span class="spinner"></span> Enforcing <code>' + esc(cmd) + '</code>…</div>';
+    $("enforce-btn").disabled = true;
+    try {
+      const data = await postJSON("/api/enforce", {command: cmd, agent: "web-ui"});
+      state.lastEnforce = data;
+      out.innerHTML = renderEnforceResult(data);
+    } catch(err) {
+      out.innerHTML = '<div class="error-box"><b>Enforcement failed:</b> ' + esc(errorDetail(err)) + '</div>';
+    } finally {
+      $("enforce-btn").disabled = false;
+    }
+  }
+
+  function renderInlineApproval(pkg){
+    const a = pkg.approval || {};
+    const inal = a.inalienable_codes || [];
+    if(inal.length){
+      return '<div class="notice bad"><b>Inalienable finding' + (inal.length === 1 ? '' : 's') + ':</b> <code>' + esc(inal.join('</code>, <code>')) + '</code>. A one-time approval cannot override this; policy blocks it regardless of owner review.</div>';
+    }
+    const ver = pkg.version || "";
+    const sha = (pkg.artifact && pkg.artifact.sha256) || "";
+    return '<div class="inline-att" data-inline-approval="1">' +
+      '<div class="result-meta">Owner approval is a signed ticket bound to exact <b>' + esc(pkg.ecosystem + ':' + pkg.name + (ver ? '@' + ver : '')) + '</b> and artifact SHA-256 <code>' + esc(sha || 'unavailable') + '</code>. It is consumed once and cannot be reused or widened.</div>' +
+      '<div class="form-grid" style="margin-top:8px"><div class="field wide"><label>Human review reason</label><input class="ap-inline-reason" type="text" value="Owner reviewed source and behaviour; approved for this exact artifact" /></div></div>' +
+      '<div class="action-row">' +
+        '<button class="btn btn-primary btn-xs" type="button" data-action="inline-approve" data-eco="' + esc(pkg.ecosystem) + '" data-name="' + esc(pkg.name) + '" data-version="' + esc(ver) + '">Issue one-time approval</button>' +
+        (a.reason ? '<span class="result-meta">' + esc(a.reason) + '</span>' : '') +
+      '</div>' +
+      '<div class="notice" data-role="inline-status" hidden></div>' +
+    '</div>';
+  }
+
+  function renderEnforcePackage(pkg, r){
+    const art = pkg.artifact || {};
+    const pp = pkg.passport || {};
+    const ap = pkg.approval || {};
+    const ledger = pkg.ledger || ((r.receipts || []).find(x => x.id === pkg.receipt_id) || {}).ledger;
+    let html = '<div class="enforce-pkg">';
+    html += '<div class="pkg-decision">' +
+      '<span class="pkg-name">' + esc(pkg.package) + '</span>' +
+      '<span class="decision-badge d-' + esc(pkg.decision) + '">' + esc(decisionLabel(pkg.decision)) + '</span>' +
+      '<span class="result-meta">policy <b>' + esc(pkg.policy_verdict) + '</b> · score <b>' + esc(pkg.policy_score) + '/100</b></span>' +
+      '</div>';
+    html += '<div class="result-meta">tree depth <b>' + esc(pkg.depth) + '</b> · nodes <b>' + esc(pkg.nodes) + '</b> · lifecycle scripts <b>' + (pkg.has_install_scripts ? 'yes' : 'no') + '</b> · build hooks <b>' + (pkg.has_build_hooks ? 'yes' : 'no') + '</b>' +
+      (pp.passport_id ? ' · passport <code>' + esc(pp.passport_id) + '</code> ' + (pp.allowed ? 'in scope' : 'OUT OF SCOPE') : '') + '</div>';
+    const topReasons = (r.reasons || []);
+    const pkgReasons = (pkg.reasons || []).filter((x, i, arr) => arr.indexOf(x) === i && topReasons.indexOf(x) === -1);
+    if(pkgReasons.length){
+      html += '<ul class="reason-list">' + pkgReasons.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+    }
+    if(pkg.decision === 'APPROVAL_REQUIRED'){
+      html += renderInlineApproval(pkg);
+    } else if(pkg.decision === 'ALLOW_ONCE' && ap.ticket_id){
+      html += '<div class="notice ok">One-time approval <code>' + esc(ap.ticket_id) + '</code> consumed for this exact version + artifact SHA-256. Replaying the same command will require a new ticket.</div>';
+    } else if(pkg.decision === 'ALLOW_ONCE_READY' && ap.ticket_id){
+      html += '<div class="notice warn">Dry run: approval <code>' + esc(ap.ticket_id) + '</code> matches and is ready, not consumed.</div>';
+    } else if(pkg.decision === 'DENY' && (ap.inalienable_codes || []).length){
+      html += '<div class="notice bad"><b>Inalienable findings:</b> <code>' + esc((ap.inalienable_codes || []).join('</code>, <code>')) + '</code> — no owner approval can override these.</div>';
+    }
+    if((pp.reasons || []).length && pp.allowed === false){
+      html += '<div class="notice bad"><b>Passport refusal:</b> ' + pp.reasons.map(esc).join(' · ') + '</div>';
+    }
+    html += renderSignalList(pkg.signals || []);
+    html += renderArtifactCard(art);
+    html += renderArithmetic(pkg.arithmetic, {policy_version: (r.deterministic && r.deterministic.policy_version) || "1.0"});
+    html += renderChain(ledger);
+    html += '<div class="result-meta" style="margin-top:8px; word-break:break-all">receipt <code>' + esc(pkg.receipt_id) + '</code> · receipt sha256 <code>' + esc(pkg.receipt_sha256) + '</code> · decision sha256 <code>' + esc(pkg.decision_sha256) + '</code></div>';
+    html += '</div>';
+    return html;
+  }
+
+  function renderEnforceResult(r){
+    const dec = r.decision || "DENY";
+    const pp = r.passport || {};
+    const ev = r.event || {};
+    const det = r.deterministic || {policy_version: "1.0", llm_in_decision_path: false};
+    let html = '<div class="result-card">';
+    html += '<div class="result-head"><div><div class="result-cmd">$ ' + esc(r.command || "") + '</div>' +
+      '<div class="result-meta">agent <b>' + esc(r.agent || "web-ui") + '</b> · decision path <b>deterministic policy v' + esc(det.policy_version || "1.0") + '</b> · LLM in loop <b>' + (det.llm_in_decision_path ? 'yes' : 'no') + '</b> · exit <b>' + esc(r.exit_code) + '</b> · <b>' + esc(r.latency_ms != null ? r.latency_ms : "—") + ' ms</b></div>' +
+      '<div class="result-meta">passport ' + (pp.id ? '<code>' + esc(pp.id) + '</code> · signature <b>' + (pp.valid ? 'valid' : 'invalid') + '</b> · subject <b>' + esc(pp.subject || '—') + '</b>' : '<b>none</b>') +
+      (ev.seq != null ? ' · ledger event <b>#' + esc(ev.seq) + '</b> · hash <code>' + esc(String(ev.hash || '').slice(0, 24)) + '…</code>' : '') + '</div></div>' +
+      '<span class="decision-badge d-' + esc(dec) + '">' + esc(decisionLabel(dec)) + '</span></div>';
+
+    if(dec === 'PASS_THROUGH'){
+      html += '<div class="notice ok">Not an install command — passed through untouched.</div>';
+    } else {
+      const uniqReasons = (r.reasons || []).filter((x, i, arr) => arr.indexOf(x) === i);
+      if(uniqReasons.length){
+        html += '<ul class="reason-list">' + uniqReasons.map(x => '<li class="' + (dec === 'DENY' || dec === 'APPROVAL_REQUIRED' ? 'bad' : '') + '">' + esc(x) + '</li>').join('') + '</ul>';
+      }
+      if(!(r.packages || []).length){
+        const hasPp = !!(pp && pp.id && pp.valid);
+        html += '<div class="action-row">' + (!hasPp ? '<button class="btn btn-primary btn-sm" type="button" data-action="open-access">Issue a signed passport →</button>' : '') + '</div>';
+      }
+      if((r.packages || []).length){
+        html += '<div class="action-row">' + (dec === 'DENY' && !(pp && pp.id && pp.valid) ? '<button class="btn btn-primary btn-sm" type="button" data-action="open-access">Issue a signed passport →</button>' : '') + '</div>';
+        (r.packages || []).forEach(pkg => { html += renderEnforcePackage(pkg, r); });
+      }
+    }
+    if(r.segments && r.segments.length){
+      html += '<details class="raw"><summary>Parsed command segments (' + r.segments.length + ')</summary><pre>' + esc(JSON.stringify(r.segments, null, 2)) + '</pre></details>';
+    }
+    html += '<details class="raw"><summary>View enforce JSON</summary><pre>' + esc(JSON.stringify(r, null, 2)) + '</pre></details>';
+    html += '</div>';
+    return html;
+  }
+
+  // Event delegation for enforce result actions (inline approval / open access / retry).
+  document.addEventListener("click", async (e) => {
+    const btn = e.target.closest("#enforce-result [data-action]");
+    if(!btn) return;
+    const action = btn.dataset.action;
+    if(action === "open-access"){ switchTab("access"); return; }
+    if(action === "enforce-again"){ doEnforce(); return; }
+    if(action === "inline-approve"){
+      const wrap = btn.closest(".inline-att");
+      const statusEl = wrap ? wrap.querySelector('[data-role="inline-status"]') : null;
+      const reasonInput = wrap ? wrap.querySelector(".ap-inline-reason") : null;
+      const body = {
+        ecosystem: btn.dataset.eco,
+        name: btn.dataset.name,
+        version: btn.dataset.version || undefined,
+        reason: (reasonInput && reasonInput.value.trim()) || "Owner reviewed source and behaviour",
+        ttl_minutes: 10
+      };
+      if(!body.version) delete body.version;
+      btn.disabled = true;
+      try {
+        const rec = await postJSON("/api/approvals", body);
+        if(statusEl){
+          statusEl.hidden = false;
+          statusEl.className = "notice ok";
+          statusEl.innerHTML = 'Issued one-time approval <code>' + esc(rec.id) + '</code> bound to <code>' + esc(rec.payload && rec.payload.package) + '</code> + artifact SHA-256 <code>' + esc(rec.payload && rec.payload.artifactSha256) + '</code>.';
+        }
+        btn.disabled = false;
+        btn.textContent = "Approval issued";
+        btn.dataset.action = "none";
+        const again = document.createElement("button");
+        again.type = "button";
+        again.className = "btn btn-primary btn-xs";
+        again.dataset.action = "enforce-again";
+        again.textContent = "Enforce again (consume once)";
+        btn.parentNode.insertBefore(again, btn.nextSibling);
+      } catch(err) {
+        btn.disabled = false;
+        if(statusEl){
+          statusEl.hidden = false;
+          statusEl.className = "notice bad";
+          statusEl.innerHTML = 'Approval rejected: ' + esc(errorDetail(err));
+        }
+      }
+    }
+  });
+
+  // ---------------- access: passports + approvals ----------------
+  async function loadAccess(){
+    await Promise.allSettled([loadPassports(), loadApprovals(false)]);
+  }
+
+  function renderPassportActive(data){
+    const active = data.active;
+    const v = data.verification || {};
+    const list = data.passports || [];
+    const rec = active ? list.find(p => p.id === active) : null;
+    let html = "";
+    if(!active){
+      html = '<div class="artifact-card passport-card"><div class="passport-head"><div class="passport-id">none — enforcement fails closed</div><span class="badge v-BLOCK">no authority</span></div>' +
+        '<div class="passport-scope">Every install command requires a valid signed Install Passport. Issue one below; without it <code>POST /api/enforce</code> returns <code>DENY</code>.</div></div>';
+    } else {
+      const valid = v.valid === true;
+      const scope = v.scope || (rec && rec.scope) || {};
+      const ecos = (scope.ecosystems || []).join(", ") || "—";
+      const pkgs = (scope.packages || []).join(", ") || "—";
+      const depth = scope.max_depth != null ? scope.max_depth : scope.maxDepth;
+      const nodes = scope.max_nodes != null ? scope.max_nodes : scope.maxNodes;
+      const allowScripts = scope.allow_install_scripts != null ? scope.allow_install_scripts : scope.allowInstallScripts;
+      const allowHooks = scope.allow_build_hooks != null ? scope.allow_build_hooks : scope.allowBuildHooks;
+      html = '<div class="artifact-card passport-card"><div class="passport-head"><div><div class="passport-id">' + esc(active) + '</div>' +
+        '<div class="result-meta">subject <b>' + esc(v.subject || (rec && rec.subject) || '—') + '</b></div></div>' +
+        '<span class="badge ' + (valid ? 'v-ALLOW' : 'v-BLOCK') + '">' + (valid ? 'signature valid' : 'invalid') + '</span></div>';
+      html += '<div class="verify-grid">' +
+        '<div class="kv"><div class="kv-k">Ecosystems</div><div class="kv-v">' + esc(ecos) + '</div></div>' +
+        '<div class="kv"><div class="kv-k">Packages</div><div class="kv-v">' + esc(pkgs) + '</div></div>' +
+        '<div class="kv"><div class="kv-k">Limits</div><div class="kv-v">depth <b>' + esc(depth != null ? depth : '—') + '</b> · nodes <b>' + esc(nodes != null ? nodes : '—') + '</b> · scripts <b>' + (allowScripts ? 'allowed' : 'forbidden') + '</b> · build hooks <b>' + (allowHooks ? 'allowed' : 'forbidden') + '</b></div></div>' +
+        '<div class="kv"><div class="kv-k">Expires (UTC)</div><div class="kv-v">' + esc(v.expires_at || (rec && rec.expires_at) || '—') + '</div></div>' +
+        '<div class="kv wide"><div class="kv-k">Passport key / SHA-256</div><div class="kv-v">' + esc(v.key_id || (rec && rec.key_id) || '—') + ' · ' + esc(v.passport_sha256 || (rec && rec.passport_sha256) || v.sha256 || '—') + '</div></div>' +
+        '</div>';
+      html += '<div class="result-meta" style="margin-top:10px">' + (valid ? esc(v.reason || "Signature valid. Scope is inside the owner's authority.") : '<span class="fail-closed">' + esc(v.reason || "verification failed") + '</span>') + '</div>';
+      html += '<div class="action-row"><button class="btn btn-secondary btn-xs" type="button" data-action="verify-active-passport">Verify now</button><button class="btn btn-secondary btn-xs" type="button" data-action="clear-active-passport">Clear active</button></div>';
+      html += '</div>';
+    }
+    $("passport-active").innerHTML = html;
+    setEnforcePassportUI(active, v);
+  }
+
+  function renderPassportList(list){
+    const el = $("passport-list");
+    if(!el) return;
+    if(!list.length){
+      el.innerHTML = '<div class="row"><div class="row-sub">No passports issued yet. Issue one on the left; signed with the owner ECDSA P-256 key.</div></div>';
+      return;
+    }
+    el.innerHTML = list.map(p => {
+      const s = p.scope || {};
+      const active = p.id === state.activePassport;
+      const statusBadge = p.revoked ? '<span class="badge v-BLOCK">revoked</span>' : (active ? '<span class="badge v-ALLOW">active</span>' : '<span class="badge">signed</span>');
+      const pkgs = (s.packages || []).join(", ") || "—";
+      const ecos = (s.ecosystems || []).join(", ") || "—";
+      const depth = s.maxDepth != null ? s.maxDepth : s.max_depth;
+      const nodes = s.maxNodes != null ? s.maxNodes : s.max_nodes;
+      const scripts = s.allowInstallScripts != null ? s.allowInstallScripts : s.allow_install_scripts;
+      const hooks = s.allowBuildHooks != null ? s.allowBuildHooks : s.allow_build_hooks;
+      let actions = '';
+      if(!p.revoked && !active) actions += '<button class="btn btn-secondary btn-xs" type="button" data-action="use-passport" data-id="' + esc(p.id) + '">Use</button>';
+      actions += '<button class="btn btn-secondary btn-xs" type="button" data-action="verify-passport" data-id="' + esc(p.id) + '">Verify</button>';
+      if(!p.revoked && p.delegable) actions += '<button class="btn btn-secondary btn-xs" type="button" data-action="attenuate-passport" data-id="' + esc(p.id) + '">Attenuate</button>';
+      if(!p.revoked) actions += '<button class="btn btn-danger btn-xs" type="button" data-action="revoke-passport" data-id="' + esc(p.id) + '">Revoke</button>';
+      let html = '<div class="passport-item">' +
+        '<div class="passport-head"><div><div class="passport-id">' + esc(p.id) + '</div>' +
+        '<div class="result-meta">subject <b>' + esc(p.subject) + '</b> · ' + (p.parent_id ? 'parent <code>' + esc(p.parent_id) + '</code>' : 'owner root') + ' · ' + (p.delegable ? 'delegable' : 'not delegable') + '</div></div>' + statusBadge + '</div>' +
+        '<div class="verify-grid">' +
+          '<div class="kv"><div class="kv-k">Ecosystems</div><div class="kv-v">' + esc(ecos) + '</div></div>' +
+          '<div class="kv"><div class="kv-k">Packages</div><div class="kv-v">' + esc(pkgs) + '</div></div>' +
+          '<div class="kv"><div class="kv-k">Limits</div><div class="kv-v">depth <b>' + esc(depth != null ? depth : '—') + '</b> · nodes <b>' + esc(nodes != null ? nodes : '—') + '</b> · scripts <b>' + (scripts ? 'allowed' : 'forbidden') + '</b> · hooks <b>' + (hooks ? 'allowed' : 'forbidden') + '</b></div></div>' +
+          '<div class="kv"><div class="kv-k">Expires (UTC)</div><div class="kv-v">' + esc(p.expires_at) + '</div></div>' +
+          '<div class="kv wide"><div class="kv-k">SHA-256</div><div class="kv-v">' + esc(p.passport_sha256) + '</div></div>' +
+        '</div>' +
+        '<div class="passport-item-actions">' + actions + '</div>';
+      if(!p.revoked && p.delegable){
+        html += '<div class="inline-att" data-att-for="' + esc(p.id) + '" hidden>' +
+          '<div class="form-grid">' +
+            '<div class="field wide"><label>Narrow package patterns (comma-separated)</label><input class="att-packages" type="text" value="' + esc((s.packages || []).join(",")) + '" /></div>' +
+            '<div class="field"><label>Max dependency depth</label><input class="att-depth" type="number" min="0" max="8" value="' + esc(depth != null ? depth : 2) + '" /></div>' +
+            '<div class="field"><label>TTL (minutes)</label><input class="att-ttl" type="number" min="1" max="43200" value="30" /></div>' +
+          '</div>' +
+          '<div class="checks"><label class="check"><input class="att-use" type="checkbox" checked /> make active</label><span class="result-meta">Child can only narrow the parent; widening is rejected by the Custodian engine.</span></div>' +
+          '<div class="action-row"><button class="btn btn-primary btn-xs" type="button" data-action="attenuate-submit" data-id="' + esc(p.id) + '">Issue narrowed child</button><button class="btn btn-secondary btn-xs" type="button" data-action="attenuate-cancel" data-id="' + esc(p.id) + '">Cancel</button></div>' +
+        '</div>';
+      }
+      html += '</div>';
+      return html;
+    }).join("");
+  }
+
+  async function loadPassports(){
+    try {
+      const data = await apiCall("/api/passports");
+      state.activePassport = data.active;
+      renderPassportActive(data);
+      renderPassportList(data.passports || []);
+    } catch(err) {
+      const el = $("passport-active");
+      if(el) el.innerHTML = '<div class="error-box">Could not load passports: ' + esc(errorDetail(err)) + '</div>';
+    }
+  }
+
+  $("passport-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const status = $("passport-form-status");
+    const ecos = [];
+    if($("pp-eco-pypi").checked) ecos.push("pypi");
+    if($("pp-eco-npm").checked) ecos.push("npm");
+    if(!ecos.length){ status.className = "form-status bad"; status.textContent = "Select at least one ecosystem."; return; }
+    const packages = $("pp-packages").value.split(",").map(s => s.trim()).filter(Boolean);
+    const body = {
+      subject: ($("pp-subject").value.trim() || "claude-code"),
+      ecosystems: ecos,
+      max_depth: Number($("pp-depth").value),
+      max_nodes: Number($("pp-nodes").value),
+      ttl_minutes: Number($("pp-ttl").value),
+      allow_install_scripts: $("pp-scripts").checked,
+      allow_build_hooks: $("pp-hooks").checked,
+      delegable: $("pp-delegable").checked,
+      use: $("pp-use").checked
+    };
+    if(packages.length) body.packages = packages;
+    status.className = "form-status"; status.textContent = "Signing…";
+    try {
+      const rec = await postJSON("/api/passports", body);
+      status.className = "form-status ok";
+      status.innerHTML = 'Issued <code>' + esc(rec.id) + '</code> signed by key <code>' + esc(rec.key_id || (rec.verification && rec.verification.key_id) || '—') + '</code> · sha256 <code>' + esc(String(rec.passport_sha256 || (rec.verification && rec.verification.passport_sha256) || '').slice(0, 24)) + '…</code>';
+      await loadAccess();
+    } catch(err) {
+      status.className = "form-status bad";
+      status.textContent = "Passport rejected: " + errorDetail(err);
+    }
+  });
+
+  $("passport-active").addEventListener("click", async (e) => {
+    const btn = e.target.closest("button[data-action]");
+    if(!btn) return;
+    if(btn.dataset.action === "clear-active-passport"){
+      try {
+        await apiCall("/api/passports/active/clear", {method: "POST"});
+        await loadAccess();
+        showInlineMessage("passport-list-status", "warn", "Active passport cleared. Enforcement now fails closed until you activate, issue or pass one.");
+      } catch(err) { showInlineMessage("passport-list-status", "bad", "Could not clear active passport: " + esc(errorDetail(err))); }
+    } else if(btn.dataset.action === "verify-active-passport"){
+      const id = state.activePassport;
+      if(!id) return;
+      try {
+        const data = await apiCall("/api/passports/" + encodeURIComponent(id));
+        const v = data.verification || {};
+        showInlineMessage("passport-list-status", v.valid ? "ok" : "bad",
+          'Passport <code>' + esc(id) + '</code>: <b>' + (v.valid ? 'signature valid' : 'INVALID') + '</b> · ' + esc(v.reason || '') + ' · ' + esc(v.scope ? 'packages ' + (v.scope.packages || []).join(', ') : ''));
+      } catch(err) { showInlineMessage("passport-list-status", "bad", "Verify failed: " + esc(errorDetail(err))); }
+    }
+  });
+
+  $("passport-list").addEventListener("click", async (e) => {
+    const btn = e.target.closest("button[data-action]");
+    if(!btn) return;
+    const action = btn.dataset.action;
+    const id = btn.dataset.id;
+    if(action === "attenuate-passport"){
+      const box = document.querySelector('.inline-att[data-att-for="' + id + '"]');
+      if(box){ box.hidden = !box.hidden; if(!box.hidden){ const f = box.querySelector(".att-packages"); if(f) f.focus(); } }
+      return;
+    }
+    if(action === "attenuate-cancel"){
+      const box = btn.closest(".inline-att");
+      if(box) box.hidden = true;
+      return;
+    }
+    if(action === "attenuate-submit"){
+      const box = btn.closest(".inline-att");
+      if(!box) return;
+      const packages = box.querySelector(".att-packages").value.split(",").map(s => s.trim()).filter(Boolean);
+      const body = {
+        max_depth: Number(box.querySelector(".att-depth").value),
+        ttl_minutes: Number(box.querySelector(".att-ttl").value),
+        use: box.querySelector(".att-use").checked
+      };
+      if(packages.length) body.packages = packages;
+      btn.disabled = true;
+      try {
+        const rec = await postJSON("/api/passports/" + encodeURIComponent(id) + "/attenuate", body);
+        await loadAccess();
+        showInlineMessage("passport-list-status", "ok", 'Attenuated <code>' + esc(id) + '</code> → child <code>' + esc(rec.id) + '</code> (narrower scope only; parent remains valid).');
+      } catch(err) {
+        btn.disabled = false;
+        showInlineMessage("passport-list-status", "bad", "Attenuation rejected: " + esc(errorDetail(err)));
+      }
+      return;
+    }
+    if(action === "verify-passport"){
+      try {
+        const data = await apiCall("/api/passports/" + encodeURIComponent(id));
+        const v = data.verification || {};
+        showInlineMessage("passport-list-status", v.valid ? "ok" : "bad",
+          'Passport <code>' + esc(id) + '</code>: <b>' + (v.valid ? 'signature valid' : 'INVALID') + '</b> · ' + esc(v.reason || '') + ' · sha256 <code>' + esc(v.passport_sha256 || v.sha256 || '') + '</code>');
+      } catch(err) { showInlineMessage("passport-list-status", "bad", "Verify failed: " + esc(errorDetail(err))); }
+      return;
+    }
+    if(action === "use-passport"){
+      try {
+        await apiCall("/api/passports/" + encodeURIComponent(id) + "/use", {method: "POST"});
+        await loadAccess();
+        showInlineMessage("passport-list-status", "ok", 'Active passport is now <code>' + esc(id) + '</code>.');
+      } catch(err) { showInlineMessage("passport-list-status", "bad", "Could not activate: " + esc(errorDetail(err))); }
+      return;
+    }
+    if(action === "revoke-passport"){
+      try {
+        await apiCall("/api/passports/" + encodeURIComponent(id) + "/revoke", {method: "POST"});
+        await loadAccess();
+        showInlineMessage("passport-list-status", "warn", 'Revoked <code>' + esc(id) + '</code>. Any children in its delegation chain are invalidated too.');
+      } catch(err) { showInlineMessage("passport-list-status", "bad", "Revoke failed: " + esc(errorDetail(err))); }
+    }
+  });
+
+  function renderApprovals(data){
+    const list = data.approvals || [];
+    const el = $("approvals-list");
+    if(!el) return;
+    if(!list.length){
+      el.innerHTML = '<div class="row"><div class="row-sub">No approval tickets issued yet. One-time tickets bind to the exact version and artifact SHA-256.</div></div>';
+      return;
+    }
+    const now = Date.now();
+    el.innerHTML = list.map(t => {
+      const expired = t.status === "issued" && t.expires_at && new Date(t.expires_at).getTime() < now;
+      const stateName = t.status === "issued" && expired ? "expired" : t.status;
+      const cls = stateName === "issued" ? "v-WARN" : (stateName === "consumed" ? "v-ALLOW" : "v-BLOCK");
+      const action = (t.status === "issued" && !expired)
+        ? '<div class="passport-item-actions"><button class="btn btn-danger btn-xs" type="button" data-action="revoke-approval" data-id="' + esc(t.id) + '">Revoke ticket</button></div>'
+        : '';
+      return '<div class="passport-item">' +
+        '<div class="passport-head"><div><div class="passport-id">' + esc(t.id) + '</div>' +
+        '<div class="result-meta">package <b>' + esc(t.package) + '</b> · receipt <code>' + esc(t.receipt_id || '—') + '</code></div></div>' +
+        '<span class="badge ' + cls + '">' + esc(stateName) + '</span></div>' +
+        '<div class="verify-grid">' +
+          '<div class="kv wide"><div class="kv-k">Artifact SHA-256</div><div class="kv-v">' + esc(t.artifact_sha256 || '—') + '</div></div>' +
+          '<div class="kv"><div class="kv-k">Issued (UTC)</div><div class="kv-v">' + esc(t.issued_at || '—') + '</div></div>' +
+          '<div class="kv"><div class="kv-k">' + (t.consumed_at ? 'Consumed (UTC)' : 'Expires (UTC)') + '</div><div class="kv-v">' + esc(t.consumed_at || t.expires_at || '—') + '</div></div>' +
+          (t.reason ? '<div class="kv wide"><div class="kv-k">Reason</div><div class="kv-v" style="font-family:var(--sans); font-size:12.5px">' + esc(t.reason) + '</div></div>' : '') +
+        '</div>' +
+        action +
+      '</div>';
+    }).join("");
+  }
+
+  async function loadApprovals(verify){
+    try {
+      const data = await apiCall("/api/approvals" + (verify ? "?verify=true" : ""));
+      renderApprovals(data);
+      if(verify && data.verification){
+        const v = data.verification;
+        const invalid = v.invalid || [];
+        const detail = invalid.length ? ' · ' + invalid.map(x => esc((x.id || x.file) + ': ' + (x.reason || 'invalid'))).join(' · ') : '';
+        showInlineMessage("approval-list-status", v.valid ? "ok" : "bad",
+          'Owner signature check: <b>' + esc(v.checked) + '</b> ticket' + (Number(v.checked) === 1 ? '' : 's') + ' checked · <b>' + (v.valid ? 'all valid' : 'invalid') + '</b>' + detail);
+      }
+    } catch(err) {
+      const el = $("approvals-list");
+      if(el) el.innerHTML = '<div class="error-box">Could not load approvals: ' + esc(errorDetail(err)) + '</div>';
+    }
+  }
+
+  $("approval-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const status = $("approval-form-status");
+    const name = $("ap-name").value.trim();
+    if(!name){ status.className = "form-status bad"; status.textContent = "Package name is required."; return; }
+    const body = {
+      ecosystem: $("ap-eco").value,
+      name: name,
+      reason: ($("ap-reason").value.trim() || "Owner reviewed source and behaviour"),
+      ttl_minutes: Number($("ap-ttl").value)
+    };
+    const version = $("ap-version").value.trim();
+    if(version) body.version = version;
+    status.className = "form-status"; status.textContent = "Signing…";
+    try {
+      const rec = await postJSON("/api/approvals", body);
+      status.className = "form-status ok";
+      status.innerHTML = 'Issued <code>' + esc(rec.id) + '</code> bound to <code>' + esc(rec.payload && rec.payload.package) + '</code> · sha256 <code>' + esc(String((rec.payload && rec.payload.artifactSha256) || '').slice(0, 20)) + '…</code>';
+      await loadApprovals(false);
+    } catch(err) {
+      status.className = "form-status bad";
+      status.textContent = "Approval rejected: " + errorDetail(err);
+    }
+  });
+
+  $("approvals-verify").addEventListener("click", async () => {
+    try { await loadApprovals(true); }
+    catch(err) { showInlineMessage("approval-list-status", "bad", "Verify failed: " + esc(errorDetail(err))); }
+  });
+
+  $("approvals-list").addEventListener("click", async (e) => {
+    const btn = e.target.closest("button[data-action]");
+    if(!btn) return;
+    if(btn.dataset.action === "revoke-approval"){
+      try {
+        await apiCall("/api/approvals/" + encodeURIComponent(btn.dataset.id) + "/revoke", {method: "POST"});
+        await loadApprovals(false);
+        showInlineMessage("approval-list-status", "warn", 'Revoked ticket <code>' + esc(btn.dataset.id) + '</code>. It can no longer authorize an install.');
+      } catch(err) { showInlineMessage("approval-list-status", "bad", "Revoke failed: " + esc(errorDetail(err))); }
+    }
+  });
 
   // ---------------- agent demo ----------------
   function setModeUI(mode){
@@ -1247,7 +2254,7 @@
       $("demo-run").disabled = false;
       return;
     }
-    if(runId !== state.demoRunId){ return; } // superseded by a newer run
+    if(runId !== state.demoRunId){ return; }
 
     term.innerHTML = "";
     const lines = [];
@@ -1333,16 +2340,34 @@
     $("demo-run").disabled = false;
   }
 
-  // ---------------- audit ----------------
+  // ---------------- audit + ledger ----------------
+  function renderLedgerStatus(ver, head, count){
+    const ok = !!(ver && ver.valid);
+    const title = $("ledger-title"), sub = $("ledger-sub"), headEl = $("ledger-head");
+    if(title) title.innerHTML = 'Hash-chained ledger ' + (ok
+      ? '<span class="badge v-ALLOW">verified</span>'
+      : '<span class="badge v-BLOCK">broken' + (ver && ver.broken_at != null ? ' at #' + esc(ver.broken_at) : '') + '</span>');
+    if(sub){
+      if(ok){
+        sub.textContent = (ver && ver.checked != null ? ver.checked : 0) + ' chain links + receipt bindings verified · ' + (count != null ? count : 0) + ' entries shown';
+      } else {
+        const reason = ver && ver.errors && ver.errors.length ? ver.errors[0] : ('broken at entry ' + (ver && ver.broken_at));
+        sub.textContent = 'Verification failed: ' + reason + ' · use Repair from backup to restore the protected chain';
+      }
+    }
+    if(headEl) headEl.innerHTML = 'head <code>' + esc(head || '—') + '</code>';
+  }
+
   async function loadAudit(){
     const body = $("audit-body");
     try {
-      const res = await fetch("/api/receipts?limit=60");
-      const data = await res.json();
-      if(!res.ok) throw new Error(data.detail || ("HTTP " + res.status));
-      const counts = data.verdict_counts || {};
+      const rec = await apiCall("/api/receipts?limit=60");
+      const led = await apiCall("/api/ledger?limit=60");
+      state.lastLedger = led;
+      renderLedgerStatus(led.verification || {}, led.head || (rec.ledger && rec.ledger.head), (led.entries || []).length);
+      const counts = rec.verdict_counts || {};
       const cards = [
-        {label:"Total receipts", val:data.count || 0, cls:""},
+        {label:"Total receipts", val:rec.count || 0, cls:""},
         {label:"Allowed", val:counts.ALLOW || 0, cls:"good"},
         {label:"Warnings", val:counts.WARN || 0, cls:"warn"},
         {label:"Blocked", val:counts.BLOCK || 0, cls:"bad"}
@@ -1350,21 +2375,22 @@
       $("audit-stats").innerHTML = cards.map(c =>
         '<div class="stat ' + c.cls + '"><div class="stat-val">' + esc(c.val) + '</div><div class="stat-label">' + esc(c.label) + '</div></div>'
       ).join("");
-      const rows = data.receipts || [];
+      const rows = rec.receipts || [];
       if(!rows.length){
-        body.innerHTML = '<tr><td colspan="7" class="muted" style="padding:18px">No receipts yet — run a scan or the agent demo.</td></tr>';
+        body.innerHTML = '<tr><td colspan="7" class="muted" style="padding:18px">No receipts yet — run a scan, enforce a command or the agent demo.</td></tr>';
         return;
       }
       body.innerHTML = rows.map((r, i) => {
         const root = r.root || {};
         const when = String(r.created_at || "").replace("T", " ").replace("Z", "").slice(0, 19);
+        const ledSeq = r.ledger ? '#' + r.ledger.seq : '—';
         return '<tr class="clickable" data-idx="' + i + '">' +
           '<td class="mono">' + esc(when) + '</td>' +
           '<td class="mono">' + esc(root.ecosystem) + ':' + esc(root.name) + (root.version ? '@' + esc(root.version) : '') + '</td>' +
           '<td><span class="badge v-' + esc(r.verdict) + '">' + esc(r.verdict) + '</span></td>' +
           '<td class="mono">' + esc(r.score) + '</td>' +
           '<td class="mono">' + esc(r.latency_ms) + ' ms</td>' +
-          '<td class="mono">' + esc(r.id) + '</td>' +
+          '<td class="mono">' + esc(r.id) + '<div class="cell-sub">ledger ' + esc(ledSeq) + '</div></td>' +
           '<td class="mono">' + esc(String(r.receipt_sha256 || "").slice(0, 14)) + '…</td>' +
           '</tr>';
       }).join("");
@@ -1378,25 +2404,140 @@
         tr.after(detail);
       }));
     } catch(err) {
-      body.innerHTML = '<tr><td colspan="7" class="muted" style="padding:18px">Could not load receipts: ' + esc(err.message || String(err)) + '</td></tr>';
+      body.innerHTML = '<tr><td colspan="7" class="muted" style="padding:18px">Could not load receipts: ' + esc(errorDetail(err)) + '</td></tr>';
+      renderLedgerStatus({valid:false, errors:[errorDetail(err)]}, null, 0);
     }
   }
   $("audit-refresh").addEventListener("click", loadAudit);
 
-  // ---------------- method / eval ----------------
+  $("ledger-verify").addEventListener("click", async () => {
+    try {
+      const v = await apiCall("/api/ledger/verify");
+      renderLedgerStatus(v, v.head || (state.lastLedger && state.lastLedger.head), v.entries);
+      showInlineMessage("ledger-action", v.valid ? "ok" : "bad",
+        v.valid ? 'Chain valid: <b>' + esc(v.checked) + '</b> links checked, <b>' + esc(v.entries) + '</b> entries, head <code>' + esc(v.head) + '</code>.'
+          : 'Chain invalid: broken at <b>#' + esc(v.broken_at) + '</b> · ' + esc((v.errors || [])[0] || 'verification failed'));
+    } catch(err) { showInlineMessage("ledger-action", "bad", "Verify failed: " + esc(errorDetail(err))); }
+  });
+
+  $("ledger-tamper").addEventListener("click", async () => {
+    try {
+      const res = await postJSON("/api/ledger/tamper", {});
+      await loadAudit();
+      const broken = res.verification && res.verification.broken_at;
+      showInlineMessage("ledger-action", "bad",
+        'Tampered entry <b>#' + esc(res.tampered_seq) + '</b> (' + esc(JSON.stringify(res.patch || {})) + '). Verification now reports <b>broken at #' + esc(broken) + '</b>. Click <b>Repair from backup</b> to restore the original chain.');
+    } catch(err) { showInlineMessage("ledger-action", "bad", "Tamper failed: " + esc(errorDetail(err))); }
+  });
+
+  $("ledger-repair").addEventListener("click", async () => {
+    try {
+      const res = await postJSON("/api/ledger/repair", {});
+      await loadAudit();
+      const restored = res.restored != null ? res.restored : (res.entries != null ? res.entries : '');
+      showInlineMessage("ledger-action", "ok",
+        'Repair restored <b>' + esc(restored) + '</b> entries from the protected backup' + (res.backup_used === false ? ' (no backup needed)' : '') + '. Head <code>' + esc(res.head || '') + '</code>.');
+    } catch(err) { showInlineMessage("ledger-action", "bad", "Repair failed: " + esc(errorDetail(err))); }
+  });
+
+  // ---------------- proof ----------------
+  async function loadProof(refresh){
+    const el = $("proof-body");
+    if(!state.proofData || refresh){
+      el.innerHTML = '<div class="placeholder"><span class="spinner"></span> Running offline proof' + (refresh ? ' again' : '') + '…</div>';
+    }
+    const btn = $("prove-run");
+    if(btn) btn.disabled = true;
+    try {
+      const data = await apiCall("/api/prove" + (refresh ? "?refresh=true" : ""));
+      state.proofData = data;
+      el.innerHTML = renderProof(data);
+    } catch(err) {
+      el.innerHTML = '<div class="error-box"><b>Proof failed to run:</b> ' + esc(errorDetail(err)) + '</div>';
+    } finally {
+      if(btn) btn.disabled = false;
+    }
+  }
+  $("prove-run").addEventListener("click", () => loadProof(true));
+
+  function renderProof(data){
+    const checks = data.checks || [];
+    const s = data.summary || {};
+    const passed = s.passed != null ? s.passed : checks.filter(c => c.ok).length;
+    const failed = s.failed != null ? s.failed : checks.filter(c => !c.ok).length;
+    const total = s.total != null ? s.total : checks.length;
+    let html = '<div class="stats four">' +
+      '<div class="stat ' + (failed ? 'bad' : 'good') + '"><div class="stat-val">' + esc(passed) + '/' + esc(total) + '</div><div class="stat-label">offline proof checks passed</div></div>' +
+      '<div class="stat ' + (failed ? 'bad' : 'good') + '"><div class="stat-val">' + esc(failed) + '</div><div class="stat-label">failed checks</div></div>' +
+      '<div class="stat"><div class="stat-val">' + esc(data.duration_ms != null ? data.duration_ms + ' ms' : '—') + '</div><div class="stat-label">runtime · network disabled</div></div>' +
+      '<div class="stat good"><div class="stat-val">0</div><div class="stat-label">LLM calls in decision path</div></div>' +
+      '</div>';
+    html += '<div class="proof-grid">';
+    checks.forEach(c => {
+      html += '<div class="proof-check ' + (c.ok ? '' : 'bad') + '">' +
+        '<div class="proof-mark">' + (c.ok ? '✓' : '✗') + '</div>' +
+        '<div><div class="proof-title">' + esc(c.title) + '</div>' +
+        '<div class="proof-detail">' + esc(c.detail) + '</div>' +
+        '<div class="proof-meta">' + esc(c.id) + ' · ' + esc(c.ms) + ' ms</div></div>' +
+        '</div>';
+    });
+    html += '</div>';
+    html += '<p class="realworld-note"><b>' + esc(data.engine || 'InstallGate') + '</b> · ' + esc(data.note || '') + '</p>';
+    return html;
+  }
+
+  // ---------------- real-world eval ----------------
   function pct(x){ return (Number(x || 0) * 100).toFixed(1) + "%"; }
 
+  async function loadRealworld(){
+    const el = $("realworld-body");
+    try {
+      const d = await apiCall("/api/realworld");
+      el.innerHTML = renderRealworld(d);
+    } catch(err) {
+      el.innerHTML = '<div class="error-box">Could not load real-world eval: ' + esc(errorDetail(err)) + '</div>';
+    }
+  }
+
+  function renderRealworld(d){
+    if(!d || !d.available){
+      return '<div class="notice bad">Real-world eval unavailable: ' + esc((d && d.reason) || 'results file not present') + '</div>';
+    }
+    const wf = d.witness || {}, ao = d.artifact_only || {}, mb = d.metadata_baseline || {}, ben = d.benign || {}, by = d.command_bypass || {}, cb = d.combined || {};
+    const n = d.fetched != null ? d.fetched : 0;
+    let html = '<div class="stats four">' +
+      '<div class="stat good"><div class="stat-val">' + pct(wf.blocked_recall) + '</div><div class="stat-label">strict BLOCK recall (' + esc(wf.blocked) + '/' + esc(n) + ')</div></div>' +
+      '<div class="stat"><div class="stat-val">' + pct(ao.flagged_rate) + '</div><div class="stat-label">artifact-only flagged (' + esc(ao.flagged) + '/' + esc(n) + ')</div></div>' +
+      '<div class="stat ' + (Number(ben.false_positive_rate) > 0 ? 'bad' : 'good') + '"><div class="stat-val">' + pct(ben.false_positive_rate) + '</div><div class="stat-label">benign FPR (' + esc(ben.allow) + '/' + esc(ben.n) + ' ALLOW)</div></div>' +
+      '<div class="stat ' + (Number(by.bypassed) > 0 ? 'bad' : 'good') + '"><div class="stat-val">' + esc(by.bypassed || 0) + '/' + esc(by.total || 0) + '</div><div class="stat-label">command-bypass corpus bypassed</div></div>' +
+      '</div>';
+    html += '<div class="table-card"><div class="table-scroll"><table style="min-width:620px">' +
+      '<thead><tr><th>Held-out witness view (n=' + esc(n) + ')</th><th>Result</th><th>Rate</th></tr></thead><tbody>' +
+      '<tr><td>Full witness — strict BLOCK</td><td class="mono">' + esc(wf.blocked) + '/' + esc(n) + '</td><td class="mono">' + pct(wf.blocked_recall) + '</td></tr>' +
+      '<tr><td>Full witness — not silently allowed (WARN or BLOCK)</td><td class="mono">' + esc(wf.non_allow) + '/' + esc(n) + '</td><td class="mono">' + pct(wf.non_allow_recall) + '</td></tr>' +
+      '<tr><td>Artifact-only — any static finding</td><td class="mono">' + esc(ao.flagged) + '/' + esc(n) + '</td><td class="mono">' + pct(ao.flagged_rate) + '</td></tr>' +
+      '<tr><td>Artifact-only — policy not ALLOW</td><td class="mono">' + esc(ao.non_allow) + '/' + esc(n) + '</td><td class="mono">' + pct(ao.non_allow_recall) + '</td></tr>' +
+      '<tr><td>Metadata-only baseline — not ALLOW</td><td class="mono">' + esc(mb.non_allow) + '/' + esc(n) + '</td><td class="mono">' + pct(mb.non_allow_recall) + '</td></tr>' +
+      '<tr><td>Benign real packages allowed</td><td class="mono">' + esc(ben.allow) + '/' + esc(ben.n) + '</td><td class="mono">' + pct(ben.specificity) + ' specificity</td></tr>' +
+      '<tr><td>Synthetic command-obfuscation corpus not allowed</td><td class="mono">' + esc(by.not_allowed) + '/' + esc(by.total) + '</td><td class="mono">' + esc(by.bypassed) + ' bypassed</td></tr>' +
+      '</tbody></table></div></div>';
+    html += '<p class="realworld-note"><b>Label:</b> ' + esc(d.label || '') + ' · fetched ' + esc(n) + '/' + esc(d.planned) + ' (skipped ' + esc(d.skipped) + ') · combined ' + esc(cb.tp) + ' TP / ' + esc(cb.fp) + ' FP, precision ' + pct(cb.precision) + ' · generated ' + esc(d.generated_at || '') + '.</p>';
+    const src = d.sources || {};
+    const mal = src.malicious || {};
+    html += '<p class="realworld-note"><b>Sources:</b> ' + esc(mal.name || 'DataDog malicious-software-packages-dataset') + (mal.commit ? ' @ <code>' + esc(String(mal.commit).slice(0, 12)) + '</code>' : '') + ' (malicious; encrypted ZIPs, static inspection only, never executed) · ' + esc((src.benign && src.benign.pypi ? src.benign.pypi.length : 0) + (src.benign && src.benign.npm ? src.benign.npm.length : 0)) + ' popular PyPI/npm packages with full dependency closures + real artifacts. Local offline replay timings only; not comparable to the paper’s 1.25–1.42 s LLM-guard latency.</p>';
+    return html;
+  }
+
+  // ---------------- method / eval ----------------
   async function loadEval(){
     if(state.evalLoaded) return;
     const el = $("eval-body");
     try {
-      const res = await fetch("/api/eval");
-      const data = await res.json();
-      if(!res.ok) throw new Error(data.detail || ("HTTP " + res.status));
+      const data = await apiCall("/api/eval");
       state.evalLoaded = true;
       el.innerHTML = renderEval(data);
     } catch(err) {
-      el.innerHTML = '<div class="error-box">Could not load eval: ' + esc(err.message || String(err)) + '</div>';
+      el.innerHTML = '<div class="error-box">Could not load eval: ' + esc(errorDetail(err)) + '</div>';
     }
   }
 
@@ -1408,6 +2549,7 @@
       '<div class="stat good"><div class="stat-val">' + pct(g.specificity) + '</div><div class="stat-label">benign fixtures allowed (' + (g.tn || 0) + '/' + ((g.tn || 0) + (g.fp || 0)) + ')</div></div>' +
       '<div class="stat"><div class="stat-val">' + esc(d.median_latency_ms) + ' ms</div><div class="stat-label">median fixture latency (max ' + esc(d.max_latency_ms) + ' ms)</div></div>' +
       '</div>';
+    html += '<p class="realworld-note"><b>Label:</b> ' + esc(d.label || '') + ' — ' + esc(d.disclaimer || '') + '</p>';
 
     html += '<div class="section-label">Our demo eval — n=' + esc(d.n) + ' handcrafted fixtures (' + esc(d.risky_count) + ' risky, ' + esc(d.benign_count) + ' benign)</div>';
     html += '<div class="table-card" style="margin-top:0"><div class="table-scroll"><table style="min-width:840px"><thead><tr><th>Case</th><th>Expected</th><th>Verdict</th><th>Score</th><th>Top signal</th><th>Latency</th><th>Baseline</th><th>OK</th></tr></thead><tbody>';
@@ -1429,15 +2571,17 @@
     });
     html += '</tbody></table></div></div>';
     html += '<p class="panel-sub" style="margin:10px 4px 0">Existence-only baseline (flags only names missing from the registry): recall <b>' + pct(b.recall) +
-      '</b>, precision ' + pct(b.precision) + '. It catches hallucinated names but misses typosquats, malicious install scripts, prompt injection and transitive CVEs.</p>';
+      '</b>, precision ' + pct(b.precision) + '. It catches hallucinated names but misses typosquats, malicious install scripts, prompt injection and transitive CVEs. The held-out real-world eval is reported separately under <b>Prove</b>.</p>';
 
     // pipeline
     html += '<div class="method-grid"><div class="method-col">';
     html += '<div class="section-label">How InstallGate works</div><div class="group">' +
-      '<div class="pipe"><span class="pipe-num">01</span><div><div class="pipe-title">Install command</div><div class="pipe-desc">The agent tool boundary emits <code>pip install …</code> or <code>npm install …</code>. The parser extracts packages and version pins.</div></div></div>' +
-      '<div class="pipe"><span class="pipe-num">02</span><div><div class="pipe-title">Deterministic scanner</div><div class="pipe-desc">Registry metadata (PyPI / npm), OSV advisories across the capped dependency tree, name distance, install-script patterns and agent-facing text.</div></div></div>' +
-      '<div class="pipe"><span class="pipe-num">03</span><div><div class="pipe-title">Policy v1.0</div><div class="pipe-desc">Signals carry points and severity. Score ≥ 60 or any critical signal ⇒ <code>BLOCK</code>; ≥ 25 ⇒ <code>WARN</code>; else <code>ALLOW</code>. No LLM in the loop.</div></div></div>' +
-      '<div class="pipe"><span class="pipe-num">04</span><div><div class="pipe-title">Receipt + ledger</div><div class="pipe-desc">Every verdict becomes a SHA-256 receipt (evidence, tree, score, timestamp, policy version) appended to a local SQLite audit log.</div></div></div>' +
+      '<div class="pipe"><span class="pipe-num">01</span><div><div class="pipe-title">Install command</div><div class="pipe-desc">The agent tool boundary emits <code>pip install …</code> or <code>npm install …</code>. The parser extracts packages and version pins, and unwraps chained, wrapped and obfuscated forms.</div></div></div>' +
+      '<div class="pipe"><span class="pipe-num">02</span><div><div class="pipe-title">Registry + artifact inspection</div><div class="pipe-desc">Registry metadata, OSV advisories across the capped dependency tree, name distance, agent-facing text, and the actual npm tarball / PyPI wheel or sdist bytes. SHA-256 is verified against the registry digest; archive bytes are inspected statically and never executed.</div></div></div>' +
+      '<div class="pipe"><span class="pipe-num">03</span><div><div class="pipe-title">Deterministic policy v1.0</div><div class="pipe-desc">Signals carry points and severity. Score ≥ 60 or any critical signal ⇒ <code>BLOCK</code>; ≥ 25 ⇒ <code>WARN</code>; else <code>ALLOW</code>. The arithmetic is shown in every receipt. No LLM in the loop.</div></div></div>' +
+      '<div class="pipe"><span class="pipe-num">04</span><div><div class="pipe-title">Signed Install Passport</div><div class="pipe-desc">ECDSA P-256 grant from the vendored Custodian engine, scoped by ecosystem, package pattern, depth, nodes and script/build-hook policy. Child passports attenuate monotonically; revocation propagates down the delegation chain.</div></div></div>' +
+      '<div class="pipe"><span class="pipe-num">05</span><div><div class="pipe-title">Enforcement at the boundary</div><div class="pipe-desc">PATH shims, Claude Code <code>PreToolUse</code> hook, MCP server and CLI. Unknown installers, custom registries, editable installs and interpreter-hidden installs fail closed. Blocked means the package manager never runs.</div></div></div>' +
+      '<div class="pipe"><span class="pipe-num">06</span><div><div class="pipe-title">Receipt + hash-chained ledger</div><div class="pipe-desc">Every verdict becomes a SHA-256 receipt (evidence, tree, arithmetic, artifact hash, timestamp, policy version) bound into a hash-chained ledger with tamper detection and backup repair. One-time approvals are signed and consumed exactly once.</div></div></div>' +
       '</div>';
 
     // signal catalogue
@@ -1454,7 +2598,11 @@
       ["NEW_PACKAGE / YOUNG_PACKAGE", "+20 / +10", "First published < 30 days ago, or < 180 days with low adoption. No track record to trust."],
       ["WEAK_METADATA", "+10 · low", "Low-adoption package with no license and/or no repository or homepage."],
       ["REGISTRY_UNREACHABLE", "+25 · medium", "Registry lookup failed — never silently ALLOW an unverified package."],
-      ["ADVISORY_UNVERIFIED", "+25 · medium", "OSV check failed or was disabled — vulnerability status unknown."]
+      ["ADVISORY_UNVERIFIED", "+25 · medium", "OSV check failed or was disabled — vulnerability status unknown."],
+      ["ARTIFACT_CREDENTIAL_ACCESS / EXFIL", "+80–100 · critical", "Static archive bytes read credentials/secrets and send them out; file:line evidence is shown in the receipt."],
+      ["ARTIFACT_REMOTE_CODE_EXEC / REVERSE_SHELL", "+80–100 · critical", "Archive downloads/executes remote code or builds a reverse shell; never executed by InstallGate."],
+      ["ARTIFACT_OBFUSCATED_CODE", "+70 · critical", "Encoded/hex payload or decoder loop hides install-time behaviour from metadata scanners."],
+      ["ARTIFACT_LIFECYCLE_SCRIPT / BUILD_HOOK", "+80 / +35", "Lifecycle or build hooks with high-risk commands; a passport can forbid scripts/hooks entirely."]
     ];
     cats.forEach(c => {
       html += '<div class="row"><div class="row-main"><div class="cat-code">' + esc(c[0]) + '</div><div class="cat-desc">' + esc(c[2]) + '</div></div><span class="cat-pts">' + esc(c[1]) + '</span></div>';
@@ -1482,9 +2630,11 @@
     // CLI
     html += '<div class="section-label">Use it from the terminal</div>';
     html += '<pre class="cli"><span class="cm">$</span> installgate check <span class="fl">pypi:reqeusts</span>\n' +
-      '<span class="cm">$</span> installgate check <span class="fl">"npm install shopfront-ui"</span>\n' +
-      '<span class="cm">$</span> installgate guard <span class="fl">"pip install reqeusts"</span>   <span class="cp"># exit 0 ALLOW · 2 WARN · 1 BLOCK</span>\n' +
-      '<span class="cm">$</span> installgate eval\n' +
+      '<span class="cm">$</span> installgate passport issue <span class="fl">--subject claude-code --packages "pypi:*,npm:*" --use</span>\n' +
+      '<span class="cm">$</span> installgate enforce <span class="fl">"pip install reqeusts"</span>   <span class="cp"># DENY before execution</span>\n' +
+      '<span class="cm">$</span> installgate prove                          <span class="cp"># offline 8-check proof</span>\n' +
+      '<span class="cm">$</span> installgate shim install                     <span class="cp"># PATH shims for pip/npm/uv/…</span>\n' +
+      '<span class="cm">$</span> installgate hook install                     <span class="cp"># Claude Code PreToolUse hook</span>\n' +
       '<span class="cm">$</span> installgate serve <span class="fl">--port 8000</span>           <span class="cp"># this UI + JSON API</span></pre>';
     html += '</div></div>';
 
@@ -1492,6 +2642,8 @@
   }
 
   // ---------------- init ----------------
+  renderEnforceExamples();
+  loadActivePassport();
   loadFixtures().then(() => {
     setEco("pypi");
     $("pkg-input").value = "reqeusts";

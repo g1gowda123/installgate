@@ -1,110 +1,148 @@
 # InstallGate — Architecture
 
 ## Stack
-- **Core engine:** Python 3.14, stdlib + `httpx` (async/sync HTTP), SQLite (stdlib `sqlite3`)
-- **Web/API:** FastAPI + Uvicorn, static single-page frontend (vanilla HTML/CSS/JS, no build step)
-- **CLI:** `python -m installgate` / console script `installgate`
-- **Tests:** pytest (offline, fixtures/mocks for registry + OSV)
-- **No LLM in the decision path.** Optional `explain` hook reserved for later (Ollama).
+- **Core engine:** Python 3.14 (supports ≥3.11), stdlib + `httpx`, SQLite (receipts) + JSON hash-chained ledger with file locks.
+- **Vendored engine:** Custodian JS engine (`src/installgate/custodian/js/engine/*.js`, `config.js`) vendored byte-for-byte from Custodian commit `46381ed` (MIT). A zero-dependency Node ESM bridge (`kernel.mjs`, Node ≥20) exposes it to Python (`kernel.py`) over JSON stdin/stdout.
+- **Web/API:** FastAPI + Uvicorn, zero-build single-page frontend (vanilla HTML/CSS/JS).
+- **CLI:** `python -m installgate` / console script `installgate`.
+- **Tests:** 183 offline pytest tests (fixtures/mocks for registry + OSV; generated artifact snapshots), CI on Python 3.12 + Node 22.
+- **No LLM in the decision path.** There is no model in the runtime at all; no explanation layer is required.
 
-## Flow
+## Enforcement flow
+
 ```
-                 pip install reqeusts
-agent/tool  ──▶  command parser ──▶  Scanner
-                                      │
-             ┌────────────────────────┼──────────────────────────────┐
-             ▼                        ▼                              ▼
-      Registry client          OSV advisory client            Static analyzers
-   (fixtures overlay →        (fixture advisories →        (install scripts, metadata,
-    live PyPI / npm JSON)      live api.osv.dev)             typosquat / name distance)
-             └────────────────────────┼──────────────────────────────┘
-                                      ▼
-                             Deterministic policy
-                        (signals → points → score → ALLOW/WARN/BLOCK)
-                                      ▼
-                    Receipt (reasons, evidence, tree, hash) ──▶ SQLite
-                                      ▼
-                      CLI output / Web UI / Audit log
+ PATH shims (14) ─┐
+ Claude hook ─────┼──▶ EnforcementEngine (deterministic parser; fail closed on unknown)
+ MCP / CLI / API ─┘            │
+                               ├─▶ Install Passport check (Custodian capabilities.js via kernel.py)
+                               │     ECDSA P-256, scope (ecosystems/packages/depth/nodes/scripts/hooks),
+                               │     expiry, monotonic attenuation, revocation propagation
+                               ├─▶ Scanner: registry metadata + capped dependency tree + OSV
+                               │     (fixtures overlay → live APIs; fail-closed WARN)
+                               ├─▶ ArtifactInspector: fetch npm .tgz / PyPI sdist/wheel bytes,
+                               │     verify SHA-256, open in memory (tar/zip, bounded), static scan
+                               │     for exfil / credential access / shells / obfuscation / hooks
+                               ├─▶ Policy v1.0: signals → points → ALLOW / WARN / BLOCK
+                               │     (score ≥60 or critical ⇒ BLOCK; ≥25 ⇒ WARN; else ALLOW)
+                               ├─▶ One-time approval check (exact version + artifact SHA-256;
+                               │     single use; inalienable findings cannot be approved)
+                               ▼
+     ALLOW / ALLOW_ONCE → exec real binary only for shims
+     DENY / APPROVAL_REQUIRED → stop before binary runs (exit 1/3 for enforce; exit 2 hook)
+                               │
+                               ▼
+   Receipt (SQLite) + Custodian AuditChain ledger (JSON hash chain, verify/tamper/repair)
 ```
 
-## Directory layout
-```
-hackthononline/
-├── docs/                  GOALS.md, RESEARCH.md, ARCHITECTURE.md, PROGRESS.md, JUDGE_GUIDE.md, DEMO_SCRIPT.md, SUBMISSION_DRAFT.md, screenshots/
-├── src/installgate/
-│   ├── __init__.py        version, package metadata
-│   ├── __main__.py        python -m installgate
-│   ├── models.py          dataclasses: PackageRef, Signal, Finding, TreeResult, Receipt
-│   ├── commands.py        install-command parser (pip, npm, pnpm, yarn, uv)
-│   ├── names.py           popular-package list, Levenshtein, typosquat scoring
-│   ├── registry.py        PyPI + npm clients, fixture overlay, cache, clean snapshots
-│   ├── osv.py             OSV query client + fixture advisories
-│   ├── analyzers.py       install-script patterns, metadata signals, MCP/skill signals
-│   ├── policy.py          weights + scoring → ALLOW/WARN/BLOCK + receipt hash
-│   ├── scanner.py         orchestrates single package + dependency tree scan
-│   ├── store.py           SQLite receipt ledger
-│   ├── cli.py             check / guard / serve / eval
-│   ├── bench.py           our fixture eval (also scripts/bench.py wrapper)
-│   ├── fixtures/          registry.json + osv.json (deterministic demo)
-│   └── web/
-│       ├── app.py         FastAPI app + API routes + static serving
-│       └── static/index.html  single-page UI (Scan, Agent Demo, Audit Log, Method; Miuix-style, dark-default theme, aspect-ratio-adaptive layouts)
-├── scripts/
-│   ├── bench.py           wrapper for our fixture eval
-│   └── agent_demo.py      scripted agent session (guard off/on) for CLI/video
-├── .github/workflows/     tests.yml (pytest CI)
-├── tests/                 pytest suite (79 tests, offline fixtures)
-├── pyproject.toml
-└── README.md
-```
+**Important:** artifact bytes are never extracted to disk or executed. Only static read-only analysis happens.
+
+## Reused Custodian engine (literal, MIT)
+
+Vendored files: `audit.js`, `benchmark.js`, `capabilities.js`, `detector.js`, `obfuscation.js`, `policyLang.js`, `riskEngine.js`, `runtime.js`, `scenarios.js`, `taint.js`, plus `config.js`. Source: https://github.com/g1gowda123/custodian commit `46381ed`. See `src/installgate/custodian/NOTICE.md` and `LICENSE`.
+
+`kernel.mjs` commands (used by `kernel.py` and tests):
+- `selftest` → verifies `AuditChain` hash/tamper, ECDSA passport + monotonic attenuation, `policyLang` compile/evaluate, taint join + one-time declassification, obfuscation/prompt-injection detector, approval budget.
+- `engine_benchmark` → Custodian's fixed corpus (54 attacks / 22 benign; upstream benchmark, labelled separately from InstallGate evals).
+- `keygen`, `passport_issue`, `passport_verify`, `passport_attenuate`, `policy_compile`, `enforce_eval`, `ticket_issue`, `ticket_verify`, `capability_check`, `audit_append`, `audit_verify`.
+
+InstallGate adds the install-specific layer in Python: install parser, registry/OSV, artifact download + static inspection, passport scope checks, one-time approval tickets, enforcement surfaces, proof harness and UI.
+
+## Components
+
+| Module | Role |
+|---|---|
+| `commands.py` | install-command parser (pip, pipx, uv, poetry, pdm, npm, pnpm, yarn, bun) |
+| `names.py` | popular packages, Damerau–Levenshtein, typosquat detection |
+| `registry.py` | fixture overlay → live PyPI/npm → TTL cache; fail-closed status |
+| `osv.py` | OSV advisory lookups + fixture advisories (`MAL-*` critical) |
+| `analyzers.py` | metadata, install-script, prompt-injection / install-instruction / secret-exposure signals |
+| `artifact.py` | static npm `.tgz` + PyPI sdist/wheel inspection, digest verification, offline snapshot support |
+| `policy.py` | weights, thresholds, receipt SHA-256, arithmetic lines |
+| `scanner.py` | single-package + capped dependency tree + artifact scan orchestration |
+| `passports.py` | issue/verify/use/attenuate/revoke signed Install Passports; active pointer; revocation propagation |
+| `approvals.py` | one-time signed tickets bound to exact version + artifact SHA-256; inalienable code list |
+| `ledger.py` | hash-chained ledger wrapper over Custodian `AuditChain`; JSON file + locks; tamper backup/repair |
+| `enforce.py` | deterministic command segmentation/wrapper handling, decision engine, approval consumption |
+| `runtime.py` | shared Wiring: scanner, ledger, passports, approvals, artifacts, engine |
+| `shim.py` | PATH wrapper generation/install + `shim-exec` runtime; 14 tools; passes non-install through |
+| `hooks.py` | Claude Code `PreToolUse` hook (`hook-pre`): exit 0 allow/not-install, exit 2 deny/approval |
+| `mcp_server.py` | MCP stdio server: `vet_install`, `approve_install`, `passport_status` |
+| `proof.py` | offline 8-check proof harness (`installgate prove`, `/api/prove`) |
+| `store.py` | SQLite receipt store; appends ledger entries when wired |
+| `cli.py` | full CLI |
+| `web/app.py` | FastAPI routes + static UI serving |
+| `web/static/index.html` | zero-build six-tab SPA |
+
+## Decisions and exit codes
+
+- Enforcement decisions: `ALLOW`, `ALLOW_ONCE`, `ALLOW_ONCE_READY` (dry-run), `APPROVAL_REQUIRED`, `DENY`, `PASS_THROUGH` (not an install command).
+- Inalienable denial codes (cannot be overridden by one-time approval) include `PACKAGE_NOT_FOUND`, `ARTIFACT_EXFILTRATION`, `ARTIFACT_EXFIL_ENDPOINT`, `ARTIFACT_REMOTE_CODE_EXEC`, `ARTIFACT_DOWNLOAD_EXEC`, `ARTIFACT_REVERSE_SHELL`, `ARTIFACT_STEALER_DEPENDENCIES`, `ARTIFACT_SECRET_EXFIL`, `ARTIFACT_CREDENTIAL_ACCESS`, and other critical artifact rules. See `approvals.py` for the canonical tuple.
+- CLI `enforce` / API `exit_code`: `0` allowed (`ALLOW`, `ALLOW_ONCE`, `ALLOW_ONCE_READY`, `PASS_THROUGH`), `2` `APPROVAL_REQUIRED`, `3` denied (`DENY`, including no/invalid passport or inalienable findings).
+- Claude Code hook: exit 0 (no output) for non-install, exit 0 with `permissionDecision: "allow"` for allowed install, exit 2 with `permissionDecision: "deny"` for denied/approval-required.
+- Shims: only exec the resolved real binary after ALLOW; non-install subcommands pass through.
 
 ## Data model (key)
 - `PackageRef(ecosystem: "pypi"|"npm", name: str, version: str|None)`
 - `Signal(code, title, severity: "info"|"low"|"medium"|"high"|"critical", points, evidence, source)`
-- `Finding` = signal + human details
 - `DependencyNode(ecosystem, name, version, depth, parent, signals, vulns)`
-- `Receipt(id, created_at, command, root, verdict, score, signals, tree, policy_version, receipt_sha256)`
-- Verdict thresholds (tunable in `policy.py`): `score >= 60 → BLOCK`, `>= 25 → WARN`, else `ALLOW`.
-  A single critical signal (known malicious / install-script exfil / not-found slopsquat pattern) forces BLOCK.
+- Artifact inspection summary: `{available, sha256, filename, source, integrity_verified, size, findings_count, findings[{code, title, severity, points, evidence, file, line}], install_scripts, inspected_files_count, error}`
+- `Receipt(...)` includes policy verdict/score, signals, tree, artifact summary, arithmetic, decision/receipt SHA-256, latency.
+- Passport payload: subject, scope (`ecosystems`, `packages`, `max_depth`, `max_nodes`, `max_per_day`, `allow_install_scripts`, `allow_build_hooks`), `created_at`, `expires_at`, `parent_id`, `delegable`, key id/signature, SHA-256; local record tracks `revoked`.
+- Approval ticket: `id`, `subject`, package identity, version, artifact SHA-256, reason, issued/expires/consumed timestamps, owner signature.
+- Ledger entry: `seq`, `ts`, event (kind, command/package/decision/receipt hashes), `prev`, `hash`; linked by Custodian `AuditChain`.
 
-## Deterministic policy highlights
-- **Typosquat** near popular package (Levenshtein ≤2 or separator swap) and not the popular package → high points (BLOCK on its own if very close + new/low-adoption).
-- **Not found** in registry → BLOCK ("hallucinated or unregistered name; attacker can register it"), suggest nearest known names.
-- **Suspicious install script** (npm pre/post/install hooks with `curl|wget|base64|eval|child_process|fs.readFile|process.env|https?://` etc.) → high/critical.
-- **Known-vulnerable dependency** (OSV) → `high` for high/critical severity else medium; critical when root package itself has a known malware advisory (MAL-*).
-- **New / single-release package** (first publish <30 days, releases ≤2) → medium.
-- **Weak metadata** (no license / no repo / no description) → low/medium.
-- **MCP/skill red flags** (prompt-injection text in description/readme, `curl|bash` instructions, credentials to stdout) → high.
-- If live registry is unavailable and no fixture exists → WARN ("could not verify"), never silently ALLOW.
+## Policy v1.0 (deterministic highlights)
+- `score ≥ 60` or any `critical` signal → **BLOCK**; `score ≥ 25` → **WARN**; else **ALLOW**.
+- Typosquat near popular package → points; not-found package → inalienable `PACKAGE_NOT_FOUND`; suspicious npm lifecycle scripts (+80 critical / +35 high) and artifact findings carry points + severity; vulnerable transitive deps via OSV; new/weak metadata; agent-native prompt injection / unsafe install instructions / secrets.
+- Registry/OSV unreachable with no fixture → WARN (`REGISTRY_UNREACHABLE`), never silent ALLOW.
+- Policy arithmetic is rendered as explicit sum lines (`50 + 20 + 10 = 80 → ≥ 60 ⇒ BLOCK`).
 
 ## API
-- `GET /api/health` → `{status, version, policy_version}`
-- `POST /api/scan` `{ecosystem, name, version?}` → Receipt JSON (also stored)
-- `POST /api/scan/command` `{command}` → parses command, scans each package, returns receipts
-- `GET /api/receipts?limit=50` → recent receipts (audit log)
-- `GET /api/receipts/{id}` → single receipt
-- `GET /api/fixtures` → demo package shortcuts for UI chips
-- `GET /api/eval` → cached eval results (from bench) or runs bench on fixtures
-- `GET /api/demo/session?mode=off|on` → scripted agent session steps with real receipts
-- `GET /` → single page app
 
-## Registry behavior
-1. **Fixture overlay** (`src/installgate/fixtures/registry.json`) is checked first for demo packages (marked `_fixture: true` / `source: "fixture"`).
-2. Otherwise live fetch: PyPI `https://pypi.org/pypi/{name}/json`; npm `https://registry.npmjs.org/{name}`
-   + downloads `https://api.npmjs.org/downloads/point/last-week/{name}` (best-effort).
-3. HTTP results cached in-process + optional SQLite/JSON cache in `data/cache.json` (TTL 1h) to make repeat demos fast and robust.
-4. On network error: fall back to bundled clean snapshots (for common clean examples) or return `unreachable` status.
+| Method | Route | Purpose |
+|---|---|---|
+| `GET` | `/api/health` | status, version, policy_version, receipt_count, ledger head, kernel_available, active_passport, data_dir |
+| `POST` | `/api/scan` | `{ecosystem, name, version?}` → receipt |
+| `POST` | `/api/scan/command` | `{command}` → parsed packages + receipts |
+| `POST` | `/api/enforce` | `{command, agent?, dry_run?}` → decision, exit code, packages, ledger event, deterministic marker |
+| `GET/POST` | `/api/passports` | list + active verification / issue (`use` default true) |
+| `GET` | `/api/passports/active` | active passport + verification (invalid if revoked/expired/ancestor revoked) |
+| `POST` | `/api/passports/active/clear` | clear active passport |
+| `GET` | `/api/passports/{id}` | record + verification |
+| `POST` | `/api/passports/{id}/attenuate` | narrow child (monotonic); optional `use` |
+| `POST` | `/api/passports/{id}/use` | activate |
+| `POST` | `/api/passports/{id}/revoke` | revoke locally (propagates to children) |
+| `GET` | `/api/approvals?verify=1` | list / verify all ticket signatures |
+| `POST` | `/api/approvals` | issue one-time ticket bound to exact version + artifact SHA-256 |
+| `POST` | `/api/approvals/{id}/revoke` | revoke unconsumed ticket |
+| `GET` | `/api/ledger` | tail entries + head/verification |
+| `GET` | `/api/ledger/verify` | verify chain + receipt bindings |
+| `POST` | `/api/ledger/tamper` | deliberately alter one entry (demo) |
+| `POST` | `/api/ledger/repair` | restore from protected tamper backup |
+| `GET` | `/api/prove` | offline proof report (network disabled) |
+| `GET` | `/api/kernel/selftest`, `/api/kernel/benchmark` | vendored Custodian checks / fixed-corpus benchmark |
+| `GET` | `/api/realworld` | committed held-out real-world eval summary (labelled) |
+| `GET` | `/api/eval` | cached 16-fixture demo eval |
+| `GET` | `/api/receipts`, `/api/receipts/{id}` | audit receipts (decorated with arithmetic + ledger link) |
+| `GET` | `/api/fixtures`, `/api/demo/session?mode=off\|on` | demo chips and scripted agent session |
+| `GET` | `/` | single-page UI |
 
-## Frontend pages (Miuix/HyperOS-inspired SPA, zero build step)
-- **Theme system:** CSS custom properties on `:root` (dark default: black `#000` background, `#1a1a1a`/`#242424` surfaces, `#3482ff` primary) and `:root[data-theme="light"]`; top-bar sun/moon toggle persists choice in `localStorage` (`installgate-theme`). Dark is always the default — `prefers-color-scheme` is intentionally ignored; an inline head script applies the stored theme before first paint.
-- **Responsive layout (width + aspect ratio):** base column max 900 px. `@media (min-width:1024px)` switches to a 1120 px laptop grid; `@media (min-width:1024px) and (min-aspect-ratio:16/9)` widens the stage to 1320 px with larger columns for 16:9/ultrawide canvases; `@media (min-width:900px) and (max-aspect-ratio:4/3)` collapses the grids back into one 820 px column on tall/square canvases (tablet portrait, split-screen, 4:3); `@media (orientation:landscape) and (max-height:560px)` switches to a compact two-column shape for landscape phones/short windows; `@media (max-width:640px/520px)` compacts padding, stacks columns and makes chips horizontally scrollable.
-- **Hero:** headline + lede on the left; compact clickable **Paper results** card on the right (arXiv:2612.23238, labelled paper results). No disclaimer paragraph in the Method tab; attribution is via label, hero, and section headings.
-- **Tabs:** Miuix-style segmented TabRow — **Scan**, **Agent Demo**, **Audit Log**, **Method**.
-- **Scan:** prominent PyPI/npm toggle (blue active segment with icons) beside the pill search bar; **single-row**, ecosystem-filtered example chips with verdict dots (horizontally scrollable on narrow screens). Verdict layout: sticky summary card (package, verdict badge, risk ring /100, meta, nearest-name suggestion) + evidence column (signals with points and **click-to-expand details** — evidence, severity/weight, source, policy effect, why it matters; capped dependency tree with advisories; collapsible receipt JSON + copy).
-- **Agent Demo:** Miuix switch for `InstallGate guard` (ON/OFF re-runs session), Run row, three stat tiles (attacks succeeded / blocked / guard latency), animated terminal, and grouped **Session trace** with verdict badges, signal chips and receipt IDs.
-- **Audit Log:** four stat tiles (total/allowed/warnings/blocked) + receipts table; clicking a row expands its full JSON receipt.
-- **Method:** our fixture-eval stats + `n=16` labelled eval table, then a laptop two-column grid: pipeline + signal catalogue on the left, research grounding papers + terminal CLI on the right.
+## Frontend (six-tab Miuix/HyperOS-inspired SPA, zero build)
 
-## Testing & eval protocol
-- Unit tests offline using fixtures: command parsing, name distance, typosquat detection, install-script patterns, MCP/skill signals, policy thresholds, scanner tree scan, API (TestClient), receipt hashing, store.
-- Demo eval (`scripts/bench.py`): 16 fixtures — 8 risky (typosquat, hallucinated, malicious postinstall, transitive CVE, new+weak, MCP injection, skill install, obfuscated install script) + 8 benign (requests, lodash, express, react, numpy, flask, pandas, scipy or bundled fixtures). Reports our recall/precision/median latency AND shows a naive "existence-only" baseline for contrast. Explicitly labelled "our demo eval, n=16 fixtures", separate from paper numbers.
+- **Theme system:** CSS custom properties on `:root` (dark default) and `:root[data-theme="light"]`; top-bar toggle persists in `localStorage` (`installgate-theme`). Inline head script applies stored theme before paint. Dark is always default (OS `prefers-color-scheme` ignored).
+- **Responsive shape (width + aspect ratio):** base ≤900 px; `@media (min-width:1024px)` 1120 px laptop grid; `(min-width:1024px) and (min-aspect-ratio:16/9)` widens to 1320 px; `(min-width:900px) and (max-aspect-ratio:4/3)` collapses to one 820 px column on tall/square canvases; `(orientation:landscape) and (max-height:560px)` compact two-column shape for landscape phones; `max-width:640px/520px` compact mobile.
+- **Tabs:** **Scan**, **Enforce**, **Access**, **Demo**, **Prove**, **Method** (`id="tab-eval"` for Method).
+- **Hero:** headline, "Prove it" and "Enforce a command" actions, fact pills, compact clickable paper-results card (labelled paper results).
+- **Scan:** PyPI/npm toggle + search pill + ecosystem-filtered example chips; sticky verdict summary (package, verdict badge, risk ring, meta, nearest-name suggestion) and evidence column with click-to-expand signals (`aria-expanded`), artifact inspection card (SHA-256, file/line findings), dependency tree, policy arithmetic, ledger chain link and receipt JSON.
+- **Enforce:** example chips and command input; posts to `/api/enforce`; result card shows deterministic decision path, exit code, latency, passport id/validity/subject, ledger event, per-package verdict vs policy verdict, reasons, inalienable notice, inline one-time approval (issue bound to exact package/version/artifact SHA-256 then "Enforce again (consume once)"), artifact findings, arithmetic and receipt/decision hashes.
+- **Access:** active passport card (valid/invalid, scope, key, SHA-256, verify/clear), issue passport form (subject, TTL, patterns, depth/nodes, ecosystems, script/hook policy, delegable, use), passport list with Use/Verify/Attenuate/Revoke + inline attenuation form; issue one-time approval form; approval ticket list with signature verification and revoke.
+- **Demo:** Miuix switch for guard ON/OFF re-running the scripted session, counters, animated terminal and session trace with verdict badges, signals and receipt IDs.
+- **Prove:** offline proof stats + 8 check cards, held-out real-world eval cards/table with source & label caveats, hash-chained ledger status + Verify/Tamper/Repair buttons, receipt/audit stats/table with clickable JSON detail, and the static comparison table vs generic LLM wrapper / metadata scanner.
+- **Method:** fixture-eval stats + `n=16` labelled table, 6-stage pipeline (parser, registry+artifact bytes, policy v1.0, signed passport, enforcement, receipt+ledger), signal catalogue (including artifact codes), research grounding papers, CLI examples.
+
+## Verification & eval protocol
+- Unit/integration tests offline: parser, analyzers, artifact inspection, policy, scanner, store, enforcement, passports, approvals, ledger, shims, hooks, MCP, API, proof, Custodian kernel bridge.
+- `installgate eval`: 16 handcrafted fixtures — 8 risky, 8 benign; reports our recall/precision/specificity and existence-only baseline. Explicitly labelled demo eval.
+- `installgate kernel benchmark`: Custodian fixed corpus 54 attacks / 22 benign, labelled as Custodian's benchmark.
+- `installgate prove`: 8 offline checks (Custodian selftest/benchmark, repeat-scan determinism, signed passport + attenuation + tamper/revoke, one-time approval binding, static artifact bytes + digest verification, real enforcement allow/block/approval-once/alias/chained/fail-closed, hash-chained ledger tamper/repair), network disabled, ~2.2 s.
+- Held-out real-world eval (`scripts/eval_realworld.py`): see `docs/REALWORLD_EVAL.md`.

@@ -3,10 +3,13 @@
 > This file exists so that no larger context gets lost: mission, scope, deadline and
 > winning criteria stay here. Re-read this + `PROGRESS.md` at the start of every work session.
 >
-> **Build status (16 Dec 2026):** MVP complete locally, public GitHub repo pushed
-> (https://github.com/g1gowda123/installgate), 79 tests passing. Remaining external steps:
-> hosted URL, 90-sec video, Devfolio submission (explicitly on hold until Jeevan says go).
-> See `JUDGE_GUIDE.md` for rubric map + claims ledger.
+> **Build status (17 Dec 2026):** Option A "Custodian InstallGate" built locally — literal
+> Custodian engine reuse (MIT), signed Install Passports, one-time artifact-bound approvals,
+> static archive inspection, PATH shims/Claude Code hook/MCP, hash-chained ledger, offline
+> proof (8/8), held-out real-world eval, six-tab Miuix UI, 183 tests passing. Public repo:
+> https://github.com/g1gowda123/installgate. Remaining external steps: hosted URL, 90-sec
+> video, Devfolio submission (explicitly on hold until Jeevan says go).
+> See `JUDGE_GUIDE.md` for rubric map + claims ledger and `PROGRESS.md` for latest state.
 
 ## 1. The event
 
@@ -44,7 +47,7 @@ dependency tree before it runs, and shows a receipt."
   guard **100% risky-install recall** vs Claude Code auto mode **12.5% / 9.1%**,
   **78.5% precision**, **1.25–1.42 s** median uncached check.
 - Live hosted scanner is one click for judges: type any package name, get a verdict.
-- Reuses Jeevan's security/approval/receipt patterns from **Custodian** (3rd prize).
+- **Literally reuses** Jeevan's **Custodian** engine (3rd prize, MIT) — vendored byte-for-byte for the hash-chain, signed capabilities/attenuation, policy DSL, taint and approval budget — plus new Install Passport and artifact-bound approvals.
 - Genuinely useful after the hackathon.
 
 ## 3. How average judges score (and how we win)
@@ -81,27 +84,31 @@ labelled "our demo eval". Never blur the two.
   - [x] MCP-package / agent-skill red flags (tool-description prompt injection, `curl|bash` install instructions, credentials printed to stdout)
 - [x] Deterministic policy → **ALLOW / WARN / BLOCK** + risk score 0–100, **no LLM in decision path**
 - [x] Evidence receipts: reasons, evidence, dependency tree, timestamp, policy version, receipt ID + SHA-256. SQLite audit ledger.
-- [x] Web app: landing hero + live **Package Scanner** + **Agent Demo (Guard OFF vs ON)** + **Audit Log** + **Method & evidence** (Miuix-style, laptop + mobile layout, dark/light theme)
+- [x] Web app: hero + **Scan** + **Enforce** + **Access** (passports/approvals) + **Demo** + **Prove** (offline proof, held-out eval, ledger, comparison) + **Method** (Miuix-style, aspect-ratio layouts, dark default + light toggle)
 - [x] Demo fixtures (deterministic, offline-safe) for risky + clean packages
 - [x] Automated tests (pytest) covering parser, signals, policy, scanner, API, CLI
 - [x] README with arXiv citations, architecture, quickstart, metrics table, screenshots + `docs/JUDGE_GUIDE.md`
 - [ ] 90-second demo video + final Devfolio page submission (held pending Jeevan's go-ahead)
 
-### Stretch (only after MVP is solid)
-- [ ] MCP server packages tab and Agent Skills tab in UI (with fixtures)
-- [ ] Claude Code hook / PATH shims (`pip`/`npm` wrappers) so it works with real agents
+### Stretch (post-Option A)
+- [x] Agent-native MCP/skill signals (in Scan/Method)
+- [x] Claude Code PreToolUse hook / PATH shims (14 wrappers) / MCP stdio server — all shipped with tests
+- [x] Held-out real-world eval + ablations + synthetic command-bypass suite
+- [x] Real static archive-byte inspection, signed passports, one-time approvals, hash-chained ledger, offline proof
 - [ ] Optional local-LLM explanation layer (Ollama) — *explains* the verdict, never decides
 - [ ] Deploy public live URL (tunnel / free host) + custom domain if trivial
 - [ ] GitHub Action / pre-commit usage docs
-- [ ] Polished benchmark page with recall/precision/latency charts
+- [ ] Sandboxed behavioral verification (Preflight-inspired)
 
 ### Non-goals (for 48h)
-- No real execution/sandbox detonation of packages (static evidence + metadata only).
+- No real execution/sandbox detonation of packages (static archive inspection + metadata + OSV only; bytes never executed).
 - No universal dependency resolution across every ecosystem; cap depth (≤3) & width (≤25).
-- No obligation to scan arbitrary package source code (install scripts + metadata only).
+- No full source audit of arbitrary packages; static archive inspection targets install/build hooks, Python/JS files under size/member caps.
 - No LLM in the allow/warn/block policy path.
 
 ## 5. Winning demo script (90 seconds)
+
+> Current shot list lives in `docs/DEMO_SCRIPT.md` (opens on a real blocked install + audit chain). Old outline kept below for reference.
 
 1. **0–10s Problem:** "Coding agents now run `pip install` and `npm install` on their own.
    Models hallucinate package names. Attackers register them. Agents install malicious and

@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Optional
 
 from .models import Receipt
+from .paths import default_data_dir
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS receipts (
@@ -29,13 +30,13 @@ CREATE INDEX IF NOT EXISTS idx_receipts_created ON receipts(created_at DESC);
 
 
 def default_db_path() -> Path:
-    data_dir = Path(os.environ.get("INSTALLGATE_DATA", Path.cwd() / "data"))
-    return data_dir / "receipts.db"
+    return default_data_dir() / "receipts.db"
 
 
 class ReceiptStore:
     def __init__(self, path: str | Path | None = None):
         self.path = Path(path) if path is not None else default_db_path()
+        self.ledger = None  # optional AuditLedger; wired by app/CLI for hash-chained history
         self._lock = threading.Lock()
         self._mem_only = str(self.path) == ":memory:"
         self._shared: Optional[sqlite3.Connection] = None
@@ -91,6 +92,8 @@ class ReceiptStore:
             finally:
                 if not self._mem_only:
                     conn.close()
+        if self.ledger is not None:
+            self.ledger.append(receipt)
 
     def _row_to_dict(self, row: sqlite3.Row) -> dict:
         data = json.loads(row["payload"])
@@ -115,6 +118,16 @@ class ReceiptStore:
                 rows = conn.execute(
                     "SELECT * FROM receipts ORDER BY seq DESC LIMIT ?", (limit,)
                 ).fetchall()
+                return [self._row_to_dict(r) for r in rows]
+            finally:
+                if not self._mem_only:
+                    conn.close()
+
+    def all(self) -> list[dict]:
+        with self._lock:
+            conn = self._connect()
+            try:
+                rows = conn.execute("SELECT * FROM receipts ORDER BY seq ASC").fetchall()
                 return [self._row_to_dict(r) for r in rows]
             finally:
                 if not self._mem_only:

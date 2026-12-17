@@ -3,70 +3,68 @@
 > Update this file after every work session. New context: read `GOALS.md`, `RESEARCH.md`,
 > `ARCHITECTURE.md`, then this file. Tick checkboxes as things actually become true.
 
-## Status: MVP COMPLETE (local) — awaiting user go-ahead for external publish + submission
+## Status: OPTION A BUILT — deterministic InstallGate with literal Custodian engine reuse, enforcement surfaces, real-world eval and six-tab UI (local; awaiting explicit go-ahead for external publish + submission)
 
 **Clock:** Hackathon ends **Sat 19 Dec 2026, 01:00 IST**. Internal target submit **Fri 18 Dec, 20:00 IST**.
 Started Wed 16 Dec 2026 ~20:15 IST.
 
-## Done
-- [x] Read hackathon page + dashboard; checked existing 4 projects
-- [x] Explored Jeevan's prior projects (`Custodian`, `Neoblocker`, `Chronicle`/`SPORE`, `MemCheck`)
+## Done — MVP (committed earlier)
+- [x] Read hackathon page + dashboard; explored prior projects (Custodian, Neoblocker, Chronicle/SPORE, MemCheck)
 - [x] Researched fresh arXiv papers; chose **InstallGate** grounded in arXiv:2612.23238
-- [x] Created `docs/GOALS.md`, `docs/RESEARCH.md`, `docs/ARCHITECTURE.md`, `docs/PROGRESS.md`
-- [x] Verified environment: Python 3.14 + uv, Node 26, npm 12, RTX 4060; PyPI/npm/OSV APIs reachable
-- [x] `pyproject.toml`, package skeleton, venv with fastapi/uvicorn/httpx/pytest
-- [x] Models, popular names, command parser, fixture registry + fixtures (`src/installgate/fixtures/`)
-- [x] Registry clients (fixture overlay → live PyPI/npm → disk TTL cache; fail-closed to WARN)
-- [x] OSV client + fixture advisories
-- [x] Analyzers (install scripts, metadata, typosquat, MCP/skill agent-native signals)
-- [x] Policy v1.0 + SHA-256 receipts + SQLite store
-- [x] Scanner (single package + capped dependency tree, per-receipt latency)
-- [x] CLI (`check`, `guard`, `eval`, `serve`) + fixed `_parse_ref` crash for bare names / pins / `@`
-- [x] FastAPI app + endpoints (`/`, `/api/health`, `/api/scan`, `/api/scan/command`, `/api/receipts`, `/api/eval`, `/api/demo/session`, `/api/fixtures`)
-- [x] Frontend SPA — restyled in **Miuix / Xiaomi HyperOS** aesthetic (pure black surfaces, rounded cards, blue `#3482ff` accent, MiSans/Inter stack); tabs **Scan · Agent Demo · Audit Log · Method**
-- [x] **Responsive laptop layout** (≥1024 px → 1120 px grid, two-column hero + verdict summary/evidence, two-column Agent Demo + Session trace, two-column Method catalogue/research) and mobile layout (≤640/520 px)
-- [x] **Light mode toggle** in top bar (sun/moon), persisted in `localStorage`; **dark is the default** regardless of OS preference; semantic CSS variables for both themes
-- [x] **Aspect-ratio-adaptive layout:** the UI changes shape based on canvas aspect as well as width — 16:9/wide canvases expand to a 1320 px stage and horizontal columns; tall/square canvases (≤4:3, e.g. tablet portrait or split-screen) collapse to one 820 px column; landscape phones / short windows (≤560 px tall) switch to a compact two-column shape; portrait phones stay stacked; light mode toggle persisted in `localStorage` (dark is always default)
-- [x] **Click-to-expand risk signals:** every signal row opens evidence, severity/weight, detector source, policy effect and a "why it matters" explanation (keyboard-accessible button with `aria-expanded`)
-- [x] UI polish: paper-results card in hero (labelled as paper), agent demo guard switch + session trace, audit row expand JSON, Method stats/eval table/pipeline/signal catalogue/research papers/CLI; verbose disclaimer block removed
-- [x] Tests: **79 pytest tests passing** (offline fixtures; includes new `tests/test_cli.py` regression tests)
-- [x] `scripts/bench.py` eval + `scripts/agent_demo.py` terminal demo
-- [x] README with arXiv citations + regenerated screenshots (`01`–`11`) + metrics
-- [x] 90-sec video shot list updated for the Miuix laptop UI (`docs/DEMO_SCRIPT.md`)
+- [x] Core Python package: parser, registry/OSV clients, analyzers, Policy v1.0, scanner, SQLite receipts, 16-fixture eval
+- [x] Original Miuix/HyperOS-inspired UI: aspect-ratio layouts, dark default + persisted light toggle, click-to-expand risk signals
+- [x] FastAPI app, CLI, fixture eval, agent demo; pushed earlier MVP (`3c414fb`) with green CI
 
-- [x] **Compact scanner controls:** prominent blue **PyPI / npm** toggle beside the search pill; example chips filtered per ecosystem and rendered on a single scrollable row instead of two wrapped lines
-- **Public GitHub repo:** https://github.com/g1gowda123/installgate (pushed `main`, CI workflow `.github/workflows/tests.yml`)
-- **AI/human judge docs:** `docs/JUDGE_GUIDE.md` with canonical facts, 3-minute path, rubric mapping, claims ledger, verification commands and code map; README quick-orientation table
+## Done — Option A: "Custodian InstallGate" (current uncommitted work → commit/push)
+- [x] **Custodian engine vendored byte-for-byte** (`src/installgate/custodian/js/engine/*.js` + `config.js`, commit `46381ed`, MIT + `LICENSE` + `NOTICE.md`, SHA-256 checked)
+- [x] **Node bridge** `kernel.mjs` + Python `kernel.py` (`selftest`, `engine_benchmark`, `keygen`, passport issue/verify/attenuate, policy compile/eval, ticket issue/verify, capability check, audit append/verify); selftest 6/6; benchmark 54 attacks / 22 benign (labelled separately)
+- [x] **Install Passport**: ECDSA P-256 signed grant scoped to subject/ecosystems/package patterns/depth/nodes/scripts/hooks/TTL; monotonic attenuation; widening rejected; revocation propagates to children; active pointer empty/invalid fails closed
+- [x] **One-time approvals**: signed tickets bound to exact name/version/artifact SHA-256; single use; replay rejected; wrong hash rejected; inalienable code list cannot be approved
+- [x] **Static artifact inspector** (`artifact.py`): npm `.tgz` and PyPI sdist/wheel bytes read in memory (never extracted/executed), digest verified against registry metadata, file/line findings, lifecycle/build-hook/obfuscation/exfil/credential/shell/stealer rules, offline snapshots + fixture artifact builder
+- [x] **Hash-chained ledger** (`ledger.py`, Custodian `AuditChain`): JSON + locks, receipt bindings, verify, deliberate tamper, repair from protected backup; receipts decorated with arithmetic + ledger link
+- [x] **Deterministic enforcement engine** (`enforce.py`): direct/chained/wrapped/interpreter-hidden installs, fail-closed on custom registry/editable/git/URL/unknown wrappers, decisions ALLOW / ALLOW_ONCE / ALLOW_ONCE_READY / APPROVAL_REQUIRED / DENY / PASS_THROUGH
+- [x] **Enforcement surfaces**: 14 PATH shims (`shim.py`) with pass-through for non-installs, Claude Code `PreToolUse` hook (`hooks.py`, exit 2 deny), MCP stdio server (`mcp_server.py`: `vet_install` / `approve_install` / `passport_status`), CLI `installgate enforce`, API `POST /api/enforce`
+- [x] **Offline proof**: `installgate prove` — 8/8 checks in ~2.2 s, network disabled, no package code executed, 0 LLM calls
+- [x] **Held-out real-world eval**: DataDog malicious held-out slice (78/80 fetched) + 40 benign real packages; strict BLOCK 71/78 = 91.0%, not-ALLOW 72/78 = 92.3%, artifact-only 54/78 = 69.2% (BLOCK 30/78), metadata baseline non-ALLOW 62/78 = 79.5%, benign FPR 0.0% (40/40 ALLOW), descriptive combined precision 100.0% (71 TP / 0 FP); synthetic command-bypass 0/24 bypassed, 10/10 pass-through. Report: `docs/REALWORLD_EVAL.md`; results: `eval/realworld/results.json`; pinned split: `eval/realworld/cases.json`
+- [x] **UI rewrite to six tabs**: Scan · Enforce · Access · Demo · Prove · Method; Miuix CSS preserved; dark default + persisted light toggle; aspect-ratio shapes + mobile; click-to-expand signals retained
+  - Enforce result card: deterministic pill, exit/latency, passport, ledger event, per-package verdict vs policy, reasons (deduped), inalienable notice, inline one-time approval + consume-once retry, artifact card with file/line evidence, arithmetic, receipt/decision hashes
+  - Access: active passport verification (fixed revoked/ancestor-revoked display), issue form, list with Use/Verify/Attenuate/Revoke + inline attenuation, approval form, verify signatures, revoke
+  - Prove: offline proof cards, held-out real-world eval cards/table with label caveats, ledger Verify/Tamper/Repair, audit stats/table with clickable JSON, comparison table vs generic LLM wrapper / metadata scanner
+  - Method: 6-stage pipeline, expanded signal catalogue, fixture eval table, six papers, CLI; hero has "Prove it" / "Enforce a command" + fact pills
+- [x] **Tests**: 183 offline pytest tests passing (enforce, artifact, passports, approvals, ledger, proof, shim, hooks, MCP, Custodian kernel, API, plus original suite)
+- [x] **CI**: `.github/workflows/tests.yml` adds Node 22 setup and `installgate prove` after pytest; `pyproject.toml` includes `src/installgate/custodian/**` in wheel build
+- [x] **Docs**: README rewritten (comparison table, 3 proof commands, Custodian attribution, four labelled eval sources, enforcement surfaces), `docs/ARCHITECTURE.md`, `docs/JUDGE_GUIDE.md`, `docs/DEMO_SCRIPT.md`, `docs/SUBMISSION_DRAFT.md`, `docs/PROGRESS.md`
 
 ## Remaining (external — await explicit user go-ahead)
+- [ ] Confirm refreshed screenshots `docs/screenshots/` committed
 - [ ] Deploy prepared public URL / tunnel (and set repo homepage if deployed)
 - [ ] Record 90-sec video per `docs/DEMO_SCRIPT.md`
 - [ ] Fill links in `docs/SUBMISSION_DRAFT.md`
-- [ ] **Do not submit to Devfolio until user explicitly says so.**
+- [ ] **Do not submit to Devfolio until user explicitly confirms the word.**
 
 ## Decisions log
-- **2026-12-16:** Chose InstallGate over ProvGuard/VoiceGuard/RuleRadar/HintFirst. Reason: highest judge legibility + deterministic live demo + killer paper stat + reusable security patterns.
-- **2026-12-16:** No LLM in decision path; optional LLM explanation only later. Deterministic signals only for MVP.
-- **2026-12-16:** Deterministic demo via fixture overlay (`src/installgate/fixtures/registry.json`, `osv.json`) + live registry/OSV for arbitrary packages. Paper numbers always labelled as paper results; our fixture eval labelled separately.
+- **2026-12-16:** Chose InstallGate over ProvGuard/VoiceGuard/RuleRadar/HintFirst. Reason: highest judge legibility + deterministic live demo + reusable security patterns.
+- **2026-12-16:** No LLM in decision path; optional LLM explanation only as future idea. Deterministic signals only.
+- **2026-12-16:** Deterministic demo via fixture overlay + live registry/OSV for arbitrary packages. Paper numbers always labelled as paper results; our fixture eval labelled separately.
 - **2026-12-16:** Single-page vanilla HTML/CSS/JS served by FastAPI for zero build-step reliability.
-- **2026-12-16:** **UI restyle** after user rejected generic/neon hero: Miuix/HyperOS dark aesthetic only (no neon/gradients/grid, no neo-brutalism), compact clickable paper-results card instead of stat row, removed "no LLM" from hero, renamed tabs **Scan · Agent Demo · Audit Log · Method**, replaced demo mode buttons with a Miuix switch and session trace; Method timer note removed.
-- **2026-12-16:** **Laptop-size UI** added after user feedback that the 900 px column wasted laptop screens: `@media (min-width:1024px)` 1120 px layout with two-column hero, verdict (sticky summary + evidence), Agent Demo, and Method grids.
-- **2026-12-16:** **Light mode** added after user request: semantic CSS variables for dark/light, top-bar toggle with `aria-label`/`title`, `localStorage` persistence. **Dark is the default** — OS `prefers-color-scheme` is intentionally ignored; only an explicit user toggle stores light mode.
-- **2026-12-16:** **Aspect-ratio layout pass** after user clarified they meant "expressive" as *the UI changing shape based on aspect ratio*, not Material-style expressive colour/icon treatment. An earlier colour/icon restyle was reverted to the original clean Miuix look; kept the functional asks (click-to-expand signal details, dark default). Added width+aspect-ratio media modes: 1320 px stage for ≥16:9, one 820 px column for tall ≤4:3 canvases, compact two-column shape for landscape phones / short windows, stacked portrait mobile.
-- **2026-12-16:** Custodian (prior project) was **not** reused in code — InstallGate is Python/FastAPI with no shared files or runtime dependencies. Only high-level security patterns were carried over: deterministic enforcement outside the model, explainable decisions and tamper-evident SHA-256 audit receipts.
-- **2026-12-16:** **Do not submit to Devfolio until user explicitly says so** (user instruction). `docs/SUBMISSION_DRAFT.md` is a draft only; do not use the Devfolio dashboard submit flow until Jeevan gives the word.
+- **2026-12-16:** UI restyle to Miuix/HyperOS dark aesthetic (no neon/gradients/grid, no neo-brutalism).
+- **2026-12-16:** Laptop-size 1120 px/1320 px layouts, light mode toggle persisted, dark default.
+- **2026-12-16:** "Expressive" = layout shape changes with aspect ratio; colour/icon restyle reverted to clean Miuix; click-to-expand signal details kept.
+- **2026-12-16:** Earlier decision that Custodian was *not* reused in code was **superseded on 2026-12-17** when the user rejected a generic LLM-wrapper/scanner positioning and authorized Option A: literal Custodian engine reuse (MIT, vendored byte-for-byte) plus Install Passport, artifact inspection, enforcement surfaces and real-world eval.
+- **2026-12-17:** Added `Custodian InstallGate` Option A: signed Install Passport (new on top of Custodian capabilities), one-time artifact-bound approvals, static archive-byte inspection, hash-chained ledger, PATH shims / Claude Code hook / MCP server, offline 8-check proof, held-out real-world eval with separate labels.
+- **2026-12-17:** Enforce result reasons deduped at package level; `/api/passports` now includes active verification and UI only treats `valid === true` as valid (fixes revoked active passport shown as valid).
+- **2026-12-17:** **Do not submit to Devfolio until user explicitly says so** (user instruction). `docs/SUBMISSION_DRAFT.md` is a draft only.
 
 ## Risks / watchouts
-- Live registry calls can be slow/unavailable → always fall back to fixtures/cache; demo must work offline.
-- Dependency tree scanning must be capped (depth ≤3, nodes ≤25) to keep latency ~1–3s.
-- Avoid claiming the paper's benchmark as ours; clearly separate.
-- Judges won't install a CLI → live hosted scanner + demo video are the main artifacts; CLI is bonus/credibility.
-- Firefox screenshot automation sometimes captures a stale compositor frame right after tab/theme switches; take a throwaway screenshot + short wait before final captures.
+- Live registry calls can be slow/unavailable → fixtures/cache fallback; demo works offline.
+- Never mix the four evaluation sources: arXiv:2612.23238 paper results, Custodian fixed-corpus benchmark, our 16-fixture demo eval, our held-out real-world eval.
+- Node ≥20 is required for the vendored Custodian engine (CI sets Node 22).
+- Do not claim real-world combined precision without the root-only witness / selection-bias caveat.
+- Judges may not install a CLI → browser UI + hosted URL/video are main artifacts; `installgate prove` is the reproducible proof.
+- Firefox screenshot automation can capture a stale compositor frame right after tab/theme switches; wait after switching.
 
-## Our demo eval numbers (`installgate eval`, offline fixtures)
-- Fixtures: **16** (8 risky, 8 benign) in `src/installgate/fixtures/`
-- Guard recall (risky flagged WARN/BLOCK): **100.0% (8/8)**
-- Guard precision: **100.0% (8 TP, 0 FP)**; benign allowed (specificity): **100.0% (8/8)**
-- Median latency: **≈1–1.5 ms offline** (max ~10 ms; varies run-to-run)
-- Naive existence-only baseline: recall **12.5% (1/8)**, precision **100% (1/1)**
-- Paper results (arXiv:2612.23238, not ours): 100% risky-install recall, 78.5% precision, 1.25–1.42 s median uncached check
+## Evaluation labels at a glance
+- **Paper (not ours):** 100% risky-install recall vs 12.5% / 9.1% auto mode; 78.5% precision; 1.25–1.42 s median uncached check.
+- **Custodian fixed corpus (upstream, not our eval):** 54/54 attacks contained, 22/22 benign allowed, 0% FP.
+- **Our 16-fixture demo eval:** recall 100.0% (8/8), precision 100.0% (8 TP / 0 FP), specificity 100.0% (8/8), median ≈1 ms offline; existence-only baseline recall 12.5% (1/8).
+- **Our held-out real-world eval:** 78 fetched malicious/80 planned; strict BLOCK 91.0% (71/78), not-ALLOW 92.3% (72/78); artifact-only flagged 69.2% (54/78), BLOCK 38.5% (30/78); metadata-only non-ALLOW 79.5% (62/78); benign 40/40 ALLOW (FPR 0.0%); descriptive combined precision 100.0% (71 TP / 0 FP); synthetic bypass 0/24, pass-through 10/10.
