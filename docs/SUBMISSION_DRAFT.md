@@ -1,7 +1,7 @@
 # InstallGate — Devfolio submission draft
 
-> **STATUS: DRAFT ONLY — NOT SUBMITTED.** Per Jeevan's instruction, do not submit to
-> Devfolio until he explicitly says so.
+> **STATUS: PUBLISHED & SUBMITTED to Hackfinity27 on 17 Dec 2026** (Devfolio: InstallGate,
+> `https://devfolio.co/projects/installgate-50fc`). Editable until the hackathon deadline.
 
 ## Fields
 
